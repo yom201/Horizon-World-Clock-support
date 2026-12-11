@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8faf8">
   <title>ScheduleCam – Screen-Off Camera Scheduler for Android</title>
-  <meta name="description" content="Schedule photos and videos on Android with the screen off or the phone locked. Save to your phone, trigger the camera from a browser, or upload to Google Drive.">
+  <meta name="description" content="Schedule captures or record video automatically when motion is detected, even with your Android screen off and phone locked. Upload videos to Google Drive.">
   <link rel="canonical" href="https://support.ichitap.com/ScheduleCam/overview/">
   <link rel="alternate" hreflang="en" href="https://support.ichitap.com/ScheduleCam/overview/">
   <link rel="alternate" hreflang="ja" href="https://support.ichitap.com/ScheduleCam/overview/ja/">
   <link rel="alternate" hreflang="x-default" href="https://support.ichitap.com/ScheduleCam/overview/">
-  <link rel="stylesheet" href="./site.css?v=20261117-ads-measurement">
+  <link rel="stylesheet" href="./site.css?v=20261211-motion-detection">
   <link rel="stylesheet" href="./demo.css">
   <script src="./demo.js" defer></script>
 </head>
@@ -36,6 +36,7 @@
           <a class="button primary" href="https://play.google.com/store/apps/details?id=com.ichitap.schedulecam">Get it on Google Play <span aria-hidden="true">↗</span></a>
           <a class="button secondary" href="#try-demo">Try the demo <span aria-hidden="true">↓</span></a>
         </div>
+        <a class="hero-remote-link" href="#motion-detection">Motion detection <span aria-hidden="true">↓</span></a>
         <a class="hero-remote-link" href="#remote-shutter">Remote shutter <span aria-hidden="true">↓</span></a>
       </div>
       <figure class="hero-image">
@@ -71,6 +72,18 @@
       <figure class="locked-example screen-figure">
         <img src="./assets/waiting-screen.webp" width="660" height="622" alt="ScheduleCam showing the next capture time for an active photo schedule" loading="lazy">
         <figcaption>When <strong>Next capture</strong> appears, the schedule is ready.</figcaption>
+      </figure>
+    </section>
+
+    <section class="remote-shutter wrap" id="motion-detection" aria-labelledby="motion-detection-title">
+      <div class="remote-shutter-copy">
+        <p class="eyebrow"><span class="indicator"></span> Motion detection</p>
+        <h2 id="motion-detection-title">Record on motion<br>with the screen off.</h2>
+        <p>Choose <strong>Motion</strong> and <strong>Video</strong> in ScheduleCam, tap <strong>Start motion detection</strong>, then lock your Android phone and turn off the screen. When the camera detects movement, it automatically records a video.</p>
+        <p>For example, aim your phone at a balcony nest from indoors and record when a bird returns. If Google Drive is connected and selected as a save destination, ScheduleCam uploads the recorded video automatically.</p>
+      </div>
+      <figure class="screen-figure motion-preview">
+        <img src="./assets/motion-detection-balcony.webp" width="720" height="1280" alt="An Android phone indoors detects a swallow returning to its balcony nest and uploads the recorded MP4 to Google Drive." loading="lazy" decoding="async">
       </figure>
     </section>
 
