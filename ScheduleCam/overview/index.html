@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8faf8">
-  <title>ScheduleCam – Screen-Off Camera Scheduler for Android</title>
+  <title>Locked Camera – Screen-Off Camera Scheduler for Android</title>
   <meta name="description" content="Schedule captures or record video automatically when motion is detected, even with your Android screen off and phone locked. Upload videos to Google Drive.">
   <link rel="canonical" href="https://support.ichitap.com/ScheduleCam/overview/">
   <link rel="alternate" hreflang="en" href="https://support.ichitap.com/ScheduleCam/overview/">
@@ -17,7 +17,7 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header wrap">
-    <a class="brand" href="./"><span class="brand-icon" aria-hidden="true"><span class="camera-icon"></span></span>ScheduleCam</a>
+    <a class="brand" href="./"><span class="brand-icon" aria-hidden="true"><span class="camera-icon"></span></span>Locked Camera</a>
     <nav aria-label="Main navigation">
       <a href="#try-demo">Try the demo</a>
       <a href="#drive">Google Drive</a>
@@ -66,11 +66,11 @@
       <div>
         <p class="eyebrow"><span class="indicator"></span> While your phone is locked</p>
         <h2 id="screen-off-title">Set up the shot.<br>Leave it in place.</h2>
-        <p>Open ScheduleCam, aim the camera, and tap <strong>Schedule capture</strong>. If Android asks for camera, alarm, or notification permissions, allow them and tap <strong>Schedule capture</strong> again. Once the next capture appears, you can lock the device.</p>
+        <p>Open Locked Camera, aim the camera, and tap <strong>Schedule capture</strong>. If Android asks for camera, alarm, or notification permissions, allow them and tap <strong>Schedule capture</strong> again. Once the next capture appears, you can lock the device.</p>
         <a class="screen-off-link" href="#timing">What affects capture timing? <span aria-hidden="true">↓</span></a>
       </div>
       <figure class="locked-example screen-figure">
-        <img src="./assets/waiting-screen.webp" width="660" height="622" alt="ScheduleCam showing the next capture time for an active photo schedule" loading="lazy">
+        <img src="./assets/waiting-screen.webp" width="660" height="622" alt="Locked Camera showing the next capture time for an active photo schedule" loading="lazy">
         <figcaption>When <strong>Next capture</strong> appears, the schedule is ready.</figcaption>
       </figure>
     </section>
@@ -79,8 +79,8 @@
       <div class="remote-shutter-copy">
         <p class="eyebrow"><span class="indicator"></span> Motion detection</p>
         <h2 id="motion-detection-title">Record on motion<br>with the screen off.</h2>
-        <p>Choose <strong>Motion</strong> and <strong>Video</strong> in ScheduleCam, tap <strong>Start motion detection</strong>, then lock your Android phone and turn off the screen. When the camera detects movement, it automatically records a video.</p>
-        <p>For example, aim your phone at a balcony nest from indoors and record when a bird returns. If Google Drive is connected and selected as a save destination, ScheduleCam uploads the recorded video automatically.</p>
+        <p>Choose <strong>Motion</strong> and <strong>Video</strong> in Locked Camera, tap <strong>Start motion detection</strong>, then lock your Android phone and turn off the screen. When the camera detects movement, it automatically records a video.</p>
+        <p>For example, aim your phone at a balcony nest from indoors and record when a bird returns. If Google Drive is connected and selected as a save destination, Locked Camera uploads the recorded video automatically.</p>
       </div>
       <figure class="screen-figure motion-preview">
         <img src="./assets/motion-detection-balcony.webp" width="720" height="1280" alt="An Android phone indoors detects a swallow returning to its balcony nest and uploads the recorded MP4 to Google Drive." loading="lazy" decoding="async">
@@ -93,8 +93,8 @@
         <h2 id="remote-shutter-title">Take the shot<br>when you choose.</h2>
         <p>Take a photo or record a video from another device’s browser. On the camera phone, connect Google Drive, choose your camera settings, and tap <strong>Enable remote capture</strong>.</p>
         <p>Keep the phone online. On the other device, sign in with the same Google Account and tap <strong>Capture now</strong>. Once the file uploads, open it in Drive.</p>
-        <p id="gmail-notifications"><strong>Gmail notifications for remote captures.</strong> When you enable Gmail notifications in ScheduleCam on the camera phone, the app emails the results to the same Gmail account you connected to Google Drive. Photos up to 17 MiB arrive as attachments. For videos and larger photos, the app emails a private Drive link after verifying the upload.</p>
-        <p>Gmail notifications are disabled in the current Google Play version while Google reviews the send-only Gmail permission. <a href="../privacy/#gmail-notifications">How ScheduleCam uses Gmail</a>.</p>
+        <p id="gmail-notifications"><strong>Gmail notifications for remote captures.</strong> When you enable Gmail notifications in Locked Camera on the camera phone, the app emails the results to the same Gmail account you connected to Google Drive. Photos up to 17 MiB arrive as attachments. For videos and larger photos, the app emails a private Drive link after verifying the upload.</p>
+        <p>Gmail notifications are disabled in the current Google Play version while Google reviews the send-only Gmail permission. <a href="../privacy/#gmail-notifications">How Locked Camera uses Gmail</a>.</p>
         <a class="button primary remote-shutter-cta" href="https://ichitap-schedulecam.web.app/remote/">Open remote shutter <span aria-hidden="true">↗</span></a>
       </div>
       <figure class="remote-scene">
@@ -123,16 +123,16 @@
       <figure class="product" id="try-demo" tabindex="-1">
         <div class="product-background">
           <div class="phone" id="schedule-demo-fallback">
-            <img src="./assets/schedule.webp" width="540" height="1105" alt="ScheduleCam on Android, showing photo and video options and the capture schedule" loading="lazy">
+            <img src="./assets/schedule.webp" width="540" height="1105" alt="Locked Camera on Android, showing photo and video options and the capture schedule" loading="lazy">
           </div>
           <div class="demo-phone" id="schedule-demo" hidden>
             <div class="demo-screen">
               <header class="demo-header">
-                <strong>ScheduleCam</strong>
+                <strong>Locked Camera</strong>
                 <button type="button" class="demo-reset" id="demo-reset">Reset</button>
               </header>
               <div class="demo-tab">Schedule preview</div>
-              <form class="demo-form" id="demo-form" aria-label="ScheduleCam browser demo" novalidate>
+              <form class="demo-form" id="demo-form" aria-label="Locked Camera browser demo" novalidate>
                 <div class="demo-options" id="demo-draft">
                   <fieldset class="demo-fieldset">
                     <legend>Schedule type</legend>
@@ -231,7 +231,7 @@
             </div>
           </div>
         </div>
-        <figcaption id="demo-caption">ScheduleCam’s Android scheduling screen</figcaption>
+        <figcaption id="demo-caption">Locked Camera’s Android scheduling screen</figcaption>
       </figure>
     </section>
 
@@ -239,11 +239,11 @@
       <div class="drive-intro">
         <p class="eyebrow"><span class="indicator"></span> Automatic uploads</p>
         <h2 id="drive-title">Save to<br>Google Drive.</h2>
-        <p>Connect your Google Account to upload new photos and videos automatically. Open the ScheduleCam folder on any device signed in to the same account.</p>
+        <p>Connect your Google Account to upload new photos and videos automatically. Open the app’s folder on any device signed in to the same account.</p>
         <figure class="drive-result">
           <div class="drive-result-file">
             <img src="./assets/strawberry-growth.webp" width="960" height="640" alt="" loading="lazy">
-            <div><strong>ScheduleCam folder</strong><span>Photo in Google Drive</span></div>
+            <div><strong>Capture folder</strong><span>Photo in Google Drive</span></div>
             <span class="drive-result-check" aria-hidden="true">✓</span>
           </div>
           <figcaption>Example of an uploaded capture</figcaption>
@@ -254,7 +254,7 @@
           <img src="./ja/assets/drive-only.webp" width="750" height="500" alt="The uploaded photo remains in the cloud." loading="lazy" decoding="async">
           <div>
             <h3>Drive only</h3>
-            <p>ScheduleCam verifies the upload before removing the copy on your phone.</p>
+            <p>Locked Camera verifies the upload before removing the copy on your phone.</p>
           </div>
         </article>
         <article class="drive-option">
@@ -264,17 +264,17 @@
             <p>Keep your captures on your phone as well as in Google Drive.</p>
           </div>
         </article>
-        <p class="drive-note">While an upload is pending, ScheduleCam keeps a temporary copy on your phone so it can retry.</p>
+        <p class="drive-note">While an upload is pending, Locked Camera keeps a temporary copy on your phone so it can retry.</p>
       </div>
     </section>
 
     <section class="comparison wrap" id="compare" aria-labelledby="compare-title">
       <div class="comparison-copy">
-        <p class="eyebrow"><span class="indicator"></span> ScheduleCam and network cameras</p>
+        <p class="eyebrow"><span class="indicator"></span> Locked Camera and network cameras</p>
         <h2 id="compare-title">More detail in a scheduled photo.</h2>
         <p>Use the camera on your Android and choose an available lens, zoom, and resolution. A higher-resolution still gives you more pixels to crop when you want to inspect a leaf, a gauge, or a printed layer.</p>
         <div class="comparison-uses">
-          <article><h3>ScheduleCam</h3><p>If an internet-accessible home camera feed concerns you, schedule just the moments you need and save the files on your Android. Google Drive is optional for scheduled capture.</p></article>
+          <article><h3>Locked Camera</h3><p>If an internet-accessible home camera feed concerns you, schedule just the moments you need and save the files on your Android. Google Drive is optional for scheduled capture.</p></article>
           <article><h3>Network camera</h3><p>A dedicated camera is a better fit for a live view, motion notifications, or infrared night vision. Features vary by model.</p></article>
         </div>
       </div>
@@ -417,14 +417,14 @@
         <p class="eyebrow"><span class="indicator"></span> Before you set up</p>
         <h2 id="faq-title">Common questions</h2>
         <figure class="screen-figure faq-figure">
-          <img src="./assets/schedule-notification.webp" width="668" height="383" alt="ScheduleCam’s Android notification with a Stop action" loading="lazy">
+          <img src="./assets/schedule-notification.webp" width="668" height="383" alt="Locked Camera’s Android notification with a Stop action" loading="lazy">
           <figcaption>You can stop an active schedule from its notification.</figcaption>
         </figure>
       </div>
       <div class="faq-list">
         <details id="timing" open>
           <summary>How short can I set the photo interval?</summary>
-          <p>The repeating photo schedule accepts whole minutes, starting at 1 minute. The initial setting is 10 minutes. When Battery Saver or Doze is active, ScheduleCam raises intervals below 15 minutes to 15 minutes. Timing can vary with the device and its power settings.</p>
+          <p>The repeating photo schedule accepts whole minutes, starting at 1 minute. The initial setting is 10 minutes. When Battery Saver or Doze is active, Locked Camera raises intervals below 15 minutes to 15 minutes. Timing can vary with the device and its power settings.</p>
         </details>
         <details>
           <summary>How do I schedule video with sound?</summary>
@@ -436,15 +436,15 @@
         </details>
         <details>
           <summary>How do I view or export a capture?</summary>
-          <p>Open <strong>Captures</strong> to view a photo or play a video on your phone. Use <strong>Save a copy</strong> to export a file from the app. You can also open any uploaded files in your ScheduleCam folder in Google Drive.</p>
+          <p>Open <strong>Captures</strong> to view a photo or play a video on your phone. Use <strong>Save a copy</strong> to export a file from the app. You can also open any uploaded files in the app’s folder in Google Drive in Google Drive.</p>
         </details>
         <details>
           <summary>How do I stop a schedule?</summary>
-          <p>Tap <strong>Stop schedule</strong> in ScheduleCam or use the stop action in its notification. Clearing the schedule notification also stops the schedule. Start a new schedule after restarting your phone.</p>
+          <p>Tap <strong>Stop schedule</strong> in Locked Camera or use the stop action in its notification. Clearing the schedule notification also stops the schedule. Start a new schedule after restarting your phone.</p>
         </details>
         <details>
           <summary>What if Android blocks camera access?</summary>
-          <p>ScheduleCam skips that capture and reports the camera restriction in the app or notification. An active repeating schedule continues with its next available slot.</p>
+          <p>Locked Camera skips that capture and reports the camera restriction in the app or notification. An active repeating schedule continues with its next available slot.</p>
         </details>
       </div>
     </section>
@@ -460,7 +460,7 @@
       </div>
       <div class="availability-options">
         <figure class="screen-figure availability-figure">
-          <img src="./assets/language-picker.webp" width="472" height="655" alt="ScheduleCam’s language picker showing the device-language option and seven supported languages" loading="lazy">
+          <img src="./assets/language-picker.webp" width="472" height="655" alt="Locked Camera’s language picker showing the device-language option and seven supported languages" loading="lazy">
           <figcaption>Choose an app language or follow the device’s language.</figcaption>
         </figure>
         <div class="store">
@@ -472,14 +472,14 @@
               <a class="source-link" href="https://play.google.com/store/apps/details?id=com.ichitap.schedulecam">Get it on Google Play <span aria-hidden="true">↗</span></a>
             </div>
           </div>
-          <p class="ios-note">ScheduleCam has no planned iOS release. iOS prevents apps from starting scheduled camera captures in the background while the screen is off or the device is locked.</p>
+          <p class="ios-note">Locked Camera has no planned iOS release. iOS prevents apps from starting scheduled camera captures in the background while the screen is off or the device is locked.</p>
           <a class="source-link" href="https://developer.apple.com/documentation/avfoundation/avcapturesession/interruptionreason/videodevicenotavailableinbackground">Apple’s camera documentation <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
   </main>
   <footer class="site-footer wrap">
-    <a class="brand" href="./"><span class="brand-icon" aria-hidden="true"><span class="camera-icon"></span></span>ScheduleCam</a>
+    <a class="brand" href="./"><span class="brand-icon" aria-hidden="true"><span class="camera-icon"></span></span>Locked Camera</a>
     <nav aria-label="Legal and support">
       <a href="./ja/" lang="ja" hreflang="ja">日本語</a>
       <a href="../privacy/">Privacy Policy</a>
