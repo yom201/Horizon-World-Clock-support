@@ -1,81 +1,5 @@
 "use strict";
 
-const ja = document.documentElement.lang === "ja";
-const locale = ja ? "ja-JP" : "en-US";
-const minute = 60_000;
-const hour = 60 * minute;
-const day = 24 * hour;
-const rad = Math.PI / 180;
-const zenith = -0.8333;
-// Build formatters for the four visible places only.
-const defaultNames = ["Los Angeles", "New York", "London", "Tokyo"];
-const catalog = typeof horizonCities === "undefined" ? [
-  ["Los Angeles", "ロサンゼルス", "US", "America/Los_Angeles", 34.0522, -118.2428],
-  ["New York", "ニューヨーク", "US", "America/New_York", 40.7142, -74.0064],
-  ["London", "ロンドン", "GB", "Europe/London", 51.5083, -0.1253],
-  ["Tokyo", "東京", "JP", "Asia/Tokyo", 35.6544, 139.7447],
-] : horizonCities;
-const cityName = (place) => place[ja ? 1 : 0];
-const defaults = defaultNames.map(name => catalog.find(place => place[0] === name));
-const selected = defaults.slice();
-
-// IANA tzdb 2026f. Only apply these changes on engines with outdated rules.
-// Keep historical dates intact and let up-to-date engines handle future changes.
-const ruleUpdates = {
-  "America/Vancouver": [Date.UTC(2026, 2, 8, 10), Infinity, "Etc/GMT+7"],
-  "Africa/Casablanca": [Date.UTC(2026, 8, 20, 1), Infinity, "UTC"],
-  "America/Havana": [Date.UTC(2026, 2, 8, 5), Date.UTC(2027, 10, 7, 5), "Etc/GMT+4"],
-};
-
-function formatters(timeZone) {
-  return {
-    clock: new Intl.DateTimeFormat("en-GB", { timeZone, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }),
-    date: new Intl.DateTimeFormat(locale, { timeZone, month: ja ? "numeric" : "short", day: "numeric" }),
-    parts: new Intl.DateTimeFormat("en-GB", { timeZone, year: "numeric", month: "numeric", day: "numeric",
-      hour: "numeric", minute: "numeric", hourCycle: "h23" }),
-  };
-}
-
-function makeCity(place) {
-  const [, , , timeZone, lat, lon] = place;
-  const local = formatters(timeZone);
-  const change = ruleUpdates[timeZone];
-  if (change) {
-    const [start, end, zone] = change;
-    const updated = formatters(zone);
-    const sample = Date.UTC(2026, 11, 13, 12);
-    if (local.clock.format(sample) !== updated.clock.format(sample)) {
-      const at = t => t >= start && t < end ? updated : local;
-      return {
-        lat, lon,
-        clock: { format: t => at(t).clock.format(t) },
-        date: { format: t => at(t).date.format(t) },
-        parts: { formatToParts: t => at(t).parts.formatToParts(t) },
-      };
-    }
-  }
-  return { lat, lon, ...local };
-}
-
-// Calculate from full civil dates so the sign survives midnight and the date line.
-function offsetMinutes(city, instant) {
-  const p = Object.fromEntries(city.parts.formatToParts(instant).map(part => [part.type, part.value]));
-  return Date.UTC(+p.year, p.month - 1, +p.day, +p.hour, +p.minute) / minute - Math.floor(instant / minute);
-}
-
-function difference(minutes) {
-  if (!minutes) return ja ? "時差なし" : "Same time";
-  const value = Math.abs(minutes);
-  return (minutes < 0 ? "−" : "+") + Math.floor(value / 60) + ":" + String(value % 60).padStart(2, "0");
-}
-
-const utcClock = new Intl.DateTimeFormat("en-GB", {
-  timeZone: "UTC", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
-});
-const utcStart = (time) => Math.floor(time / day) * day;
-const isoDay = (time) => new Date(time).toISOString().slice(0, 10);
-const clamp = (number, min, max) => Math.min(max, Math.max(min, number));
-
 function solarAltitude(time, city) {
   // Same Meeus/NOAA solar coordinates and altitude threshold as the app's SolarCalculator.
   const century = (time / day + 2440587.5 - 2451545) / 36525;
@@ -260,7 +184,7 @@ function viewOf(row, city) {
 
     if (phase) {
       row.querySelector(".clock-date").textContent = localDate;
-      phase.textContent = daylight ? (ja ? "昼" : "Day") : (ja ? "夜" : "Night");
+      phase.textContent = daylight ? (clockCopy?.day ?? (ja ? "昼" : "Day")) : (clockCopy?.night ?? (ja ? "夜" : "Night"));
       row.classList.toggle("is-day", daylight);
     }
 
@@ -282,12 +206,13 @@ const demoRows = [...document.querySelectorAll(".demo-row")];
 const liveUtc = document.querySelector("#live-utc");
 const reference = document.querySelector("#reference");
 const resetCities = document.querySelector("#restore-cities");
-const picker = document.querySelector("#city-picker");
-const search = document.querySelector("#city-search");
-const results = document.querySelector("#city-results");
-const count = document.querySelector("#result-count");
+const selected = linkPlaces(4, defaults);
+const initialBase = new URLSearchParams(location.hash.slice(1)).get("base");
+const copySelection = document.querySelector("#copy-clocks");
+const copyStatus = document.querySelector("#copy-status");
+const converter = document.querySelector("#convert-selection");
 const cities = [], liveViews = [], demoViews = [];
-let editing = 0;
+
 
 function setPlace(index, place) {
   const city = makeCity(place);
@@ -296,7 +221,7 @@ function setPlace(index, place) {
   cities[index] = city;
   const button = liveRows[index].querySelector(".clock-city");
   button.textContent = name;
-  button.setAttribute("aria-label", ja ? name + "を変更" : "Change " + name);
+  button.setAttribute("aria-label", clockCopy ? clockCopy.pick + " · " + name : ja ? name + "を変更" : "Change " + name);
   demoRows[index].querySelector("strong").textContent = name;
   reference.options[index].textContent = name;
   liveViews[index] = viewOf(liveRows[index], city);
@@ -311,99 +236,57 @@ function renderLive() {
   const base = reference.selectedIndex;
   liveViews.forEach((render, i) => {
     render(now);
+    liveRows[i].querySelector(".clock-zone").textContent = utcLabel(offsets[i]);
     liveRows[i].querySelector(".clock-diff").textContent = i === base
-      ? (ja ? "基準" : "Base") : difference(offsets[i] - offsets[base]);
+      ? (clockCopy?.base ?? (ja ? "基準" : "Base")) : difference(offsets[i] - offsets[base]);
   });
   resetCities.disabled = base === 0 && selected.every((place, i) => place === defaults[i]);
 }
 
-const normalize = s => s.normalize("NFKC").toLowerCase()
-  .replace(/[ぁ-ゖ]/g, ch => String.fromCharCode(ch.charCodeAt(0) + 96))
-  .normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\p{L}\p{N}]/gu, "");
-const countries = typeof Intl.DisplayNames === "function" ? new Intl.DisplayNames([locale], { type: "region" }) : null;
-let choices;
-let enterChoice = null;
-function listCities() {
-  if (!choices) {
-    const compare = new Intl.Collator(locale).compare;
-    choices = catalog.map(place => {
-      const country = countries?.of(place[2]) || place[2];
-      const terms = [place[0], place[1], place[2], country].map(normalize);
-      return { place, country, terms };
-    }).sort((a, b) => compare(cityName(a.place), cityName(b.place)));
-  }
-  const query = normalize(search.value);
-  const matches = choices.filter(c => c.terms.some(x => x.includes(query)));
-  if (query) {
-    const rank = c => c.terms.slice(0, 2).includes(query) ? 0 : c.terms.some(x => x.startsWith(query)) ? 1 : 2;
-    matches.sort((a, b) => rank(a) - rank(b));
-  }
-  const exact = matches.filter(c => c.terms.slice(0, 2).includes(query));
-  const candidate = exact.length === 1 ? exact[0] : (matches.length === 1 ? matches[0] : null);
-  enterChoice = null;
-  const fragment = document.createDocumentFragment();
-  for (const {place, country} of matches) {
-    const item = document.createElement("button");
-    item.type = "button";
-    const detail = document.createElement("small");
-    const used = selected.indexOf(place);
-    detail.textContent = country + (used >= 0 ? (ja ? " · 表示中" : " · In use") : "");
-    item.append(cityName(place), detail);
-    item.disabled = used >= 0;
-    if (query && !item.disabled && place === candidate?.place) enterChoice = item;
-    item.addEventListener("click", () => {
-      try {
-        setPlace(editing, place);
-      } catch (error) {
-        if (!(error instanceof RangeError)) throw error;
-        count.textContent = ja ? "このブラウザは選んだタイムゾーンに対応していません。" : "This browser does not support that time zone.";
-        return;
-      }
-      renderLive();
-      renderDemo();
-      picker.close();
-    });
-    fragment.append(item);
-  }
-  count.textContent = matches.length ? (ja ? matches.length + "件" : matches.length + (matches.length === 1 ? " result" : " results"))
-    : (ja ? "該当する都市がありません" : "No cities found");
-  results.replaceChildren(fragment);
-  results.scrollTop = 0;
+function selectionHash() {
+  return cityFragment(selected) + "&base=" + cityKey(selected[reference.selectedIndex]);
 }
-
-liveRows.forEach((row, i) => {
-  setPlace(i, selected[i]);
-  const button = row.querySelector(".clock-city");
-  button.disabled = catalog.length <= 4 || !picker.showModal;
-  button.addEventListener("click", () => {
-    editing = i;
-    pause();
-    search.value = "";
-    const name = cityName(selected[i]);
-    document.querySelector("#picker-context").textContent = ja ? name + "の代わりに表示する都市を検索" : "Find a city to replace " + name;
-    picker.showModal();
-    listCities();
-    search.focus();
-  });
+function updateLinks() {
+  const origin = selected[reference.selectedIndex];
+  const target = selected.find(p => p !== origin);
+  converter.hash = cityFragment([origin, target]);
+  const hash = selectionHash();
+  for (const link of document.querySelectorAll(".language, .language-list a")) {
+    link.hash = hash;
+  }
+  copyStatus.textContent = "";
+}
+selected.forEach((place, i) => setPlace(i, place));
+bindPicker(liveRows.map(row => row.querySelector(".clock-city")), selected, (i, place) => {
+  setPlace(i, place);
+  renderLive();
+  renderDemo();
+  updateLinks();
+}, () => pause());
+copySelection.hidden = false;
+copySelection.addEventListener("click", async () => {
+  const url = new URL(location.pathname, location.origin);
+  url.hash = selectionHash();
+  try {
+    await navigator.clipboard.writeText(url.href);
+    copyStatus.textContent = clockCopy?.copied ?? (ja ? "リンクをコピーしました" : "Link copied");
+  } catch {
+    const box = document.createElement("input");
+    box.readOnly = true;
+    box.value = url.href;
+    box.setAttribute("aria-label", clockCopy?.link ?? (ja ? "都市の共有リンク" : "Link to these cities"));
+    copyStatus.replaceChildren(box);
+    box.select();
+  }
 });
-search.addEventListener("input", listCities);
-search.addEventListener("keydown", event => {
-  if (event.isComposing) return;
-  const first = results.querySelector("button:enabled");
-  if (event.key === "ArrowDown" && first) { event.preventDefault(); first.focus(); }
-  if (event.key === "Enter") { event.preventDefault(); enterChoice?.click(); }
-});
-picker.addEventListener("close", () => {
-  enterChoice = null;
-  results.replaceChildren();
-  liveRows[editing].querySelector(".clock-city").focus({preventScroll: true});
-});
-reference.selectedIndex = 0;
+reference.selectedIndex = Math.max(0, selected.indexOf(placesByKey.get(initialBase)));
+updateLinks();
 reference.disabled = false;
-reference.addEventListener("change", renderLive);
+reference.addEventListener("change", () => { renderLive(); updateLinks(); });
 resetCities.addEventListener("click", () => {
   defaults.forEach((place, i) => setPlace(i, place));
   reference.selectedIndex = 0;
+  updateLinks();
   renderLive();
   renderDemo();
 });
@@ -449,7 +332,7 @@ function pause() {
   if (animation !== null) window.clearInterval(animation);
   animation = null;
   play.querySelector("span").textContent = "▶";
-  play.setAttribute("aria-label", ja ? "再生" : "Play");
+  play.setAttribute("aria-label", clockCopy?.play ?? (ja ? "再生" : "Play"));
 }
 
 play.addEventListener("click", () => {
@@ -459,7 +342,7 @@ play.addEventListener("click", () => {
   }
   if (!date.value || !date.validity.valid) return;
   play.querySelector("span").textContent = "Ⅱ";
-  play.setAttribute("aria-label", ja ? "一時停止" : "Pause");
+  play.setAttribute("aria-label", clockCopy?.pause ?? (ja ? "一時停止" : "Pause"));
   animation = window.setInterval(() => {
     slider.value = (Number(slider.value) + (motion.matches ? 36 : 12)) % 1440;
     renderDemo();
@@ -478,3 +361,14 @@ document.addEventListener("visibilitychange", () => {
 });
 pause();
 renderDemo();
+
+window.addEventListener("hashchange", () => {
+  if (!location.hash.startsWith("#cities=")) return;
+  pause();
+  linkPlaces(4, defaults).forEach((place, i) => setPlace(i, place));
+  const base = new URLSearchParams(location.hash.slice(1)).get("base");
+  reference.selectedIndex = Math.max(0, selected.indexOf(placesByKey.get(base)));
+  renderLive();
+  renderDemo();
+  updateLinks();
+});

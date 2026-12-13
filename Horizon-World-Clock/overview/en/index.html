@@ -82,6 +82,17 @@
   <link rel="canonical" href="https://support.ichitap.com/Horizon-World-Clock/overview/en/">
   <link rel="alternate" hreflang="ja" href="https://support.ichitap.com/Horizon-World-Clock/overview/">
   <link rel="alternate" hreflang="en" href="https://support.ichitap.com/Horizon-World-Clock/overview/en/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://support.ichitap.com/Horizon-World-Clock/overview/zh-hans/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://support.ichitap.com/Horizon-World-Clock/overview/zh-hant/">
+  <link rel="alternate" hreflang="hi" href="https://support.ichitap.com/Horizon-World-Clock/overview/hi/">
+  <link rel="alternate" hreflang="es" href="https://support.ichitap.com/Horizon-World-Clock/overview/es/">
+  <link rel="alternate" hreflang="ar" href="https://support.ichitap.com/Horizon-World-Clock/overview/ar/">
+  <link rel="alternate" hreflang="fr" href="https://support.ichitap.com/Horizon-World-Clock/overview/fr/">
+  <link rel="alternate" hreflang="bn" href="https://support.ichitap.com/Horizon-World-Clock/overview/bn/">
+  <link rel="alternate" hreflang="pt" href="https://support.ichitap.com/Horizon-World-Clock/overview/pt/">
+  <link rel="alternate" hreflang="id" href="https://support.ichitap.com/Horizon-World-Clock/overview/id/">
+  <link rel="alternate" hreflang="ur" href="https://support.ichitap.com/Horizon-World-Clock/overview/ur/">
+  <link rel="alternate" hreflang="ru" href="https://support.ichitap.com/Horizon-World-Clock/overview/ru/">
   <link rel="alternate" hreflang="x-default" href="https://support.ichitap.com/Horizon-World-Clock/overview/en/">
   <link rel="icon" type="image/webp" href="../assets/icon.webp">
   <meta property="og:type" content="website">
@@ -91,9 +102,11 @@
   <meta property="og:image" content="https://support.ichitap.com/Horizon-World-Clock/overview/assets/share.jpg">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="../styles.css?v=world-20261213">
+  <link rel="preload" href="../assets/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css?v=tools-20261213">
   <script src="../cities.js?v=20261213" defer></script>
-  <script src="../clock.js?v=20261213" defer></script>
+  <script src="../time.js?v=locales-1" defer></script>
+  <script src="../clock.js?v=locales-1" defer></script>
   <script src="../weather.js?v=20261119" defer></script>
   <script type="application/ld+json">
 {
@@ -136,6 +149,8 @@
   ]
 }
   </script>
+  <link rel="stylesheet" href="../languages.css?v=1">
+  <script src="../languages.js?v=1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -147,7 +162,24 @@
       </a>
       <nav class="nav" aria-label="Main navigation">
         <a class="nav-demo" href="#daylight">Daylight demo</a>
-        <a class="language" lang="ja" hreflang="ja" href="../">日本語</a>
+        <details class="language-picker">
+          <summary aria-label="Language · English">English</summary>
+          <div class="language-list">
+            <a lang="ja" dir="auto" hreflang="ja" href="../">日本語</a>
+            <a lang="en" dir="auto" hreflang="en" href="../en/" aria-current="page">English</a>
+            <a lang="zh-Hans" dir="auto" hreflang="zh-Hans" href="../zh-hans/">简体中文</a>
+            <a lang="zh-Hant" dir="auto" hreflang="zh-Hant" href="../zh-hant/">繁體中文</a>
+            <a lang="hi" dir="auto" hreflang="hi" href="../hi/">हिन्दी</a>
+            <a lang="es" dir="auto" hreflang="es" href="../es/">Español</a>
+            <a lang="ar" dir="auto" hreflang="ar" href="../ar/">العربية</a>
+            <a lang="fr" dir="auto" hreflang="fr" href="../fr/">Français</a>
+            <a lang="bn" dir="auto" hreflang="bn" href="../bn/">বাংলা</a>
+            <a lang="pt" dir="auto" hreflang="pt" href="../pt/">Português</a>
+            <a lang="id" dir="auto" hreflang="id" href="../id/">Bahasa Indonesia</a>
+            <a lang="ur" dir="auto" hreflang="ur" href="../ur/">اردو</a>
+            <a lang="ru" dir="auto" hreflang="ru" href="../ru/">Русский</a>
+          </div>
+        </details>
         <a class="nav-store" href="https://apps.apple.com/us/app/horizon-world-clock/id6823687302">App Store <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
@@ -164,35 +196,42 @@
           <p class="hero-intro">Compare local times and dates in four places. Select a city name to choose from 494 cities and regions.</p>
         </div>
         <div class="live-panel" id="world-clock" role="region" aria-label="Current time in four cities">
+          <p class="link-warning" role="alert"></p>
           <div class="live-heading"><span><i aria-hidden="true"></i>Local time now</span><time id="live-utc">UTC</time></div>
           <ul id="live-clocks" class="live-clocks"><li class="clock" data-city="la">
           <canvas width="216" height="216" aria-hidden="true"></canvas>
           <button class="clock-city" type="button" aria-haspopup="dialog" aria-controls="city-picker" disabled>Los Angeles</button>
           <span class="clock-reading"><time>–:–</time><span aria-hidden="true">·</span><span class="clock-phase">—</span></span>
-          <span class="clock-meta"><span class="clock-date"></span><span class="clock-diff"></span></span>
+          <span class="clock-meta"><span class="clock-date"></span><span class="clock-diff"></span><span class="clock-zone"></span></span>
         </li>
         <li class="clock" data-city="ny">
           <canvas width="216" height="216" aria-hidden="true"></canvas>
           <button class="clock-city" type="button" aria-haspopup="dialog" aria-controls="city-picker" disabled>New York</button>
           <span class="clock-reading"><time>–:–</time><span aria-hidden="true">·</span><span class="clock-phase">—</span></span>
-          <span class="clock-meta"><span class="clock-date"></span><span class="clock-diff"></span></span>
+          <span class="clock-meta"><span class="clock-date"></span><span class="clock-diff"></span><span class="clock-zone"></span></span>
         </li>
         <li class="clock" data-city="london">
           <canvas width="216" height="216" aria-hidden="true"></canvas>
           <button class="clock-city" type="button" aria-haspopup="dialog" aria-controls="city-picker" disabled>London</button>
           <span class="clock-reading"><time>–:–</time><span aria-hidden="true">·</span><span class="clock-phase">—</span></span>
-          <span class="clock-meta"><span class="clock-date"></span><span class="clock-diff"></span></span>
+          <span class="clock-meta"><span class="clock-date"></span><span class="clock-diff"></span><span class="clock-zone"></span></span>
         </li>
         <li class="clock" data-city="tokyo">
           <canvas width="216" height="216" aria-hidden="true"></canvas>
           <button class="clock-city" type="button" aria-haspopup="dialog" aria-controls="city-picker" disabled>Tokyo</button>
           <span class="clock-reading"><time>–:–</time><span aria-hidden="true">·</span><span class="clock-phase">—</span></span>
-          <span class="clock-meta"><span class="clock-date"></span><span class="clock-diff"></span></span>
+          <span class="clock-meta"><span class="clock-date"></span><span class="clock-diff"></span><span class="clock-zone"></span></span>
         </li>
         </ul>
           <div class="compare-bar">
             <label>Time difference from <select id="reference" disabled><option value="0">Los Angeles</option><option value="1">New York</option><option value="2">London</option><option value="3">Tokyo</option></select></label>
             <button id="restore-cities" type="button" disabled>Reset cities</button>
+          </div>
+          <div class="tool-links clock-links">
+            <a id="convert-selection" href="time-zone-converter.html">Time zone converter</a>
+            <a href="city-times.html">Local times by city</a>
+            <button type="button" id="copy-clocks" hidden>Copy clock link</button>
+            <span role="status" id="copy-status"></span>
           </div>
           <noscript><p>Enable JavaScript to use the live clocks and city search.</p></noscript>
         </div>
@@ -362,7 +401,7 @@
       <h2 id="questions-title">Frequently asked questions</h2>
       <dl>
           <div><dt>How do I compare time zones?</dt><dd>Select a city name in the <a href="#world-clock">world clock</a> to replace it. Set “Time difference from” to your starting city. A plus sign means the other city is ahead. Check the dates too, especially when calling across the Pacific.</dd></div>
-          <div><dt>Does the world clock account for daylight saving time?</dt><dd>Yes. When it’s noon in London, it’s 9 pm in Tokyo during UK standard time and 8 pm during British Summer Time. Choose your meeting date in the <a href="#daylight">daylight comparison</a> to check the times for that day.</dd></div>
+          <div><dt>Does the world clock account for daylight saving time?</dt><dd>Yes. When it’s noon in London, it’s 9 pm in Tokyo during UK standard time and 8 pm during British Summer Time. Enter your meeting date and time in the <a href="time-zone-converter.html">time zone converter</a> to see the local time at your destination.</dd></div>
           <div><dt>Can I show different cities on different iPhone widgets?</dt><dd>Yes. Choose four different cities per widget and add separate widgets for work, family or travel. See <a href="iphone-world-clock-widget/">how to add a widget and choose its cities</a>.</dd></div>
           <div><dt>How are sunrise and sunset times calculated?</dt><dd>Horizon uses the city’s coordinates and local date. The sun on the dial shows how far the city is through daylight. Terrain and elevation can affect when you see the sun locally.</dd></div>
           <div><dt>Can the clock show weather and temperature?</dt><dd>The iPhone app can show animated weather and temperature on the dial. Weather effects and temperature are separate settings, and you can choose Celsius or Fahrenheit. <a href="#weather">Preview all five weather patterns and the temperature display</a>.</dd></div>
