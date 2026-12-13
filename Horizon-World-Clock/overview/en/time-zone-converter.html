@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080c15">
+  <meta name="description" content="Convert a date and time between any two of 494 cities and regions. Check daylight saving, date changes and overlapping working hours in an hourly meeting planner.">
+  <title>Time Zone Converter &amp; Meeting Planner | Horizon World Clock</title>
+  <link rel="canonical" href="https://support.ichitap.com/Horizon-World-Clock/overview/en/time-zone-converter.html">
+  <link rel="alternate" hreflang="ja" href="https://support.ichitap.com/Horizon-World-Clock/overview/time-zone-converter.html">
+  <link rel="alternate" hreflang="en" href="https://support.ichitap.com/Horizon-World-Clock/overview/en/time-zone-converter.html">
+  <link rel="alternate" hreflang="x-default" href="https://support.ichitap.com/Horizon-World-Clock/overview/en/time-zone-converter.html">
+  <link rel="icon" type="image/webp" href="../assets/icon.webp">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Time Zone Converter &amp; Meeting Planner | Horizon World Clock">
+  <meta property="og:description" content="Convert a date and time between any two of 494 cities and regions. Check daylight saving, date changes and overlapping working hours in an hourly meeting planner.">
+  <meta property="og:url" content="https://support.ichitap.com/Horizon-World-Clock/overview/en/time-zone-converter.html">
+  <meta property="og:image" content="https://support.ichitap.com/Horizon-World-Clock/overview/assets/share.jpg">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="../assets/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css?v=tools-20261213">
+  <script src="../cities.js?v=20261213" defer></script>
+  <script src="../time.js?v=20261213" defer></script>
+  <script src="../converter.js?v=20261213" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Time Zone Converter & Meeting Planner | Horizon World Clock",
+  "description": "Convert a date and time between any two of 494 cities and regions. Check daylight saving, date changes and overlapping working hours in an hourly meeting planner.",
+  "url": "https://support.ichitap.com/Horizon-World-Clock/overview/en/time-zone-converter.html",
+  "inLanguage": "en",
+  "publisher": {
+    "@type": "Organization",
+    "name": "ICHITAP"
+  },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "World Clock",
+        "item": "https://support.ichitap.com/Horizon-World-Clock/overview/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Time zone converter",
+        "item": "https://support.ichitap.com/Horizon-World-Clock/overview/en/time-zone-converter.html"
+      }
+    ]
+  }
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="header">
+    <div class="shell header-inner">
+      <a class="brand" href="./">
+        <img src="../assets/icon.webp" width="37" height="37" alt="">
+        <span>Horizon<span class="brand-secondary"> World Clock</span></span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a class="language" lang="ja" hreflang="ja" href="../time-zone-converter.html">日本語</a>
+        <a class="nav-store" href="https://apps.apple.com/us/app/horizon-world-clock/id6823687302">App Store <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="shell tools">
+      <header class="guide-intro">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="./">World Clock</a><span aria-hidden="true">/</span><span aria-current="page">Time zone converter</span></nav>
+        <h1 id="converter-title" tabindex="-1">Time Zone Converter</h1>
+        <p>Choose two of 494 cities and regions, then enter a local date and time. The table accounts for daylight saving and date changes so you can find a time that works for both cities.</p>
+      </header>
+      <p class="link-warning" role="alert"></p>
+      <section class="plan" aria-label="Time zone converter">
+        <div class="plan-cities">
+          <div>
+            <p class="direction">From</p>
+            <button type="button" id="from-city" class="clock-city" aria-haspopup="dialog" aria-controls="city-picker" disabled>New York</button>
+            <div class="plan-fields">
+              <label>Local date<input type="date" id="from-date" min="2000-01-01" max="2099-12-31" disabled></label>
+              <label>Local time<input type="time" id="from-time" disabled></label>
+            </div>
+            <label id="repeat-option" hidden><input type="checkbox" id="second-occurrence"> Use the second occurrence after clocks go back</label>
+            <p id="from-zone"></p>
+          </div>
+          <div>
+            <p class="direction">To</p>
+            <button type="button" id="to-city" class="clock-city" aria-haspopup="dialog" aria-controls="city-picker" disabled>London</button>
+            <div id="result" aria-live="polite" hidden>
+              <strong id="to-clock"></strong>
+              <span id="to-date"></span>
+              <p id="to-zone"></p>
+            </div>
+            <p id="time-message" role="status"></p>
+          </div>
+        </div>
+        <div class="tool-links plan-actions">
+          <button type="button" id="swap" disabled>Swap cities</button>
+          <button type="button" id="now" disabled>Use current time</button>
+          <button type="button" id="copy-plan" disabled>Copy time link</button>
+          <span id="copy-feedback" role="status"></span>
+        </div>
+        <noscript><p>Enable JavaScript to convert times. See the seasonal examples below.</p></noscript>
+      </section>
+      <dialog id="city-picker" aria-labelledby="picker-title">
+        <form method="dialog">
+          <h2 id="picker-title">Choose a city</h2>
+          <button type="submit" value="cancel">Close</button>
+        </form>
+        <label for="city-search" id="picker-context">Search cities</label>
+        <input type="search" id="city-search" autocomplete="off" autofocus placeholder="City, country or region">
+        <p id="result-count" role="status"></p>
+        <div id="city-results"></div>
+      </dialog>
+      <div class="tool-links plan-more"><a id="back-to-clocks" href="./">Compare on the World Clock</a><a href="city-times.html">Local times by city</a></div>
+      <section id="schedule" hidden>
+        <h2>Hourly meeting planner</h2>
+        <p id="work-note"></p>
+        <table>
+          <caption id="schedule-date"></caption>
+          <thead><tr><th scope="col" id="from-label"></th><th scope="col" id="to-label"></th></tr></thead>
+          <tbody id="hours-body"></tbody>
+        </table>
+      </section>
+      <section class="examples conversions">
+        <h2>How daylight saving changes the time difference</h2>
+        <p>At 23:00 in Tokyo, the time in London and New York depends on the date. The US and UK start daylight saving on different days. On March 15, 2027, London is four hours ahead of New York instead of the usual five. Choose a date to see the full day.</p>
+        <table>
+          <thead><tr><th scope="col">2027</th><th scope="col">London</th><th scope="col">New York</th><th scope="col">Tokyo</th></tr></thead>
+          <tbody><tr><th scope="row"><a href="#cities=london,new-york&amp;at=30000360">Jan 15</a></th><td>14:00</td><td>09:00</td><td>23:00</td></tr>
+<tr><th scope="row"><a href="#cities=london,new-york&amp;at=30085320">Mar 15</a></th><td>14:00</td><td>10:00</td><td>23:00</td></tr>
+<tr><th scope="row"><a href="#cities=london,new-york&amp;at=30261000">Jul 15</a></th><td>15:00</td><td>10:00</td><td>23:00</td></tr>
+</tbody>
+        </table>
+      </section>
+      <section class="conversions">
+        <h2>Compare two cities</h2>
+        <div class="tool-links"><a href="#cities=tokyo,new-york">Tokyo → New York</a><a href="#cities=london,tokyo">London → Tokyo</a><a href="#cities=new-york,london">New York → London</a><a href="#cities=los-angeles,new-york">Los Angeles → New York</a><a href="#cities=mumbai,london">Mumbai → London</a><a href="#cities=sydney,singapore">Sydney → Singapore</a></div>
+      </section>
+
+      <nav class="tool-links related" aria-label="Related pages"><a href="./">World Clock</a><a href="city-times.html">Local times by city</a><a href="iphone-world-clock-widget/">iPhone widget setup</a></nav>
+    </div>
+    <p class="shell data-credit">City data adapted from <a href="https://www.geonames.org/">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), with edited English and Japanese names.</p>
+  </main>
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <small>© 2026 ICHITAP</small>
+      <nav aria-label="Footer">
+        <a href="../../#english">Support</a>
+        <a href="../../privacy.html#english">Privacy</a>
+        <a lang="ja" hreflang="ja" href="../time-zone-converter.html">日本語</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
