@@ -1,0 +1,63 @@
+.language-picker { position:relative; font-size:.84rem; }
+.language-picker summary { color:var(--paper); cursor:pointer; list-style:none; white-space:nowrap; padding:10px 0; }
+.language-picker summary::-webkit-details-marker { display:none }
+.language-picker summary::after { content:"⌄"; margin-inline-start:.5em; color:var(--blue) }
+.language-list { background:#101829; box-shadow:0 16px 42px #0008; border:1px solid #42516a; border-radius:14px; padding:6px; position:absolute; top:100%; inset-inline-end:0; width:min(204px,58vw); max-height:68vh; overflow:auto; z-index:8 }
+.language-list a { display:block; padding:9px 12px; border-radius:8px; font:500 .92rem/1.55 system-ui,sans-serif; }
+.language-list a:is([aria-current],:hover,:focus-visible) { color:#ffdaab; background:#23314a }
+.localized :is(h1,h2,h3,.eyebrow,.price-label,.live-heading,.clock-city) { letter-spacing:normal; line-height:1.23; text-transform:none; }
+.localized .hero h1 { font-size:clamp(2.15rem,5.25vw,5rem); text-wrap:balance; overflow-wrap:anywhere }
+.localized :is(h2,h3,button,.clock-city,.demo-place strong,.demo-legend,dt,dd,.brand) { overflow-wrap:anywhere }
+.localized .demo-place div { min-width:0 }
+.localized .demo-place strong { white-space:normal }
+.localized :is(.clock-reading time,.clock-zone,.clock-diff,.demo-solar,.date-control input,.demo-clock,.timeline-controls,.demo-track,.demo-place time,#live-utc,.pricing dd,.weather-unit-example) { direction:ltr; unicode-bidi:isolate }
+.localized .clock-city { white-space:normal; min-height:2.5em; }
+.localized :is(.clock,.demo-place,.clock-links,.compare-bar select) { min-width:0 }
+.localized .actions,.localized .compare-bar,.localized .compare-bar label,.localized .clock-links,.localized .footer nav,.localized .footer-inner { flex-wrap:wrap }
+.localized .button { text-align:center; white-space:normal; height:auto; max-width:100% }
+.localized .compare-bar select { max-width:min(15rem,74vw) }
+.localized :is(.clock-meta,.clock-reading,.clock-links) { flex-wrap:wrap; white-space:normal }
+.localized .weather-tile strong { overflow-wrap:anywhere }
+.localized .clock-city,.localized .clock-phase,.localized .clock-date,.localized .clock-diff { overflow-wrap:anywhere; max-width:100% }
+.localized .clock-phase { font-size:.78rem }
+.localized .price-label { margin-top:1.5rem }
+.localized .weather-tile { min-width:0 }
+.localized .weather-guide p { overflow-wrap:anywhere }
+.localized .language-tip { color:var(--muted); font-size:.76rem }
+.localized:is(:lang(ur),:lang(ar),:lang(bn),:lang(hi)) { font-family:system-ui,sans-serif; line-height:1.8 }
+.localized:is(:lang(ur),:lang(ar),:lang(bn),:lang(hi)) :is(h1,h2,h3,.clock-city,.clock-phase,.eyebrow,.button,.demo-place,.live-heading) { line-height:1.6; letter-spacing:normal; }
+.localized[dir="rtl"] .demo-track { direction:ltr }
+.localized[dir="rtl"] .demo-solar { direction:ltr }
+.localized[dir="rtl"] .demo-legend span:last-child { direction:ltr; text-align:center }
+.localized[dir="rtl"] .brand { direction:ltr; }
+.localized[dir="rtl"] #city-results button { text-align:start }
+@media(max-width:800px){
+  .localized .nav-demo { display:none }
+  .localized .compare-bar { gap:.7rem }
+  .localized .live-heading { gap:10px; flex-wrap:wrap }
+  .localized .clock-meta { row-gap:2px }
+  .localized .weather-showcase-head { flex-wrap:wrap; gap:10px }
+  .localized .weather-guide,.localized .product-inner { min-width:0 }
+  .localized .demo-legend { font-size:.66rem }
+}
+@media(max-width:520px){
+  .language-picker { font-size:.76rem }
+  .header .header-inner { gap:6px }
+  .language-list { position:fixed; inset:65px 12px auto auto; width:calc(100% - 24px); display:grid; grid-template-columns:repeat(2,1fr) }
+  .language-picker:not([open]) .language-list { display:none }
+  .language-list a { text-align:center; padding:12px 5px }
+  .localized .nav { gap:8px }
+  .localized .nav-store { padding:6px }
+  .localized .clock-links { gap:10px }
+  .localized .actions { align-items:stretch; }
+  .localized .demo-head { gap:12px; flex-wrap:wrap }
+  .localized .pricing { flex-wrap:wrap }
+  .localized .footer nav { gap:18px }
+  .localized .weather-tile strong { font-size:.8rem }
+  .localized .compare-bar label { max-width:100%; gap:.4rem }
+}
+@media(max-width:380px){
+  .header .brand-secondary,.header .nav-store span { display:none }
+  .header .brand { gap:5px; font-size:.93rem }
+  .header .brand img { width:28px;height:28px }
+}

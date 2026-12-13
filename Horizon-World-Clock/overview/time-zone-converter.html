@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080c15">
+  <meta name="description" content="494の都市・地域から2つを選び、指定した日時の時差を夏時間も含めて計算。日付の違いや、両都市の勤務時間が重なる時間帯を一覧で確認できます。">
+  <title>時差計算・早見表｜海外との会議時間を換算 | Horizon World Clock</title>
+  <link rel="canonical" href="https://support.ichitap.com/Horizon-World-Clock/overview/time-zone-converter.html">
+  <link rel="alternate" hreflang="ja" href="https://support.ichitap.com/Horizon-World-Clock/overview/time-zone-converter.html">
+  <link rel="alternate" hreflang="en" href="https://support.ichitap.com/Horizon-World-Clock/overview/en/time-zone-converter.html">
+  <link rel="alternate" hreflang="x-default" href="https://support.ichitap.com/Horizon-World-Clock/overview/en/time-zone-converter.html">
+  <link rel="icon" type="image/webp" href="assets/icon.webp">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="時差計算・早見表｜海外との会議時間を換算 | Horizon World Clock">
+  <meta property="og:description" content="494の都市・地域から2つを選び、指定した日時の時差を夏時間も含めて計算。日付の違いや、両都市の勤務時間が重なる時間帯を一覧で確認できます。">
+  <meta property="og:url" content="https://support.ichitap.com/Horizon-World-Clock/overview/time-zone-converter.html">
+  <meta property="og:image" content="https://support.ichitap.com/Horizon-World-Clock/overview/assets/share.jpg">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="assets/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=tools-20261213">
+  <script src="cities.js?v=20261213" defer></script>
+  <script src="time.js?v=20261213" defer></script>
+  <script src="converter.js?v=20261213" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "時差計算・早見表｜海外との会議時間を換算 | Horizon World Clock",
+  "description": "494の都市・地域から2つを選び、指定した日時の時差を夏時間も含めて計算。日付の違いや、両都市の勤務時間が重なる時間帯を一覧で確認できます。",
+  "url": "https://support.ichitap.com/Horizon-World-Clock/overview/time-zone-converter.html",
+  "inLanguage": "ja",
+  "publisher": {
+    "@type": "Organization",
+    "name": "ICHITAP"
+  },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "世界時計",
+        "item": "https://support.ichitap.com/Horizon-World-Clock/overview/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "時差換算",
+        "item": "https://support.ichitap.com/Horizon-World-Clock/overview/time-zone-converter.html"
+      }
+    ]
+  }
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <header class="header">
+    <div class="shell header-inner">
+      <a class="brand" href="./">
+        <img src="assets/icon.webp" width="37" height="37" alt="">
+        <span>Horizon<span class="brand-secondary"> World Clock</span></span>
+      </a>
+      <nav class="nav" aria-label="メインメニュー">
+        <a class="language" lang="en" hreflang="en" href="en/time-zone-converter.html">English</a>
+        <a class="nav-store" href="https://apps.apple.com/jp/app/horizon-world-clock/id6823687302">App Store <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="shell tools">
+      <header class="guide-intro">
+        <nav class="crumbs" aria-label="現在位置"><a href="./">世界時計</a><span aria-hidden="true">/</span><span aria-current="page">時差換算</span></nav>
+        <h1 id="converter-title" tabindex="-1">時差計算・早見表</h1>
+        <p>494の都市・地域から2つを選び、基準の都市の日付と時刻を指定します。夏時間や日付の違いを反映した時差表で、海外との会議に適した時間を探せます。</p>
+      </header>
+      <p class="link-warning" role="alert"></p>
+      <section class="plan" aria-label="時差換算">
+        <div class="plan-cities">
+          <div>
+            <p class="direction">基準の都市</p>
+            <button type="button" id="from-city" class="clock-city" aria-haspopup="dialog" aria-controls="city-picker" disabled>東京</button>
+            <div class="plan-fields">
+              <label>現地の日付<input type="date" id="from-date" min="2000-01-01" max="2099-12-31" disabled></label>
+              <label>現地時刻<input type="time" id="from-time" disabled></label>
+            </div>
+            <label id="repeat-option" hidden><input type="checkbox" id="second-occurrence"> 時計を戻した後の2回目の時刻を使う</label>
+            <p id="from-zone"></p>
+          </div>
+          <div>
+            <p class="direction">換算先の都市</p>
+            <button type="button" id="to-city" class="clock-city" aria-haspopup="dialog" aria-controls="city-picker" disabled>ニューヨーク</button>
+            <div id="result" aria-live="polite" hidden>
+              <strong id="to-clock"></strong>
+              <span id="to-date"></span>
+              <p id="to-zone"></p>
+            </div>
+            <p id="time-message" role="status"></p>
+          </div>
+        </div>
+        <div class="tool-links plan-actions">
+          <button type="button" id="swap" disabled>都市を入れ替え</button>
+          <button type="button" id="now" disabled>現在時刻に戻す</button>
+          <button type="button" id="copy-plan" disabled>日時のリンクをコピー</button>
+          <span id="copy-feedback" role="status"></span>
+        </div>
+        <noscript><p>時差換算にはJavaScriptが必要です。下の表で季節ごとの時差の例を確認できます。</p></noscript>
+      </section>
+      <dialog id="city-picker" aria-labelledby="picker-title">
+        <form method="dialog">
+          <h2 id="picker-title">都市を選択</h2>
+          <button type="submit" value="cancel">閉じる</button>
+        </form>
+        <label for="city-search" id="picker-context">都市を検索</label>
+        <input type="search" id="city-search" autocomplete="off" autofocus placeholder="都市名・国名・地域名">
+        <p id="result-count" role="status"></p>
+        <div id="city-results"></div>
+      </dialog>
+      <div class="tool-links plan-more"><a id="back-to-clocks" href="./">世界時計で比較</a><a href="city-times.html">都市別の現在時刻</a></div>
+      <section id="schedule" hidden>
+        <h2>時差早見表</h2>
+        <p id="work-note"></p>
+        <table>
+          <caption id="schedule-date"></caption>
+          <thead><tr><th scope="col" id="from-label"></th><th scope="col" id="to-label"></th></tr></thead>
+          <tbody id="hours-body"></tbody>
+        </table>
+      </section>
+      <section class="examples conversions">
+        <h2>夏時間で変わる時差</h2>
+        <p>東京で23時のとき、ロンドンとニューヨークは何時でしょうか。英国と米国は夏時間の開始日が異なるため、2027年3月15日には両都市の時差が通常の5時間から4時間になります。日付を選ぶとその日の時差表を開けます。</p>
+        <table>
+          <thead><tr><th scope="col">2027年</th><th scope="col">ロンドン</th><th scope="col">ニューヨーク</th><th scope="col">東京</th></tr></thead>
+          <tbody><tr><th scope="row"><a href="#cities=london,new-york&amp;at=30000360">1月15日</a></th><td>14:00</td><td>09:00</td><td>23:00</td></tr>
+<tr><th scope="row"><a href="#cities=london,new-york&amp;at=30085320">3月15日</a></th><td>14:00</td><td>10:00</td><td>23:00</td></tr>
+<tr><th scope="row"><a href="#cities=london,new-york&amp;at=30261000">7月15日</a></th><td>15:00</td><td>10:00</td><td>23:00</td></tr>
+</tbody>
+        </table>
+      </section>
+      <section class="conversions">
+        <h2>都市の組み合わせを選ぶ</h2>
+        <div class="tool-links"><a href="#cities=tokyo,new-york">東京 → ニューヨーク</a><a href="#cities=london,tokyo">ロンドン → 東京</a><a href="#cities=new-york,london">ニューヨーク → ロンドン</a><a href="#cities=los-angeles,new-york">ロサンゼルス → ニューヨーク</a><a href="#cities=mumbai,london">ムンバイ → ロンドン</a><a href="#cities=sydney,singapore">シドニー → シンガポール</a></div>
+      </section>
+
+      <nav class="tool-links related" aria-label="関連ページ"><a href="./">世界時計</a><a href="city-times.html">都市別の現在時刻</a><a href="iphone-world-clock-widget/">iPhoneウィジェットの設定</a></nav>
+    </div>
+    <p class="shell data-credit">都市データの一部は <a href="https://www.geonames.org/">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) を利用し、日英の名称を編集しています。</p>
+  </main>
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <small>© 2026 ICHITAP</small>
+      <nav aria-label="フッター">
+        <a href="../">サポート</a>
+        <a href="../privacy.html">プライバシー</a>
+        <a lang="en" hreflang="en" href="en/time-zone-converter.html">English</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
