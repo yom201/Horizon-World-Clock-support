@@ -17,7 +17,7 @@
 .localized .button { text-align:center; white-space:normal; height:auto; max-width:100% }
 .localized .compare-bar select { max-width:min(15rem,74vw) }
 .localized :is(.clock-meta,.clock-reading,.clock-links) { flex-wrap:wrap; white-space:normal }
-.localized .weather-tile strong { overflow-wrap:anywhere }
+.localized .weather-tile strong { overflow-wrap:anywhere; hyphens:auto; -webkit-hyphens:auto }
 .localized .clock-city,.localized .clock-phase,.localized .clock-date,.localized .clock-diff { overflow-wrap:anywhere; max-width:100% }
 .localized .clock-phase { font-size:.78rem }
 .localized .price-label { margin-top:1.5rem }

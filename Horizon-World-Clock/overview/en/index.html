@@ -103,7 +103,7 @@
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="../assets/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../styles.css?v=tools-20261213">
+  <link rel="stylesheet" href="../styles.css?v=sky-20261219">
   <script src="../cities.js?v=20261213" defer></script>
   <script src="../time.js?v=locales-1" defer></script>
   <script src="../clock.js?v=locales-1" defer></script>
@@ -149,7 +149,7 @@
   ]
 }
   </script>
-  <link rel="stylesheet" href="../languages.css?v=1">
+  <link rel="stylesheet" href="../languages.css?v=2">
   <script src="../languages.js?v=1" defer></script>
 </head>
 <body>
@@ -308,7 +308,7 @@
         <div class="weather-showcase-head">
           <div>
             <h3>See the weather move</h3>
-            <p>The sky on each clock face changes with the city’s current conditions.</p>
+            <p>The sky on each clock face changes with the city’s current conditions and time of day.</p>
           </div>
           <button class="weather-motion" type="button" data-play="Play animations" data-pause="Pause animations" hidden>Play animations</button>
         </div>
@@ -332,7 +332,14 @@
               <img src="../assets/weather/rain.webp" alt="" width="224" height="224" loading="lazy">
               <canvas width="160" height="160" data-weather-sprite="../assets/weather/rain-motion.webp" hidden></canvas>
             </div>
-            <div><strong>Rain</strong><small><span>Fine drops fall in the same direction.</span></small></div>
+            <div><strong>Rain</strong><small><span>Fine drops fall straight down from soft clouds.</span></small></div>
+          </li>
+          <li class="weather-tile">
+            <div class="weather-face" aria-hidden="true">
+              <img src="../assets/weather/storm.webp" alt="" width="224" height="224" loading="lazy">
+              <canvas width="160" height="160" data-weather-sprite="../assets/weather/storm-motion.webp" hidden></canvas>
+            </div>
+            <div><strong>Storm</strong><small><span>Rain falls faster and at a sharper angle.</span></small></div>
           </li>
           <li class="weather-tile">
             <div class="weather-face" aria-hidden="true">
@@ -343,10 +350,24 @@
           </li>
           <li class="weather-tile">
             <div class="weather-face" aria-hidden="true">
-              <img src="../assets/weather/storm.webp" alt="" width="224" height="224" loading="lazy">
-              <canvas width="160" height="160" data-weather-sprite="../assets/weather/storm-motion.webp" hidden></canvas>
+              <img src="../assets/weather/sunrise.webp" alt="" width="224" height="224" loading="lazy">
+              <canvas width="160" height="160" data-weather-sprite="../assets/weather/sunrise-motion.webp" hidden></canvas>
             </div>
-            <div><strong>Storm</strong><small><span>Rain falls faster and at a sharper angle.</span></small></div>
+            <div><strong>Sunrise</strong><small><span>The sky warms as the sun rises.</span></small></div>
+          </li>
+          <li class="weather-tile">
+            <div class="weather-face" aria-hidden="true">
+              <img src="../assets/weather/sunset.webp" alt="" width="224" height="224" loading="lazy">
+              <canvas width="160" height="160" data-weather-sprite="../assets/weather/sunset-motion.webp" hidden></canvas>
+            </div>
+            <div><strong>Sunset</strong><small><span>The sky glows as the sun sets.</span></small></div>
+          </li>
+          <li class="weather-tile">
+            <div class="weather-face" aria-hidden="true">
+              <img src="../assets/weather/night.webp" alt="" width="224" height="224" loading="lazy">
+              <canvas width="160" height="160" data-weather-sprite="../assets/weather/night-motion.webp" hidden></canvas>
+            </div>
+            <div><strong>Night</strong><small><span>A clear night sky with the moon.</span></small></div>
           </li>
         </ul>
         <p class="weather-sample">Rendered using the app’s clock face with sample conditions.</p>
@@ -404,7 +425,7 @@
           <div><dt>Does the world clock account for daylight saving time?</dt><dd>Yes. When it’s noon in London, it’s 9 pm in Tokyo during UK standard time and 8 pm during British Summer Time. Enter your meeting date and time in the <a href="time-zone-converter.html">time zone converter</a> to see the local time at your destination.</dd></div>
           <div><dt>Can I show different cities on different iPhone widgets?</dt><dd>Yes. Choose four different cities per widget and add separate widgets for work, family or travel. See <a href="iphone-world-clock-widget/">how to add a widget and choose its cities</a>.</dd></div>
           <div><dt>How are sunrise and sunset times calculated?</dt><dd>Horizon uses the city’s coordinates and local date. The sun on the dial shows how far the city is through daylight. Terrain and elevation can affect when you see the sun locally.</dd></div>
-          <div><dt>Can the clock show weather and temperature?</dt><dd>The iPhone app can show animated weather and temperature on the dial. Weather effects and temperature are separate settings, and you can choose Celsius or Fahrenheit. <a href="#weather">Preview all five weather patterns and the temperature display</a>.</dd></div>
+          <div><dt>Can the clock show weather and temperature?</dt><dd>The iPhone app can show animated weather and temperature on the dial. Weather effects and temperature are separate settings, and you can choose Celsius or Fahrenheit. <a href="#weather">Preview all eight weather and sky patterns and the temperature display</a>.</dd></div>
       </dl>
     </section>
 

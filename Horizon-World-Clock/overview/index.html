@@ -30,7 +30,7 @@
   <meta property="og:locale" content="ja_JP">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="assets/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=tools-20261213">
+  <link rel="stylesheet" href="styles.css?v=sky-20261219">
   <script src="cities.js?v=20261213" defer></script>
   <script src="time.js?v=locales-1" defer></script>
   <script src="clock.js?v=locales-1" defer></script>
@@ -76,7 +76,7 @@
   ]
 }
   </script>
-  <link rel="stylesheet" href="languages.css?v=1">
+  <link rel="stylesheet" href="languages.css?v=2">
   <script src="languages.js?v=1" defer></script>
 </head>
 <body>
@@ -235,7 +235,7 @@
         <div class="weather-showcase-head">
           <div>
             <h3>天気は、文字盤の動きで</h3>
-            <p>各都市の天気に合わせて、文字盤の空が変わります。</p>
+            <p>各都市の天気と時刻に合わせて、文字盤の空が変わります。</p>
           </div>
           <button class="weather-motion" type="button" data-play="アニメーションを再生" data-pause="アニメーションを一時停止" hidden>アニメーションを再生</button>
         </div>
@@ -259,7 +259,14 @@
               <img src="assets/weather/rain.webp" alt="" width="224" height="224" loading="lazy">
               <canvas width="160" height="160" data-weather-sprite="assets/weather/rain-motion.webp" hidden></canvas>
             </div>
-            <div><strong>雨</strong><small><span>細い雨粒が</span><span>同じ向きに</span><span>流れます。</span></small></div>
+            <div><strong>雨</strong><small><span>細い雨粒が</span><span>雲の下から</span><span>真下に降ります。</span></small></div>
+          </li>
+          <li class="weather-tile">
+            <div class="weather-face" aria-hidden="true">
+              <img src="assets/weather/storm.webp" alt="" width="224" height="224" loading="lazy">
+              <canvas width="160" height="160" data-weather-sprite="assets/weather/storm-motion.webp" hidden></canvas>
+            </div>
+            <div><strong>暴風雨</strong><small><span>雨がより速く、</span><span>斜めに降ります。</span></small></div>
           </li>
           <li class="weather-tile">
             <div class="weather-face" aria-hidden="true">
@@ -270,10 +277,24 @@
           </li>
           <li class="weather-tile">
             <div class="weather-face" aria-hidden="true">
-              <img src="assets/weather/storm.webp" alt="" width="224" height="224" loading="lazy">
-              <canvas width="160" height="160" data-weather-sprite="assets/weather/storm-motion.webp" hidden></canvas>
+              <img src="assets/weather/sunrise.webp" alt="" width="224" height="224" loading="lazy">
+              <canvas width="160" height="160" data-weather-sprite="assets/weather/sunrise-motion.webp" hidden></canvas>
             </div>
-            <div><strong>暴風雨</strong><small><span>雨がより速く、</span><span>斜めに降ります。</span></small></div>
+            <div><strong>日の出</strong><small><span>日の出とともに</span><span>空が色づきます。</span></small></div>
+          </li>
+          <li class="weather-tile">
+            <div class="weather-face" aria-hidden="true">
+              <img src="assets/weather/sunset.webp" alt="" width="224" height="224" loading="lazy">
+              <canvas width="160" height="160" data-weather-sprite="assets/weather/sunset-motion.webp" hidden></canvas>
+            </div>
+            <div><strong>日の入り</strong><small><span>日の入りとともに</span><span>空が染まります。</span></small></div>
+          </li>
+          <li class="weather-tile">
+            <div class="weather-face" aria-hidden="true">
+              <img src="assets/weather/night.webp" alt="" width="224" height="224" loading="lazy">
+              <canvas width="160" height="160" data-weather-sprite="assets/weather/night-motion.webp" hidden></canvas>
+            </div>
+            <div><strong>夜</strong><small><span>月が見える</span><span>晴れた夜空。</span></small></div>
           </li>
         </ul>
         <p class="weather-sample"><span class="weather-phrase">アプリの描画を使ったサンプルです。</span><span class="weather-phrase">表示値はデモ用です。</span></p>
@@ -331,7 +352,7 @@
           <div><dt>夏時間に対応していますか？</dt><dd>はい。ロンドンが正午のとき、東京は英国の標準時間なら21時、夏時間なら20時です。海外との会議には、<a href="time-zone-converter.html">時差換算</a>で予定日時を指定すると、相手の都市の時刻を確認できます。</dd></div>
           <div><dt>ホーム画面に別々の都市を表示できますか？</dt><dd>ウィジェット1つにつき異なる4都市を設定できます。仕事用と家族用など、複数の組み合わせをホーム画面に置けます。<a href="iphone-world-clock-widget/">追加と都市の設定手順</a>をご覧ください。</dd></div>
           <div><dt>日の出・日の入りの時刻はどう決まりますか？</dt><dd>都市の緯度・経度と現地の日付から計算します。文字盤の太陽は日の出から日の入りまでの進み具合を表します。地形や標高などによって、現地で太陽が見える時刻は変わります。</dd></div>
-          <div><dt>時計に天気や気温も表示できますか？</dt><dd>iPhone版では、文字盤に天気のアニメーションと気温を表示できます。設定はそれぞれ独立しており、気温は摂氏と華氏を選べます。<a href="#weather">5種類の天気と気温表示のデモ</a>で見え方を確認できます。</dd></div>
+          <div><dt>時計に天気や気温も表示できますか？</dt><dd>iPhone版では、文字盤に天気のアニメーションと気温を表示できます。設定はそれぞれ独立しており、気温は摂氏と華氏を選べます。<a href="#weather">天気と空の8つの見え方と気温表示のデモ</a>で見え方を確認できます。</dd></div>
       </dl>
     </section>
 
