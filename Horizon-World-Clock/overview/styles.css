@@ -254,7 +254,7 @@ h1, h2 { line-height: 1.06; letter-spacing: -.064em; font-weight: 600; }
 .weather-showcase-head p, .weather-guide p { margin-top: 8px; color: #c2cee0; font-size: 1rem; }
 .weather-motion { cursor: pointer; min-height: 44px; padding: 7px 14px; border: 1px solid #adc5ed80; border-radius: 8px; background: #101e31; color: var(--paper); white-space: nowrap; font-size: .92rem; }
 .weather-motion:hover { background: #243c5d; }
-.weather-cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(8px, 1.3vw, 15px); padding: 0; margin: 24px 0 0; list-style: none; }
+.weather-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(8px, 1.3vw, 15px); padding: 0; margin: 24px 0 0; list-style: none; }
 .weather-tile { display: grid; justify-items: center; align-content: start; gap: 13px; min-width: 0; padding: 18px 10px 15px; border: 1px solid #a5c5f332; border-radius: 14px; background: #0a1423aa; text-align: center; }
 .weather-face { width: min(100%, 164px); aspect-ratio: 1; }
 .weather-face img, .weather-face canvas { width: 100%; height: 100%; }
@@ -273,13 +273,9 @@ h1, h2 { line-height: 1.06; letter-spacing: -.064em; font-weight: 600; }
 .weather-source { margin-top: 17px; color: #adbbcf; font-size: .88rem; }
 .weather-source a, .weather-availability a { color: var(--blue); text-decoration: underline; text-underline-offset: .2em; }
 .weather-availability { color: #adbbcf; margin-top: 8px; font-size: .88rem; }
-@media (max-width: 960px) {
-  .weather-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
 @media (max-width: 600px) {
   .weather-cards, .weather-guide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .weather-tile { padding-inline: 7px; }
-  .weather-tile:last-child { grid-column: 1 / -1; grid-template-columns: minmax(0, 112px) minmax(0, 1fr); place-items: center; padding-inline: 12px; }
   .weather-guide { grid-template-columns: minmax(0, 1fr); }
   .weather-showcase-head { gap: 13px; }
   :lang(ja) .weather h2 { font-size: clamp(2.05rem, 8vw, 3rem); }
