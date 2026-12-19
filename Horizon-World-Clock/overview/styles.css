@@ -242,6 +242,10 @@ h1, h2 { line-height: 1.06; letter-spacing: -.064em; font-weight: 600; }
 :lang(en) .weather h2 { text-wrap: balance; }
 :lang(ja) .weather-phrase { display: inline-block; white-space: nowrap; }
 :lang(ja) .weather h2 span { display: inline-block; white-space: nowrap; }
+.weather-toggle-note { display: inline-flex; align-items: center; gap: 12px; margin: 0 0 22px; padding: 11px 16px; border: 1px solid #f6d39699; border-radius: 12px; background: #f6d3961c; color: #f7faff; font-weight: 600; line-height: 1.55; }
+.weather-toggle-note::before { content: ""; flex: none; width: 36px; height: 21px; border-radius: 999px; background: #f6d396 radial-gradient(circle at 25.5px 50%, #0a1423 7px, transparent 7.5px); }
+.weather-toggle-note strong { color: #f6d396; }
+:lang(ja) .weather-toggle-note > span > span { display: inline-block; }
 .weather-showcase {
   padding: clamp(14px, 3vw, 34px);
   border: 1px solid #84a6d94f;
