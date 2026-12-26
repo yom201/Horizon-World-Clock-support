@@ -24,12 +24,18 @@
     <header class="intro">
       <a class="brand" href="../overview/">Locked Camera</a>
       <h1>Privacy Policy</h1>
-      <p class="updated"><time datetime="2026-11-25">November 25, 2026</time></p>
+      <p class="updated"><time datetime="2026-12-26">December 26, 2026</time></p>
       <p>Locked Camera is an Android app by ICHITAP that schedules captures and can save them to the Google Drive account you connect. This policy explains how the app handles captures, information from Google, and remote capture requests.</p>
     </header>
     <section>
       <h2>Captures and device storage</h2>
       <p>When you schedule a capture or enable remote capture, Locked Camera can use the camera while the device is locked. If you select video with audio, it also uses the microphone. The app stores captures, schedule settings, capture results, and error records on the device. You can delete photos and videos from the <strong>Captures</strong> screen.</p>
+    </section>
+    <section>
+      <h2>Google Play subscriptions</h2>
+      <p>When Google Play reports a purchase, Locked Camera sends its signed purchase record and signature over HTTPS to ICHITAP’s verification service on Google Cloud. The record can include the product, order ID, purchase time, status and purchase token. The service checks the signature and uses the token to ask Google Play whether the subscription is still valid. This lets the app provide paid features, restore access and prevent duplicate purchases.</p>
+      <p>The service processes the receipt in memory. It does not write receipts, signatures or purchase tokens to its logs or database. It reuses a result for up to 15 seconds using a one-way digest of the token. If Google Play denies the service permission to check a subscription, each affected server process can keep one purchase token in memory for a 30-minute retry window. It uses the token to check that access has recovered before allowing new purchases.</p>
+      <p>The app keeps subscription status and purchase digests in private app storage. To recover an interrupted purchase or restore access, it can also keep the signed purchase record, signature and purchase token on the device. The app can retry verification of a saved record for up to 72 hours. If verification succeeds but the phone cannot save your access, the app can start a separate recovery period of up to 72 hours. It removes expired purchase records when it next checks them. Clearing app data removes these local records. Manage your subscription and payment details in Google Play.</p>
     </section>
     <section>
       <h2>Google Account and Drive</h2>
@@ -40,13 +46,13 @@
     </section>
     <section id="gmail-notifications">
       <h2>Gmail notifications</h2>
-      <p>When you enable Gmail notifications on the camera phone, Locked Camera uses Gmail’s send-only permission (<code>gmail.send</code>) to email remote capture results from and to the same Google Account you connected to Drive. It attaches photos up to 17 MiB and emails links for videos and larger photos once their Drive uploads are verified. The links keep the file’s existing Drive access permissions.</p>
-      <p>Gmail notifications are disabled in the current Google Play version while Google reviews the requested Gmail permission.</p>
-      <p>The Android device delivers these messages directly to Gmail. The device keeps pending delivery information and a temporary copy of an attached photo to complete the send. You can turn off Gmail notifications in the app and manage messages in Gmail.</p>
+      <p>When you enable Gmail notifications on the camera phone, Locked Camera uses Gmail’s send-only permission (<code>gmail.send</code>) to email remote capture results from and to the same Google Account you connected to Drive. It attaches photos up to 17 MiB when possible and emails links for videos and larger photos once their Drive uploads are verified. The links keep the file’s existing Drive access permissions.</p>
+      <p>Gmail notifications are optional in Locked Camera 1.2.0 and later. To turn them off, stop remote standby, open Gmail notifications, and select Turn off Gmail notifications.</p>
+      <p>The Android device delivers these messages directly to Gmail. The device keeps pending delivery information and a temporary copy of an attached photo to complete the send. You can manage delivered messages in Gmail.</p>
     </section>
     <section>
       <h2>Remote capture requests</h2>
-      <p>When you use remote capture, Google Cloud services process your Google Account identifier, a device notification token, device-matching information, and the capture request, its status, and its timestamps. The relay checks that the request belongs to you, notifies the Android device, and returns the capture status to the browser. Captures are stored on the Android device and, if connected, in your Google Drive according to your save destination.</p>
+      <p>When you use remote capture, Google Cloud services process your Google Account identifier, a device notification token, device-matching information, and the capture request, its status, and its timestamps. The relay checks that the request belongs to you, notifies the Android device, and returns the capture status to the browser. Remote capture requires a connected Google Drive account. The phone saves each capture locally and uploads it to that account. Your save destination determines whether the phone keeps a copy after verification.</p>
     </section>
     <section id="website-analytics">
       <h2>Website analytics</h2>
