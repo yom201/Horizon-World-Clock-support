@@ -86,7 +86,7 @@
         <a class="screen-off-link" href="./screen-off/">画面オフ・ロック中の撮影手順 →</a>
       </div>
       <figure class="locked-example screen-figure">
-        <img src="./assets/waiting.webp" width="810" height="828" alt="予約中の日本語画面に次の撮影時刻と撮影間隔が表示されている" loading="lazy">
+        <img src="../assets/ui-20261228/ja/waiting.webp" width="960" height="1008" alt="予約待機中の画面。次の撮影は6時10分、残り3分と表示されている。" loading="lazy">
         <figcaption><strong>次の撮影</strong>に予定時刻が表示されたら、予約の待機中です。</figcaption>
       </figure>
     </section>
@@ -99,7 +99,7 @@
         <p>室内の窓辺にスマホを置き、ベランダの巣に鳥が戻ってきた場面などを撮影できます。Google Driveと連携し、保存先に設定しておくと、録画した動画が自動でアップロードされます。</p>
       </div>
       <figure class="screen-figure motion-preview">
-        <img src="./assets/motion-detection-balcony.webp" width="720" height="1280" alt="室内に置いたスマホが、ベランダの巣に戻るツバメを検知し、録画したMP4をGoogle Driveに送信するイメージ。" loading="lazy" decoding="async">
+        <img src="../assets/ui-20261228/ja/motion.webp" width="810" height="1440" alt="飛び立つカワセミと、動体検知で音声ありの動画を自動録画する設定画面。" loading="lazy" decoding="async">
       </figure>
     </section>
 
@@ -114,7 +114,7 @@
         <a class="button primary remote-shutter-cta" href="https://ichitap-schedulecam.web.app/remote/">遠隔撮影ページを開く（英語） <span aria-hidden="true">↗</span></a>
       </div>
       <figure class="remote-scene">
-        <img src="./assets/remote-workshop.webp" width="1080" height="720" alt="左は自宅のパソコンで開いたブラウザ。右は作業場でスマホのカメラを3Dプリントの花瓶に向けた様子。" loading="lazy" decoding="async">
+        <img src="../assets/ui-20261228/ja/workshop.webp" width="1200" height="800" alt="3Dプリンターが花瓶を作る様子と、別の端末からの撮影指示を待つ遠隔撮影画面。" loading="lazy" decoding="async">
         <figcaption>
           <ol class="remote-steps" role="list">
             <li><span>ブラウザで操作</span><strong lang="en">Capture now</strong></li>
@@ -139,8 +139,8 @@
       </div>
       <figure class="product" id="try-demo" tabindex="-1">
         <div class="product-background">
-          <div class="phone" id="schedule-demo-fallback">
-            <img src="./assets/schedule.webp" width="540" height="1140" alt="写真・動画、日時、撮影間隔を選べる日本語の予約画面" loading="lazy">
+          <div class="screen-figure motion-preview" id="schedule-demo-fallback">
+            <img src="../assets/ui-20261228/ja/demo.webp" width="810" height="1440" alt="繰り返し撮影の設定。17時30分から19時まで10分おきに写真を撮影する例。" loading="lazy">
           </div>
           <div class="demo-phone" id="schedule-demo" hidden>
             <div class="demo-screen">
@@ -149,12 +149,12 @@
                 <button type="button" class="demo-reset" id="demo-reset">初期化</button>
               </header>
               <div class="demo-tab">予約の操作デモ</div>
-              <form class="demo-form" id="demo-form" aria-label="ScheduleCamの予約操作デモ" novalidate>
+              <form class="demo-form" id="demo-form" aria-label="Locked Cameraの予約操作デモ" novalidate>
                 <div class="demo-options" id="demo-draft">
                   <fieldset class="demo-fieldset">
                     <legend>予約方法</legend>
                     <div class="demo-segments">
-                      <label><input type="radio" name="mode" value="once"><span>単発</span></label>
+                      <label><input type="radio" name="mode" value="once"><span>日時指定</span></label>
                       <label><input type="radio" name="mode" value="repeat" checked><span>繰り返し</span></label>
                     </div>
                   </fieldset>
@@ -185,7 +185,7 @@
                       <label class="demo-row"><span>音声</span>
                         <select name="audio">
                           <option value="off">なし</option>
-                          <option value="on">あり</option>
+                          <option value="on" selected>あり</option>
                         </select>
                       </label>
                     </div>
@@ -248,7 +248,7 @@
             </div>
           </div>
         </div>
-        <figcaption id="demo-caption">ScheduleCamの予約画面</figcaption>
+        <figcaption id="demo-caption">Locked Cameraの予約画面</figcaption>
       </figure>
     </section>
 
@@ -289,16 +289,16 @@
       <h2 id="screenshots-title">アプリの画面</h2>
       <div class="ja-screenshot-grid">
         <figure class="screen-figure">
-          <img src="./assets/schedule.webp" width="540" height="1140" alt="日本語の予約画面で写真と繰り返し間隔を選択" loading="lazy">
-          <figcaption><strong>撮影を予約</strong><br>撮影日時、種類、撮影間隔を設定します。</figcaption>
+          <img src="../assets/ui-20261228/ja/repeat.webp" width="810" height="1440" alt="夕暮れの街を10分おきに撮影する例。繰り返しタブで開始時刻、終了時刻、撮影間隔を設定。" loading="lazy">
+          <figcaption><strong>撮影を予約</strong><br>開始・終了時刻と撮影間隔を設定します。</figcaption>
         </figure>
         <figure class="screen-figure">
-          <img src="./assets/remote.webp" width="540" height="1200" alt="日本語の予約画面の上部に遠隔撮影の待機中と表示されている" loading="lazy">
+          <img src="../assets/ui-20261228/ja/remote.webp" width="810" height="1440" alt="眠っている犬と、別の端末から撮影できることを示す遠隔撮影の待機画面。" loading="lazy">
           <figcaption><strong>遠隔撮影の待機</strong><br>別端末のブラウザからの撮影指示を待ちます。</figcaption>
         </figure>
         <figure class="screen-figure">
-          <img src="./assets/capture.webp?v=pet" width="540" height="1140" alt="撮影結果で、日が差す窓辺のベッドに横たわる犬の写真を表示した日本語画面" loading="lazy">
-          <figcaption><strong>撮影結果を見る</strong><br>撮った写真を開き、必要に応じてファイルを書き出せます。</figcaption>
+          <img src="../assets/ui-20261228/ja/gallery.webp" width="810" height="1440" alt="撮影結果に犬やカワセミなどの写真と動画が日付別に並び、種類で絞り込める。" loading="lazy">
+          <figcaption><strong>撮影結果を見る</strong><br>日付ごとに並んだ写真と動画を絞り込めます。</figcaption>
         </figure>
       </div>
     </section>
@@ -452,8 +452,8 @@
         <p class="eyebrow"><span class="indicator"></span> 使い始める前に</p>
         <h2 id="faq-title">よくある質問</h2>
         <figure class="screen-figure faq-figure">
-          <img src="./assets/stop.webp" width="810" height="318" alt="日本語の予約画面の下部にある予約を停止ボタン" loading="lazy">
-          <figcaption>アプリの予約画面から停止できます。</figcaption>
+          <img src="../assets/ui-20261228/ja/stop.webp" width="990" height="407" alt="撮影タブの下部に並ぶ「予約を変更」と「予約を停止」のボタン。" loading="lazy">
+          <figcaption>撮影画面の「予約を停止」で、次回以降の撮影を止められます。</figcaption>
         </figure>
       </div>
       <div class="faq-list">
@@ -463,7 +463,7 @@
         </details>
         <details>
           <summary>音声付き動画を予約するには？</summary>
-          <p><strong>動画</strong>を選び、音声を「あり」にして、マイクへのアクセスを許可します。繰り返しの場合は、録画の長さより長い間隔を設定します。</p>
+          <p><strong>動画</strong>を選び、音声が「あり」になっていることを確認してから、マイクへのアクセスを許可します。繰り返しの場合は、録画の長さより長い間隔を設定します。</p>
         </details>
         <details>
           <summary>撮影結果をスマホだけに保存できますか？</summary>
