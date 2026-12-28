@@ -4,8 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8faf8">
-  <title>Locked Camera – Screen-Off Camera Scheduler for Android</title>
-  <meta name="description" content="Schedule captures or record video automatically when motion is detected, even with your Android screen off and phone locked. Upload videos to Google Drive.">
+  <title>Screen-Off Camera App for Android: Timed, Motion &amp; Remote | Locked Camera</title>
+  <meta name="description" content="Take photos and videos automatically with your Android phone’s screen off and locked. Schedule captures, repeat at intervals, record on motion, or shoot remotely. Save to Google Drive.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Locked Camera">
+  <meta property="og:title" content="Screen-Off Camera App for Android: Timed, Motion &amp; Remote | Locked Camera">
+  <meta property="og:description" content="Take photos and videos automatically with your Android phone’s screen off and locked. Schedule captures, repeat at intervals, record on motion, or shoot remotely. Save to Google Drive.">
+  <meta property="og:url" content="https://support.ichitap.com/ScheduleCam/overview/">
+  <meta property="og:image" content="https://support.ichitap.com/ScheduleCam/overview/assets/lp-20261228/en/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://support.ichitap.com/ScheduleCam/overview/">
   <link rel="alternate" hreflang="en" href="https://support.ichitap.com/ScheduleCam/overview/">
   <link rel="alternate" hreflang="ja" href="https://support.ichitap.com/ScheduleCam/overview/ja/">
@@ -15,19 +24,20 @@
   <link rel="alternate" hreflang="pt-BR" href="https://support.ichitap.com/ScheduleCam/overview/pt-br/">
   <link rel="alternate" hreflang="es" href="https://support.ichitap.com/ScheduleCam/overview/es/">
   <link rel="alternate" hreflang="x-default" href="https://support.ichitap.com/ScheduleCam/overview/">
-  <link rel="stylesheet" href="./site.css?v=98045afb47aa">
+  <link rel="stylesheet" href="./site.css?v=547e308b270a">
   <link rel="stylesheet" href="./demo.css?v=7d04bf686728">
   <script src="./demo.js?v=6ea1c9d43f6c" defer></script>
 </head>
-<body>
+<body class="lp-refresh lp-long">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header wrap">
     <a class="brand" href="./"><span class="brand-icon" aria-hidden="true"><span class="camera-icon"></span></span>Locked Camera</a>
     <nav aria-label="Main navigation">
-      <a href="#try-demo">Try the demo</a>
-      <a href="#drive">Google Drive</a>
-      <a href="#compare">Compare</a>
-      <a href="#ideas">Use cases</a>
+      <a href="#motion-detection">Motion</a>
+      <a href="#remote-shutter">Remote</a>
+      <a href="#how">Schedule</a>
+      <a href="#drive">Storage</a>
+      <a href="#availability">Pricing</a>
       <details class="lang-switch">
         <summary title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c5 5 5 13.4 0 18.4M12 2.8c-5 5-5 13.4 0 18.4"/></svg><span>English</span></summary>
         <ul>
@@ -46,15 +56,14 @@
   <main id="main">
     <section class="hero wrap" aria-labelledby="title">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="indicator"></span> Scheduled camera for Android</p>
-        <h1 id="title">Capture with<br>the screen off.</h1>
-        <p>Schedule Android photos and videos for the times you choose, even with the screen off or the phone locked. Choose device storage to keep home footage on your phone.</p>
+        <p class="eyebrow"><span class="indicator"></span> Automatic camera app for Android</p>
+        <h1 id="title">Automatic photos and videos with the screen off</h1>
+        <p>Your Android phone takes photos and videos at the times you set or when it detects motion. It works with the screen off and the phone locked.</p>
         <div class="hero-actions">
           <a class="button primary" href="https://play.google.com/store/apps/details?id=com.ichitap.schedulecam&amp;referrer=utm_source%3Dlocked_camera_lp_en%26utm_medium%3Dwebsite%26utm_campaign%3Dlocked_camera_lp">Get it on Google Play <span aria-hidden="true">↗</span></a>
-          <a class="button secondary" href="#try-demo">Try the demo <span aria-hidden="true">↓</span></a>
+          <a class="button secondary" href="#try-demo">Try the schedule screen <span aria-hidden="true">↓</span></a>
         </div>
-        <a class="hero-remote-link" href="#motion-detection">Motion detection <span aria-hidden="true">↓</span></a>
-        <a class="hero-remote-link" href="#remote-shutter">Remote shutter <span aria-hidden="true">↓</span></a>
+        <div class="hero-price"><strong>7 days free.</strong> US$3.99 per month in the U.S. if you subscribe.</div>
       </div>
       <figure class="hero-image">
         <img src="./assets/scheduled-capture.webp" width="1120" height="1400" alt="An Android phone on a tripod with its rear camera facing a plant by a sunlit window" fetchpriority="high">
@@ -73,69 +82,49 @@
       </figure>
     </section>
 
-    <nav class="section-links wrap" aria-label="Page sections">
-      <a href="#screen-off">Screen-off capture</a>
-      <a href="#compare">Compare cameras</a>
-      <a href="#ideas">Use cases</a>
+    <nav class="section-links wrap" aria-label="On this page">
+      <a href="#motion-detection">Motion</a>
+      <a href="#remote-shutter">Remote</a>
+      <a href="#how">Schedule</a>
+      <a href="#drive">Storage</a>
+      <a href="#availability">Pricing</a>
     </nav>
-
-    <section class="screen-off wrap" id="screen-off" aria-labelledby="screen-off-title">
-      <div>
-        <p class="eyebrow"><span class="indicator"></span> While your phone is locked</p>
-        <h2 id="screen-off-title">Set up the shot.<br>Leave it in place.</h2>
-        <p>Open Locked Camera, aim the camera, and tap <strong>Schedule capture</strong>. If Android asks for camera, alarm, or notification permissions, allow them and tap <strong>Schedule capture</strong> again. Once the next capture appears, you can lock the device.</p>
-        <a class="screen-off-link" href="#timing">What affects capture timing? <span aria-hidden="true">↓</span></a>
-      </div>
-      <figure class="locked-example screen-figure">
-        <img src="./assets/ui-20261228/en/waiting.webp" width="960" height="1008" alt="Locked Camera on standby with the next photo scheduled for 06:10 and 3 minutes left." loading="lazy">
-        <figcaption>When <strong>Next capture</strong> appears, the schedule is ready.</figcaption>
-      </figure>
-    </section>
 
     <section class="remote-shutter wrap" id="motion-detection" aria-labelledby="motion-detection-title">
       <div class="remote-shutter-copy">
         <p class="eyebrow"><span class="indicator"></span> Motion detection</p>
-        <h2 id="motion-detection-title">Record on motion<br>with the screen off.</h2>
-        <p>Choose <strong>Motion</strong> and <strong>Video</strong> in Locked Camera, tap <strong>Start motion detection</strong>, then lock your Android phone and turn off the screen. When the camera detects movement, it automatically records a video.</p>
-        <p>For example, aim your phone at a balcony nest from indoors and record when a bird returns. If Google Drive is connected and selected as a save destination, Locked Camera uploads the recorded video automatically.</p>
+        <h2 id="motion-detection-title">Record video automatically when motion is detected</h2>
+        <p>When the camera detects movement, the app records a video. You can choose photos instead. Detection keeps running with the screen off and the phone locked.</p>
+        <a class="guide-link" href="./motion-detection/">How to set up motion detection →</a>
       </div>
-      <figure class="screen-figure motion-preview">
-        <img src="./assets/ui-20261228/en/motion.webp" width="810" height="1440" alt="A kingfisher in flight above the Motion settings, with video and audio enabled for automatic recording." loading="lazy" decoding="async">
+      <figure class="feature-figure">
+        <img src="./assets/lp-20261228/en/motion.webp" width="960" height="1008" alt="A kingfisher in flight above the Motion settings with Video selected" loading="lazy" decoding="async">
       </figure>
     </section>
 
-    <section class="remote-shutter wrap" id="remote-shutter" aria-labelledby="remote-shutter-title">
+    <section class="remote-shutter wrap feature-flip" id="remote-shutter" aria-labelledby="remote-shutter-title">
       <div class="remote-shutter-copy">
-        <p class="eyebrow"><span class="indicator"></span> Remote shutter</p>
-        <h2 id="remote-shutter-title">Take the shot<br>when you choose.</h2>
-        <p>Take a photo or record a video from another device’s browser. On the camera phone, connect Google Drive, choose your camera settings, and tap <strong>Enable remote capture</strong>.</p>
-        <p>Keep the phone online. On the other device, sign in with the same Google Account and tap <strong>Capture now</strong>. Once the file uploads, open it in Drive.</p>
-        <p id="gmail-notifications"><strong>Gmail notifications for remote captures.</strong> When you enable Gmail notifications in Locked Camera on the camera phone, the app emails the results to the same Gmail account you connected to Google Drive. Photos up to 17 MiB are attached when possible. For videos and larger photos, the app emails a Drive link after verifying the upload. Existing Drive sharing settings apply.</p>
-        <p>In Locked Camera 1.2.0 or later, connect Google Drive, enable Gmail notifications, then start remote standby. <a href="../privacy/#gmail-notifications">How Locked Camera uses Gmail</a>.</p>
-        <a class="button primary remote-shutter-cta" href="https://ichitap-schedulecam.web.app/remote/">Open remote shutter <span aria-hidden="true">↗</span></a>
+        <p class="eyebrow"><span class="indicator"></span> Remote capture</p>
+        <h2 id="remote-shutter-title">Take photos and videos remotely from any browser</h2>
+        <p id="gmail-notifications">Leave your Android phone at home and control its camera from a browser on another phone or computer. Results are saved to Google Drive and can also be sent to your Gmail.</p>
+        <a class="guide-link" href="./remote-capture/">How to set up remote capture →</a>
       </div>
-      <figure class="remote-scene">
-        <img src="./assets/ui-20261228/en/workshop.webp" width="1200" height="800" alt="The Remote screen is ready to receive a capture request. In the workshop, a 3D printer is making a vase." loading="lazy" decoding="async">
-        <figcaption>
-          <ol class="remote-steps" role="list">
-            <li><span>Browser at home</span><strong>Capture now</strong></li>
-            <li><span>Android in the workshop</span><strong>Photograph the print</strong></li>
-          </ol>
-          <p>Check the finished print in Google Drive once the photo uploads.</p>
-        </figcaption>
+      <figure class="feature-figure">
+        <img src="./assets/lp-20261228/en/remote.webp" width="960" height="1008" alt="A sleeping dog behind a phone that shows Ready for remote capture" loading="lazy" decoding="async">
       </figure>
     </section>
 
     <section class="process wrap" id="how" aria-labelledby="how-title">
       <div class="process-copy">
-        <p class="eyebrow"><span class="indicator"></span> How it works</p>
-        <h2 id="how-title">Build the schedule<br>you need.</h2>
-        <ol class="steps" role="list">
-          <li><span class="step-number" aria-hidden="true">1</span><h3>One-time captures</h3><p>Pick up to 30 dates and times. Set three photos for different times of day, or schedule a single clip for a specific moment.</p></li>
-          <li><span class="step-number" aria-hidden="true">2</span><h3>Repeating captures</h3><p>Set a start, an end, and an interval. The phone keeps the same framing as it takes a series of photos or video clips.</p></li>
-          <li><span class="step-number" aria-hidden="true">3</span><h3>Choose the camera and format</h3><p>Set the lens, zoom, and resolution available on your phone. For video, choose a length from 1 to 10 minutes and decide whether to record audio.</p></li>
-        </ol>
-        <p class="hint">Try a schedule in the browser preview. Change the mode, camera, or save destination, then tap <strong>Schedule capture</strong> to see what you set.</p>
+        <p class="eyebrow"><span class="indicator"></span> Scheduled and interval capture</p>
+        <h2 id="how-title">Repeat captures at a set interval</h2>
+        <ul class="save-options">
+          <li><strong>Repeat</strong>Set a start time, an end time, and an interval in whole minutes.</li>
+          <li><strong>Schedule</strong>Add up to 30 dates and times.</li>
+          <li><strong>Photo or video</strong>Choose the lens, zoom, and resolution. For video, choose whether to record audio.</li>
+        </ul>
+        <p class="hint">You can try this schedule screen here. Tap <strong>Schedule capture</strong> to see the next capture time.</p>
+        <a class="guide-link" href="./interval-camera/">How to set up interval capture →</a>
       </div>
       <figure class="product" id="try-demo" tabindex="-1">
         <div class="product-background">
@@ -264,251 +253,138 @@
 
     <section class="drive-section wrap" id="drive" aria-labelledby="drive-title">
       <div class="drive-intro">
-        <p class="eyebrow"><span class="indicator"></span> Automatic uploads</p>
-        <h2 id="drive-title">Save to<br>Google Drive.</h2>
-        <p>Connect your Google Account to upload new photos and videos automatically. Open the app’s folder on any device signed in to the same account.</p>
-        <figure class="drive-result">
-          <div class="drive-result-file">
-            <img src="./assets/strawberry-growth.webp" width="960" height="640" alt="" loading="lazy">
-            <div><strong>Capture folder</strong><span>Photo in Google Drive</span></div>
-            <span class="drive-result-check" aria-hidden="true">✓</span>
-          </div>
-          <figcaption>Example of an uploaded capture</figcaption>
-        </figure>
+        <p class="eyebrow"><span class="indicator"></span> Storage</p>
+        <h2 id="drive-title">Save only to Google Drive and keep nothing on the phone</h2>
+        <p>Choose Drive only and your photos and videos stay only in your own Google Drive. Until you connect Google Drive, they are saved on the phone.</p>
+        <ul class="save-options">
+          <li><strong>Drive only</strong>The app deletes the phone’s copy after it verifies the upload to Drive.</li>
+          <li><strong>Device and Drive</strong>Keeps a copy on the phone and in Google Drive.</li>
+          <li><strong>Device</strong>Used when Google Drive is not connected.</li>
+        </ul>
       </div>
-      <div class="drive-choices">
-        <article class="drive-option">
-          <img src="./ja/assets/drive-only.webp" width="750" height="500" alt="The uploaded photo remains in the cloud." loading="lazy" decoding="async">
-          <div>
-            <h3>Drive only</h3>
-            <p>Locked Camera verifies the upload before removing the copy on your phone.</p>
-          </div>
-        </article>
-        <article class="drive-option">
-          <img src="./ja/assets/drive-and-phone.webp" width="750" height="500" alt="The same photo is saved on the phone and in the cloud." loading="lazy" decoding="async">
-          <div>
-            <h3>Device and Drive</h3>
-            <p>Keep your captures on your phone as well as in Google Drive.</p>
-          </div>
-        </article>
-        <p class="drive-note">While an upload is pending, Locked Camera keeps a temporary copy on your phone so it can retry.</p>
-      </div>
+      <figure class="feature-figure">
+        <img src="./assets/lp-20261228/en/drive.webp" width="960" height="1008" alt="The save destination dialog with Drive only selected" loading="lazy" decoding="async">
+      </figure>
     </section>
 
-    <section class="comparison wrap" id="compare" aria-labelledby="compare-title">
-      <div class="comparison-copy">
-        <p class="eyebrow"><span class="indicator"></span> Locked Camera and network cameras</p>
-        <h2 id="compare-title">More detail in a scheduled photo.</h2>
-        <p>Use the camera on your Android and choose an available lens, zoom, and resolution. A higher-resolution still gives you more pixels to crop when you want to inspect a leaf, a gauge, or a printed layer.</p>
-        <div class="comparison-uses">
-          <article><h3>Locked Camera</h3><p>If an internet-accessible home camera feed concerns you, schedule just the moments you need and save the files on your Android. Google Drive is optional for scheduled capture.</p></article>
-          <article><h3>Network camera</h3><p>A dedicated camera is a better fit for a live view, motion notifications, or infrared night vision. Features vary by model.</p></article>
-        </div>
+    <section class="remote-shutter wrap unlimited" id="unlimited" aria-labelledby="unlimited-title">
+      <div class="remote-shutter-copy">
+        <p class="eyebrow"><span class="indicator"></span> Long recording</p>
+        <h2 id="unlimited-title">Record video with no length limit</h2>
+        <p>In Now, or in Schedule with a single date, set the video length to Unlimited and recording continues until you stop it. When about 1 GB of storage remains, the app ends the recording and saves it.</p>
       </div>
-      <figure class="resolution-example">
-        <figcaption>Example pixel counts</figcaption>
-        <dl class="resolution-values">
-          <div>
-            <dt>Phone still photo</dt>
-            <dd><div class="resolution-meta"><strong>8.0 MP</strong><span>3,264 × 2,448</span></div>
-              <div class="resolution-bar phone-still" aria-hidden="true"><span></span></div>
-            </dd>
-          </div>
-          <div>
-            <dt>1080p network camera video frame</dt>
-            <dd><div class="resolution-meta"><strong>2.1 MP</strong><span>1,920 × 1,080</span></div>
-              <div class="resolution-bar network-video" aria-hidden="true"><span></span></div>
-            </dd>
-          </div>
-        </dl>
-        <p>An 8 MP photo has about <strong>3.9× as many pixels</strong> as a 1080p video frame. Available resolutions and image quality vary with the camera, lens, light, and settings.</p>
+      <figure class="feature-figure">
+        <img src="./assets/lp-20261228/en/unlimited.webp" width="960" height="1008" alt="A 3D printer behind the video settings with the length set to Unlimited" loading="lazy" decoding="async">
       </figure>
     </section>
 
     <section class="ideas" id="ideas" aria-labelledby="ideas-title">
       <div class="wrap">
         <p class="eyebrow"><span class="indicator"></span> Use cases</p>
-        <h2 id="ideas-title">See what happened<br>at a set time.</h2>
-
-        <section class="case-group" aria-labelledby="home-cases">
-          <h3 id="home-cases">At home</h3>
-          <div class="case-features">
-            <article>
-              <img src="./assets/pet-at-home.webp" width="960" height="640" alt="A dog resting by a sunlit window in an otherwise empty room" loading="lazy">
-              <div class="case-feature-copy">
-                <p class="mode">Scheduled photos</p>
-                <h4>Check how your dog settles after lunch</h4>
-                <p>With your dog’s automatic lunch set for noon while you’re at work, frame their usual resting spot. Schedule photos at 12:10 and 12:30 p.m. to compare whether they’re resting there at the same points after lunch on different workdays.</p>
-              </div>
-            </article>
-            <article>
-              <img src="./assets/vacant-room.webp" width="960" height="640" alt="Sunlight from a tall window crossing the floor of an empty room" loading="lazy">
-              <div class="case-feature-copy">
-                <p class="mode">Scheduled photos</p>
-                <h4>Find where direct sun hits during working hours</h4>
-                <p>While you’re at the office, leave a phone aimed at the wall where your desk will go. Compare 9 a.m., noon, and 3 p.m. photos to see when direct sun hits that spot during your usual workday.</p>
-              </div>
-            </article>
-          </div>
-          <div class="case-grid">
-            <article>
-              <p class="mode">Scheduled photos</p>
-              <h4>Verify a new aquarium light timer</h4>
-              <p>If the tank should light up at 1 p.m. while you’re at work, schedule photos at 12:55 and 1:10 p.m. The pair shows whether the light was off before the change and on afterward.</p>
-              <p class="case-follow-up">If you revise the smart plug’s timer from work, use the remote shutter after the new switch-on time to check the light.</p>
-            </article>
-            <article>
-              <p class="mode">Daily photo</p>
-              <h4>Check runoff after a timed watering</h4>
-              <p>Before a trip, aim a phone at the tray under your houseplants. Take a photo each day at 7:30 a.m., 30 minutes after the drip timer starts, to compare how much runoff reaches the tray at the same point in each cycle.</p>
-            </article>
-          </div>
-        </section>
-
-        <section class="case-group" aria-labelledby="farm-cases">
-          <h3 id="farm-cases">On the farm and outdoors</h3>
-          <article class="case-spotlight">
-            <img src="./assets/strawberry-growth.webp" width="960" height="640" alt="A strawberry plant with a blossom and berries in a greenhouse" loading="lazy">
+        <h2 id="ideas-title">Examples: pets, plants, birds, and 3D prints</h2>
+        <div class="case-features">
+          <article>
+            <img src="./assets/pet-at-home.webp" width="960" height="640" alt="A dog resting by a sunlit window" loading="lazy" decoding="async">
             <div class="case-feature-copy">
-              <p class="mode">Daily photo</p>
-              <h4>Follow the same strawberries every morning</h4>
-              <p>When you start the day at another farm, schedule an 8 a.m. photo of the same strawberry cluster, just before the picking crew starts. Compare the berries each morning to decide whether that row is ready before assigning the crew.</p>
+              <p class="mode">Remote</p>
+              <h3>Check on a pet while you’re out</h3>
+              <p>Use your work computer or your own phone to take a photo or video of your pet at home.</p>
             </div>
           </article>
-          <div class="case-grid">
-            <article>
-              <p class="mode">Scheduled photos</p>
-              <h4>Read a flow gauge during irrigation</h4>
-              <p>While you’re working at another plot, frame the gauge at the far end of the irrigation line. Take one photo at 7:55 a.m. and another at 8:10, ten minutes into the scheduled run, to see whether water reached that end.</p>
-              <p class="case-follow-up">If the pump starts late and you get a start alert, tap <strong>Capture now</strong> ten minutes after the alert to get a comparable reading.</p>
-            </article>
-            <article>
-              <p class="mode">Scheduled photos</p>
-              <h4>Check timed greenhouse vents</h4>
-              <p>If the greenhouse is unattended after the morning rounds, aim the phone at a vent. Photograph it at 11:10 a.m. and 5:10 p.m., ten minutes after it should open and close, to check that it reached both positions.</p>
-            </article>
-            <article>
-              <p class="mode">Scheduled photos</p>
-              <h4>Compare tank levels before and after a refill</h4>
-              <p>With nobody at the field station overnight, aim a phone at the illuminated tank gauge. Photograph it at 1:55 a.m. and 2:35 a.m., just before and after the 2:00–2:30 refill, to see how much water was added.</p>
-            </article>
-            <article>
-              <p class="mode">Scheduled video</p>
-              <h4>Check a shade screen as it deploys</h4>
-              <p>After installing a timer on a distant nursery tunnel, record a two-minute clip starting at 11:59 a.m. The clip covers the noon command and shows whether the screen crossed the full span or stopped partway.</p>
-            </article>
-          </div>
-          <p class="case-note">Check your phone’s water-resistance rating and operating conditions. Use a sheltered spot away from rain, spray, and condensation. <a href="https://support.google.com/pixelphone/answer/7533279?hl=en">Google’s water-resistance guidance</a></p>
-        </section>
-
-        <section class="case-group" aria-labelledby="project-cases">
-          <h3 id="project-cases">In the workshop and at work</h3>
-          <article class="case-spotlight">
-            <img src="./assets/print-progress.webp" width="960" height="640" alt="A partly finished vase on a 3D printer in a shared workshop" loading="lazy">
+          <article>
+            <img src="./assets/strawberry-growth.webp" width="960" height="640" alt="A strawberry plant with a blossom and berries in a greenhouse" loading="lazy" decoding="async">
             <div class="case-feature-copy">
-              <p class="mode">Repeating photos</p>
-              <h4>Compare 3D prints at the same elapsed times</h4>
-              <p>Start the print before heading to another site and schedule photos every 10 minutes from the start. Compare the same points in each run to see when a lifted corner first shows up.</p>
-              <p class="case-follow-up">If the printer reports that it has finished while you’re still away, use the remote shutter for a final photo of the part on the bed.</p>
+              <p class="mode">Schedule</p>
+              <h3>Photograph a plant at the same time every day</h3>
+              <p>Fix the phone in one spot and take a photo at 8 a.m. each day. With up to 30 dates, you can compare 30 days of growth.</p>
             </div>
           </article>
-          <div class="case-grid">
-            <article>
-              <p class="mode">Repeating photos</p>
-              <h4>Compare coatings at set cure times</h4>
-              <p>When a test cures overnight in an empty lab, take photos at the start and every 30 minutes. Compare batches at the same elapsed times to see which coating formed bubbles first.</p>
-            </article>
-            <article>
-              <p class="mode">Daily photo</p>
-              <h4>Record what’s ready before the next crew arrives</h4>
-              <p>A site manager covering several renovations can schedule a 4:45 p.m. photo of the marked wall after the wiring crew leaves. Review what’s complete before the drywall crew arrives the next morning.</p>
-            </article>
-            <article>
-              <p class="mode">Scheduled photos</p>
-              <h4>Check whether a shop’s lights turn off after closing</h4>
-              <p>If you manage several branches, take photos at 6:55 and 7:10 p.m. at the shop that closes without an evening supervisor. Compare the two around the 7 p.m. timer to see which fixtures stayed on.</p>
-            </article>
-            <article>
-              <p class="mode">Scheduled photos</p>
-              <h4>Compare entrance queues across event venues</h4>
-              <p>While you’re coordinating another venue and the door team is checking tickets, take photos of the queue area five minutes before doors open and ten minutes after. Compare how far the lines extend at each site to decide where to add a ticket scanner for the next session.</p>
-              <p class="case-follow-up">If doors open late, request a photo ten minutes after they actually open so you can compare the queues at the same point in each session.</p>
-            </article>
-          </div>
-        </section>
-      </div>
-    </section>
-
-    <section class="faq wrap" id="faq" aria-labelledby="faq-title">
-      <div>
-        <p class="eyebrow"><span class="indicator"></span> Before you set up</p>
-        <h2 id="faq-title">Common questions</h2>
-        <figure class="screen-figure faq-figure">
-          <img src="./assets/ui-20261228/en/stop.webp" width="990" height="407" alt="The Edit schedule and Stop schedule buttons at the bottom of the Camera tab." loading="lazy">
-          <figcaption>Tap <strong>Stop schedule</strong> in the app to end an active schedule.</figcaption>
-        </figure>
-      </div>
-      <div class="faq-list">
-        <details id="timing" open>
-          <summary>How short can I set the photo interval?</summary>
-          <p>The repeating photo schedule accepts whole minutes, starting at 1 minute. The initial setting is 10 minutes. When Battery Saver or Doze is active, Locked Camera raises intervals below 15 minutes to 15 minutes. Timing can vary with the device and its power settings.</p>
-        </details>
-        <details>
-          <summary>How do I schedule video with sound?</summary>
-          <p>Choose <strong>Video</strong>, check that <strong>Audio</strong> is on, then allow microphone access when prompted. For repeating video, choose an interval longer than the clip so there’s time for each recording to finish.</p>
-        </details>
-        <details>
-          <summary>Can I keep scheduled captures on my phone?</summary>
-          <p>Choose <strong>Device</strong> to keep scheduled photos and videos on your Android without linking Google Drive. Active schedules can save locally while the phone is offline. If you link Drive, pending uploads retry when your connection returns. Browser-based remote capture requires a linked Drive account and an online camera phone.</p>
-        </details>
-        <details>
-          <summary>How do I view or export a capture?</summary>
-          <p>Open <strong>Captures</strong> to view a photo or play a video on your phone. Use <strong>Save a copy</strong> to export a file from the app. You can also open any uploaded files in the app’s folder in Google Drive in Google Drive.</p>
-        </details>
-        <details>
-          <summary>How do I stop a schedule?</summary>
-          <p>Tap <strong>Stop schedule</strong> in Locked Camera or use the stop action in its notification. Clearing the schedule notification also stops the schedule. Start a new schedule after restarting your phone.</p>
-        </details>
-        <details>
-          <summary>What if Android blocks camera access?</summary>
-          <p>Locked Camera skips that capture and reports the camera restriction in the app or notification. An active repeating schedule continues with its next available slot.</p>
-        </details>
+          <article>
+            <img src="./assets/balcony-bird.webp" width="960" height="640" alt="A phone by a window detecting a swallow returning to its nest on the balcony" loading="lazy" decoding="async">
+            <div class="case-feature-copy">
+              <p class="mode">Motion</p>
+              <h3>Record birds that visit your balcony</h3>
+              <p>Place the phone by a window indoors. Recording starts when a bird moves in the frame.</p>
+            </div>
+          </article>
+          <article>
+            <img src="./assets/print-progress.webp" width="960" height="640" alt="A partly finished vase on a 3D printer" loading="lazy" decoding="async">
+            <div class="case-feature-copy">
+              <p class="mode">Repeat</p>
+              <h3>Photograph a 3D print every 10 minutes</h3>
+              <p>Plug the phone into a charger and fix it in place. Then look back through the print from start to finish.</p>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
     <section class="availability wrap" id="availability" aria-labelledby="availability-title">
       <div>
-        <p class="eyebrow"><span class="indicator"></span> Availability</p>
-        <h2 id="availability-title">Made for Android.</h2>
-        <p>Requires Android 14 or later. The app follows your device language by default. You can also choose a language in the app.</p>
-        <ul class="languages" aria-label="Supported app languages">
-          <li>English</li><li lang="ja">日本語</li><li lang="ko">한국어</li><li lang="zh-Hant">繁體中文</li><li lang="de">Deutsch</li><li lang="pt-BR">Português (Brasil)</li><li lang="es">Español</li>
-        </ul>
+        <p class="eyebrow"><span class="indicator"></span> Android 14 or later</p>
+        <h2 id="availability-title">Requirements and pricing</h2>
+        <p>Works on phones with a camera and Android 14 or later. You can use the app in seven languages.</p>
+        <ul class="languages" aria-label="Supported app languages"><li>English</li><li lang="ja">日本語</li><li lang="ko">한국어</li><li lang="zh-Hant">繁體中文</li><li lang="de">Deutsch</li><li lang="pt-BR">Português (Brasil)</li><li lang="es">Español</li></ul>
       </div>
-      <div class="availability-options">
-        <figure class="screen-figure availability-figure">
-          <img src="./assets/ui-20261228/en/language.webp" width="700" height="1036" alt="The language picker with Use device language selected and seven language options." loading="lazy">
-          <figcaption>Choose an app language or follow the device’s language.</figcaption>
+      <div class="store">
+        <dl class="price-list">
+          <div><dt>Free trial</dt><dd>7 days</dd></div>
+          <div><dt>If you subscribe</dt><dd>US$3.99 per month in the U.S.</dd></div>
+          <div><dt>Renewal</dt><dd>Monthly, automatic</dd></div>
+        </dl>
+        <a class="button primary" href="https://play.google.com/store/apps/details?id=com.ichitap.schedulecam&amp;referrer=utm_source%3Dlocked_camera_lp_en%26utm_medium%3Dwebsite%26utm_campaign%3Dlocked_camera_lp">Get it on Google Play <span aria-hidden="true">↗</span></a>
+        <p>Prices vary by country. You are not charged when the trial ends. To keep capturing, subscribe in the app. You can cancel in Google Play.</p>
+      </div>
+    </section>
+
+    <section class="faq wrap" id="faq" aria-labelledby="faq-title">
+      <div>
+        <h2 id="faq-title">Common questions</h2>
+        <figure class="screen-figure faq-figure">
+          <img src="./assets/ui-20261228/en/stop.webp" width="990" height="407" alt="The Edit schedule and Stop schedule buttons at the bottom of the Camera tab" loading="lazy">
+          <figcaption>Tap <strong>Stop schedule</strong> on the Camera tab to cancel the remaining captures.</figcaption>
         </figure>
-        <div class="store">
-          <div class="store-label">
-            <span class="play-icon" aria-hidden="true"></span>
-            <div>
-              <strong>Available on Google Play</strong>
-              <p>7-day in-app trial. A monthly subscription is required to keep capturing after the trial.</p>
-              <a class="source-link" href="https://play.google.com/store/apps/details?id=com.ichitap.schedulecam&amp;referrer=utm_source%3Dlocked_camera_lp_en%26utm_medium%3Dwebsite%26utm_campaign%3Dlocked_camera_lp">Get it on Google Play <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-        </div>
       </div>
+      <div class="faq-list">
+        <details id="timing" open>
+          <summary>What is the shortest photo interval?</summary>
+          <p>One minute. Intervals under 15 minutes can change to 15 minutes when the phone is left unplugged with the screen off or when Battery Saver is on. For short intervals, keep the phone charging and turn Battery Saver off.</p>
+        </details>
+        <details>
+          <summary>Does it work without an internet connection?</summary>
+          <p>Scheduled capture and motion detection work offline and save to the phone. Saving to Google Drive and remote capture need a connection. With a subscription, connect at least once every 48 hours so the app can check your purchase.</p>
+        </details>
+        <details>
+          <summary>Can I watch live video?</summary>
+          <p>No. The app does not stream live video. With remote capture, you see the photos and videos you take.</p>
+        </details>
+        <details>
+          <summary>Can it record sound?</summary>
+          <p>Yes. Choose Video, turn Audio on, and allow microphone access.</p>
+        </details>
+        <details>
+          <summary>Does a schedule continue after I restart the phone?</summary>
+          <p>No. Open the app after a restart and set the schedule again.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="guides wrap" id="guides" aria-labelledby="guides-title">
+      <h2 id="guides-title">Guides</h2>
+      <ul>
+        <li><a href="./screen-off/">How to take photos and videos with the screen off</a></li>
+        <li><a href="./interval-camera/">How to set up interval capture</a></li>
+        <li><a href="./motion-detection/">How to set up motion detection</a></li>
+        <li><a href="./remote-capture/">How to set up remote capture</a></li>
+      </ul>
     </section>
   </main>
   <footer class="site-footer wrap">
     <a class="brand" href="./"><span class="brand-icon" aria-hidden="true"><span class="camera-icon"></span></span>Locked Camera</a>
     <nav aria-label="Legal and support">
       <a href="./ja/" lang="ja" hreflang="ja">日本語</a>
-      <a href="../privacy/">Privacy Policy</a>
-      <a href="../privacy/#contact">Contact support</a>
+      <a href="./../privacy/">Privacy Policy</a>
+      <a href="./../privacy/#contact">Contact support</a>
     </nav>
   </footer>
   <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "20105a4e7388483599cd6a59d7d6bfa1"}'></script>

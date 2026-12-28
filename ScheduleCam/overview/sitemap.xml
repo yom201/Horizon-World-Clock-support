@@ -2,11 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://support.ichitap.com/ScheduleCam/overview/</loc></url>
   <url><loc>https://support.ichitap.com/ScheduleCam/overview/ja/</loc></url>
-  <url><loc>https://support.ichitap.com/ScheduleCam/overview/ja/screen-off/</loc></url>
-  <url><loc>https://support.ichitap.com/ScheduleCam/overview/ja/interval-camera/</loc></url>
   <url><loc>https://support.ichitap.com/ScheduleCam/overview/ko/</loc></url>
   <url><loc>https://support.ichitap.com/ScheduleCam/overview/zh-hant/</loc></url>
   <url><loc>https://support.ichitap.com/ScheduleCam/overview/de/</loc></url>
   <url><loc>https://support.ichitap.com/ScheduleCam/overview/pt-br/</loc></url>
   <url><loc>https://support.ichitap.com/ScheduleCam/overview/es/</loc></url>
+  <url><loc>https://support.ichitap.com/ScheduleCam/overview/screen-off/</loc></url>
+  <url><loc>https://support.ichitap.com/ScheduleCam/overview/interval-camera/</loc></url>
+  <url><loc>https://support.ichitap.com/ScheduleCam/overview/motion-detection/</loc></url>
+  <url><loc>https://support.ichitap.com/ScheduleCam/overview/remote-capture/</loc></url>
+  <url><loc>https://support.ichitap.com/ScheduleCam/overview/ja/screen-off/</loc></url>
+  <url><loc>https://support.ichitap.com/ScheduleCam/overview/ja/interval-camera/</loc></url>
+  <url><loc>https://support.ichitap.com/ScheduleCam/overview/ja/motion-detection/</loc></url>
+  <url><loc>https://support.ichitap.com/ScheduleCam/overview/ja/remote-capture/</loc></url>
 </urlset>

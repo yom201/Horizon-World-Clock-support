@@ -4,8 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8faf8">
-  <title>Androidの画面オフ・ロック中に予約撮影｜Locked Camera</title>
-  <meta name="description" content="画面OFF・ロック中のAndroidで動きを検知すると動画を自動録画。時刻を指定した予約撮影や遠隔撮影やGoogle Driveへの自動保存にも対応。">
+  <title>画面オフ・ロック中でもスマホで自動撮影できるAndroidアプリ｜Locked Camera</title>
+  <meta name="description" content="Androidスマホの画面を消してロックしたまま写真と動画を自動撮影。予約撮影・インターバル撮影・動体検知・外出先からの遠隔撮影に対応。撮影結果はGoogle Driveに保存できます。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Locked Camera">
+  <meta property="og:title" content="画面オフ・ロック中でもスマホで自動撮影できるAndroidアプリ｜Locked Camera">
+  <meta property="og:description" content="Androidスマホの画面を消してロックしたまま写真と動画を自動撮影。予約撮影・インターバル撮影・動体検知・外出先からの遠隔撮影に対応。撮影結果はGoogle Driveに保存できます。">
+  <meta property="og:url" content="https://support.ichitap.com/ScheduleCam/overview/ja/">
+  <meta property="og:image" content="https://support.ichitap.com/ScheduleCam/overview/assets/lp-20261228/ja/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://support.ichitap.com/ScheduleCam/overview/ja/">
   <link rel="alternate" hreflang="en" href="https://support.ichitap.com/ScheduleCam/overview/">
   <link rel="alternate" hreflang="ja" href="https://support.ichitap.com/ScheduleCam/overview/ja/">
@@ -15,21 +24,21 @@
   <link rel="alternate" hreflang="pt-BR" href="https://support.ichitap.com/ScheduleCam/overview/pt-br/">
   <link rel="alternate" hreflang="es" href="https://support.ichitap.com/ScheduleCam/overview/es/">
   <link rel="alternate" hreflang="x-default" href="https://support.ichitap.com/ScheduleCam/overview/">
-  <link rel="stylesheet" href="../site.css?v=98045afb47aa">
+  <link rel="stylesheet" href="../site.css?v=547e308b270a">
   <link rel="stylesheet" href="../demo.css?v=7d04bf686728">
-  <link rel="stylesheet" href="./overview.css?v=20261117-illustrations">
+  <link rel="stylesheet" href="./overview.css?v=8c85b338d49a">
   <script src="../demo.js?v=6ea1c9d43f6c" defer></script>
 </head>
-<body class="ja-overview">
+<body class="lp-refresh ja-overview">
   <a class="skip" href="#main">本文へ移動</a>
   <header class="site-header wrap">
     <a class="brand" href="./"><span class="brand-icon" aria-hidden="true"><span class="camera-icon"></span></span>Locked Camera</a>
     <nav aria-label="主なナビゲーション">
-      <a href="#try-demo">予約を試す</a>
-      <a href="#screenshots">アプリの画面</a>
-      <a href="#drive">Google Drive</a>
-      <a href="#compare">カメラの比較</a>
-      <a href="#ideas">活用例</a>
+      <a href="#motion-detection">動体検知</a>
+      <a href="#remote-shutter">遠隔撮影</a>
+      <a href="#how">予約撮影</a>
+      <a href="#drive">保存先</a>
+      <a href="#availability">料金</a>
       <details class="lang-switch">
         <summary title="言語"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c5 5 5 13.4 0 18.4M12 2.8c-5 5-5 13.4 0 18.4"/></svg><span>日本語</span></summary>
         <ul>
@@ -48,20 +57,18 @@
   <main id="main">
     <section class="hero wrap" aria-labelledby="title">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="indicator"></span> Androidの予約撮影アプリ</p>
-        <h1 id="title"><span>画面オフでも</span><br><span>予約撮影。</span></h1>
-        <p>画面OFFでもスマホをロックしたままでも指定した時刻に写真・動画を撮影。端末内保存を選べば撮影結果をスマホだけに残せます。</p>
+        <p class="eyebrow"><span class="indicator"></span> Androidの自動撮影アプリ</p>
+        <h1 id="title"><span>画面オフでも</span><br><span>ロック中でも</span><br><span>スマホで自動撮影</span></h1>
+        <p>予約した時刻や動きを検知した時に写真と動画を自動で撮影します。スマホの画面を消してロックしたまま使えます。</p>
         <div class="hero-actions">
           <a class="button primary" href="https://play.google.com/store/apps/details?id=com.ichitap.schedulecam&amp;referrer=utm_source%3Dlocked_camera_lp_ja%26utm_medium%3Dwebsite%26utm_campaign%3Dlocked_camera_lp">Google Play で入手 <span aria-hidden="true">↗</span></a>
-          <a class="button secondary" href="#try-demo">予約を試す <span aria-hidden="true">↓</span></a>
+          <a class="button secondary" href="#try-demo">予約画面を試す <span aria-hidden="true">↓</span></a>
         </div>
-        <a class="hero-remote-link" href="#screenshots">アプリの画面 <span aria-hidden="true">↓</span></a>
-        <a class="hero-remote-link" href="#motion-detection">動体検知 <span aria-hidden="true">↓</span></a>
-        <a class="hero-remote-link" href="#remote-shutter">遠隔撮影 <span aria-hidden="true">↓</span></a>
+        <div class="hero-price"><strong>7日間無料</strong>　続けて使う場合は月額390円</div>
       </div>
       <figure class="hero-image">
         <img src="../assets/scheduled-capture.webp" width="1120" height="1400" alt="窓辺の植物にカメラを向けて三脚に固定したAndroidスマホ" fetchpriority="high">
-        <span class="screen-state"><span class="indicator"></span>画面OFF</span>
+        <span class="screen-state"><span class="indicator"></span>画面オフ</span>
         <figcaption class="capture-plan">
           <div class="capture-plan-heading">
             <span class="capture-clock" aria-hidden="true"></span>
@@ -77,72 +84,48 @@
     </section>
 
     <nav class="section-links wrap" aria-label="このページの内容">
-      <a href="#screen-off">画面オフ撮影</a>
-      <a href="#screenshots">アプリの画面</a>
-      <a href="#compare">カメラの比較</a>
-      <a href="#ideas">活用例</a>
-      <a href="../" lang="en" hreflang="en">English</a>
+      <a href="#motion-detection">動体検知</a>
+      <a href="#remote-shutter">遠隔撮影</a>
+      <a href="#how">予約撮影</a>
+      <a href="#drive">保存先</a>
+      <a href="#availability">料金</a>
     </nav>
-
-    <section class="screen-off wrap" id="screen-off" aria-labelledby="screen-off-title">
-      <div>
-        <p class="eyebrow"><span class="indicator"></span> 消灯・画面ロック中の撮影</p>
-        <h2 id="screen-off-title"><span>スマホを置いて</span><br><span>決めた時刻に撮る。</span></h2>
-        <p>カメラを被写体に向け<strong>撮影を予約</strong>を押します。画面の案内に沿ってカメラ・アラーム・通知を許可し必要ならもう一度予約します。「次の撮影」が出たらディスプレイを消灯したりスマホをロックしたりできます。</p>
-        <a class="screen-off-link" href="#timing">撮影間隔と省電力設定 <span aria-hidden="true">↓</span></a>
-        <a class="screen-off-link" href="./screen-off/">画面オフ・ロック中の撮影手順 →</a>
-      </div>
-      <figure class="locked-example screen-figure">
-        <img src="../assets/ui-20261228/ja/waiting.webp" width="960" height="1008" alt="予約待機中の画面。次の撮影は6時10分で残り3分と表示されている。" loading="lazy">
-        <figcaption><strong>次の撮影</strong>に予定時刻が表示されたら予約の待機中です。</figcaption>
-      </figure>
-    </section>
 
     <section class="remote-shutter wrap" id="motion-detection" aria-labelledby="motion-detection-title">
       <div class="remote-shutter-copy">
         <p class="eyebrow"><span class="indicator"></span> 動体検知</p>
-        <h2 id="motion-detection-title"><span>画面オフ・ロック中も</span><br><span>動きを検知して録画。</span></h2>
-        <p>アプリで<strong>動体検知</strong>と<strong>動画</strong>を選び<strong>動体検知を開始</strong>を押してからAndroidスマホをロックして画面を消します。カメラが動きを検知すると動画を自動で録画します。</p>
-        <p>室内の窓辺にスマホを置きベランダの巣に鳥が戻ってきた場面などを撮影できます。Google Driveと連携し保存先に設定しておくと録画した動画が自動でアップロードされます。</p>
+        <h2 id="motion-detection-title"><span>動きを検知して</span><br><span>自動で録画</span></h2>
+        <p>カメラが動きを検知すると動画を自動で録画します。写真の撮影も選べます。画面を消してロックした状態でも検知を続けます。</p>
+        <a class="guide-link" href="./motion-detection/">動体検知で撮影する手順 →</a>
       </div>
-      <figure class="screen-figure motion-preview">
-        <img src="../assets/ui-20261228/ja/motion.webp?v=eb60eecada75" width="810" height="1440" alt="飛び立つカワセミと動体検知で音声ありの動画を自動録画する設定画面。" loading="lazy" decoding="async">
+      <figure class="feature-figure">
+        <img src="../assets/lp-20261228/ja/motion.webp" width="960" height="1008" alt="飛び立つカワセミの写真と動体検知で動画を選んだ設定画面" loading="lazy" decoding="async">
       </figure>
     </section>
 
-    <section class="remote-shutter wrap" id="remote-shutter" aria-labelledby="remote-shutter-title">
+    <section class="remote-shutter wrap feature-flip" id="remote-shutter" aria-labelledby="remote-shutter-title">
       <div class="remote-shutter-copy">
         <p class="eyebrow"><span class="indicator"></span> 遠隔撮影</p>
-        <h2 id="remote-shutter-title"><span>離れた場所から</span><br><span>今の様子を撮る。</span></h2>
-        <p>別のスマホやパソコンのブラウザから写真・動画を撮影できます。撮影側のAndroidでGoogle Driveを連携しカメラを設定してから<strong>遠隔撮影を待機</strong>を押します。</p>
-        <p>両方の端末をインターネットに接続します。操作側のブラウザで同じGoogleアカウントにログインして<strong lang="en">Capture now</strong>を押し転送が終わったファイルをDriveで開きます。</p>
-        <p id="gmail-notifications"><strong>遠隔撮影の結果をGmailで受け取る。</strong> 撮影側のAndroidでLocked CameraのGmail通知を有効にするとGoogle Driveに連携した自分のGmailアドレスへ撮影結果が届きます。17 MiB以下の写真は可能な場合に添付します。動画と17 MiBを超える写真はDriveへの保存を確認してからリンクを送ります。ファイルにはDriveの既存の共有設定が適用されます。</p>
-        <p>1.2.0以降でGoogle Driveを連携し「Gmail通知」を有効にしてから遠隔待機を開始してください。 <a href="../../privacy/#gmail-notifications">Gmailデータの取り扱い（英語）</a>。</p>
-        <a class="button primary remote-shutter-cta" href="https://ichitap-schedulecam.web.app/remote/">遠隔撮影ページを開く（英語） <span aria-hidden="true">↗</span></a>
+        <h2 id="remote-shutter-title"><span>外出先から好きな時に</span><br><span>写真と動画を撮影</span></h2>
+        <p id="gmail-notifications">自宅などに置いたスマホのカメラを別のスマホやパソコンのブラウザから操作できます。撮影結果はGoogle Driveに保存されGmailでも受け取れます。</p>
+        <a class="guide-link" href="./remote-capture/">遠隔撮影の手順 →</a>
       </div>
-      <figure class="remote-scene">
-        <img src="../assets/ui-20261228/ja/workshop.webp" width="1200" height="800" alt="3Dプリンターが花瓶を作る様子と別の端末からの撮影指示を待つ遠隔撮影画面。" loading="lazy" decoding="async">
-        <figcaption>
-          <ol class="remote-steps" role="list">
-            <li><span>ブラウザで操作</span><strong lang="en">Capture now</strong></li>
-            <li><span>作業場のAndroid</span><strong>3Dプリントを撮影</strong></li>
-          </ol>
-          <p>撮影した写真をGoogle Driveで確認できます。</p>
-        </figcaption>
+      <figure class="feature-figure">
+        <img src="../assets/lp-20261228/ja/remote.webp" width="960" height="1008" alt="眠っている犬の写真と遠隔撮影の待機中と表示されたスマホの画面" loading="lazy" decoding="async">
       </figure>
     </section>
 
     <section class="process wrap" id="how" aria-labelledby="how-title">
       <div class="process-copy">
         <p class="eyebrow"><span class="indicator"></span> 予約撮影・インターバル撮影</p>
-        <h2 id="how-title"><span>撮りたい時間を</span><br><span>先に決めておく。</span></h2>
-        <ol class="steps" role="list">
-          <li><span class="step-number" aria-hidden="true">1</span><h3>単発で日時を指定</h3><p>撮影日時を最大30件指定できます。午前・昼・夕方の写真を撮ったり決めた時刻から動画を録画したりできます。</p></li>
-          <li><span class="step-number" aria-hidden="true">2</span><h3>同じ間隔で繰り返す</h3><p>開始・終了日時と間隔を指定します。スマホを固定して同じ構図の写真や短い動画を繰り返し撮影できます。</p></li>
-          <li><span class="step-number" aria-hidden="true">3</span><h3>カメラと撮影形式を選ぶ</h3><p>端末で使えるレンズ・ズーム・解像度を選びます。動画は1〜10分の長さと音声の有無を指定できます。</p></li>
-        </ol>
-        <p class="hint">このデモで予約方法・カメラ・保存先を選び<strong>撮影を予約</strong>を押すと設定内容と次の撮影時刻を確認できます。</p>
-        <p class="ja-guide-link"><a href="./interval-camera/">インターバル撮影と時刻指定の手順 →</a></p>
+        <h2 id="how-title"><span>時間を指定して</span><br><span>繰り返し撮影</span></h2>
+        <ul class="save-options">
+          <li><strong>繰り返し</strong>開始時刻と終了時刻と撮影間隔を指定します。間隔は1分単位で選べます。</li>
+          <li><strong>日時指定</strong>撮影したい日時を最大30件まで登録できます。</li>
+          <li><strong>写真と動画</strong>レンズ・ズーム・解像度を選べます。動画は音声の有無も選べます。</li>
+        </ul>
+        <p class="hint">この予約画面は操作を試せます。設定して<strong>撮影を予約</strong>を押すと次の撮影時刻が表示されます。</p>
+        <a class="guide-link" href="./interval-camera/">インターバル撮影の手順 →</a>
       </div>
       <figure class="product" id="try-demo" tabindex="-1">
         <div class="product-background">
@@ -258,7 +241,7 @@
                 <p id="demo-message" class="demo-message" role="status"></p>
                 <div class="demo-actions">
                   <button class="demo-submit" id="demo-submit" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5,4 H19 Q21,4 21,6 V19 Q21,21 19,21 H5 Q3,21 3,19 V6 Q3,4 5,4 Z M3,9 H21 M8,2 V6 M16,2 V6 M8,15 L11,18 L16,12.5"/></svg>撮影を予約</button>
-                  <button class="demo-edit" id="demo-edit" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3,21 L4,16 L17,3 Q18.5,1.5 20.5,3.5 Q22.5,5.5 21,7 L8,20 Z M15,5 L19,9"/></svg>予約を編集</button>
+                  <button class="demo-edit" id="demo-edit" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3,21 L4,16 L17,3 Q18.5,1.5 20.5,3.5 Q22.5,5.5 21,7 L8,20 Z M15,5 L19,9"/></svg>予約を変更</button>
                   <button class="demo-stop" id="demo-stop" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5,4 H19 Q20,4 20,5 V19 Q20,20 19,20 H5 Q4,20 4,19 V5 Q4,4 5,4 Z"/></svg>予約を停止</button>
                 </div>
               </form>
@@ -271,262 +254,135 @@
 
     <section class="drive-section wrap" id="drive" aria-labelledby="drive-title">
       <div class="drive-intro">
-        <p class="eyebrow"><span class="indicator"></span> 自動アップロード</p>
-        <h2 id="drive-title"><span>Google Driveに</span><br><span>自動保存。</span></h2>
-        <p>Googleアカウントを連携すると新しい写真や動画が自分のGoogle Driveに自動でアップロードされます。同じアカウントで撮影結果のフォルダを開けば別端末からも確認できます。</p>
-        <figure class="drive-result">
-          <div class="drive-result-file">
-            <img src="../assets/strawberry-growth.webp" width="960" height="640" alt="" loading="lazy">
-            <div><strong>撮影結果のフォルダ</strong><span>Driveの写真</span></div>
-            <span class="drive-result-check" aria-hidden="true">✓</span>
-          </div>
-          <figcaption>アップロードされた写真の表示例</figcaption>
-        </figure>
+        <p class="eyebrow"><span class="indicator"></span> 保存先</p>
+        <h2 id="drive-title"><span>端末に残さず</span><br><span>Google Driveだけに保存</span></h2>
+        <p>保存先で「Driveのみ」を選ぶと写真と動画は自分のGoogle Driveだけに残ります。Google Driveを連携していない間は端末に保存します。</p>
+        <ul class="save-options">
+          <li><strong>Driveのみ</strong>Driveへの保存を確認した後に端末から削除します。</li>
+          <li><strong>端末とDrive</strong>端末とGoogle Driveの両方に残します。</li>
+          <li><strong>端末</strong>Google Driveを連携しない場合の保存先です。</li>
+        </ul>
       </div>
-      <div class="drive-choices">
-        <article class="drive-option">
-          <img src="./assets/drive-only.webp" width="750" height="500" alt="保存を確認した写真がクラウド側にだけ残っている" loading="lazy" decoding="async">
-          <div>
-            <h3>Driveのみ</h3>
-            <p>Driveへの保存を確認してからスマホの原本を削除します。</p>
-          </div>
-        </article>
-        <article class="drive-option">
-          <img src="./assets/drive-and-phone.webp" width="750" height="500" alt="同じ写真がスマホとクラウドの両方に残っている" loading="lazy" decoding="async">
-          <div>
-            <h3>端末とDrive</h3>
-            <p>スマホとGoogle Driveの両方に撮影結果を残します。</p>
-          </div>
-        </article>
-        <p class="drive-note">転送待ちのファイルはスマホに保持し再接続後にアップロードを再試行します。</p>
-      </div>
+      <figure class="feature-figure">
+        <img src="../assets/lp-20261228/ja/drive.webp" width="960" height="1008" alt="保存先の選択でDriveのみを選んだ画面" loading="lazy" decoding="async">
+      </figure>
     </section>
 
-    <section class="ja-screenshots wrap" id="screenshots" aria-labelledby="screenshots-title">
-      <h2 id="screenshots-title">アプリの画面</h2>
-      <div class="ja-screenshot-grid">
-        <figure class="screen-figure">
-          <img src="../assets/ui-20261228/ja/repeat.webp?v=7dfbe770367a" width="810" height="1440" alt="夕暮れの街を10分おきに撮影する例。繰り返しタブで開始時刻・終了時刻・撮影間隔を設定。" loading="lazy">
-          <figcaption><strong>撮影を予約</strong><br>開始・終了時刻と撮影間隔を設定します。</figcaption>
-        </figure>
-        <figure class="screen-figure">
-          <img src="../assets/ui-20261228/ja/remote.webp?v=44ccb852aa53" width="810" height="1440" alt="眠っている犬と別の端末から撮影できることを示す遠隔撮影の待機画面。" loading="lazy">
-          <figcaption><strong>遠隔撮影の待機</strong><br>別端末のブラウザからの撮影指示を待ちます。</figcaption>
-        </figure>
-        <figure class="screen-figure">
-          <img src="../assets/ui-20261228/ja/gallery.webp?v=23714a38520b" width="810" height="1440" alt="撮影結果に犬やカワセミなどの写真と動画が日付別に並び種類で絞り込める。" loading="lazy">
-          <figcaption><strong>撮影結果を見る</strong><br>日付ごとに並んだ写真と動画を絞り込めます。</figcaption>
-        </figure>
+    <section class="remote-shutter wrap unlimited" id="unlimited" aria-labelledby="unlimited-title">
+      <div class="remote-shutter-copy">
+        <p class="eyebrow"><span class="indicator"></span> 長時間録画</p>
+        <h2 id="unlimited-title"><span>長さ無制限の</span><br><span>動画撮影</span></h2>
+        <p>「即時」か日時が1件の「日時指定」で動画の長さを「無制限」にすると停止を押すまで録画を続けます。空き容量が約1GBになると録画を終了して保存します。</p>
       </div>
-    </section>
-
-    <section class="comparison wrap" id="compare" aria-labelledby="compare-title">
-      <div class="comparison-copy">
-        <p class="eyebrow"><span class="indicator"></span> ネットワークカメラとの比較</p>
-        <h2 id="compare-title"><span>撮った写真で</span><span>細部まで確認。</span></h2>
-        <p>手元のAndroidでレンズ・ズーム・解像度を選べます。高解像度の写真なら植物の葉・計器の目盛り・造形物の表面などを拡大して確認しやすくなります。</p>
-        <div class="comparison-uses">
-          <article><h3>Locked Camera</h3><p>必要な時間だけ予約撮影しファイルをAndroidの端末内に保存できます。端末内だけに保存する予約撮影はGoogleアカウントやインターネット接続なしで使えます。</p></article>
-          <article><h3>ネットワークカメラ</h3><p>リアルタイム視聴・動体検知通知・赤外線による夜間撮影には対応するネットワークカメラが適しています。対応機能は機種によって異なります。</p></article>
-        </div>
-      </div>
-      <figure class="resolution-example">
-        <figcaption>写真と動画1コマの画素数の例</figcaption>
-        <dl class="resolution-values">
-          <div>
-            <dt>スマホの静止画</dt>
-            <dd><div class="resolution-meta"><strong>8.0 MP</strong><span>3,264 × 2,448</span></div>
-              <div class="resolution-bar phone-still" aria-hidden="true"><span></span></div>
-            </dd>
-          </div>
-          <div>
-            <dt>ネットワークカメラの1080p動画（1コマ）</dt>
-            <dd><div class="resolution-meta"><strong>2.1 MP</strong><span>1,920 × 1,080</span></div>
-              <div class="resolution-bar network-video" aria-hidden="true"><span></span></div>
-            </dd>
-          </div>
-        </dl>
-        <p>800万画素の写真は1080pの動画1コマに比べ画素数が約<strong>3.9倍</strong>です。解像度や画質はカメラ・レンズ・光量・設定に左右されます。</p>
+      <figure class="feature-figure">
+        <img src="../assets/lp-20261228/ja/unlimited.webp" width="960" height="1008" alt="3Dプリンターの写真と動画の長さに無制限を選んだ設定画面" loading="lazy" decoding="async">
       </figure>
     </section>
 
     <section class="ideas" id="ideas" aria-labelledby="ideas-title">
       <div class="wrap">
         <p class="eyebrow"><span class="indicator"></span> 活用例</p>
-        <h2 id="ideas-title"><span>見たい瞬間を</span><br><span>あとから確かめる。</span></h2>
-
-        <section class="case-group" aria-labelledby="home-cases">
-          <h3 id="home-cases">自宅で</h3>
-          <div class="case-features">
-            <article>
-              <img src="../assets/pet-at-home.webp" width="960" height="640" alt="日が差す窓辺で休む犬" loading="lazy">
-              <div class="case-feature-copy">
-                <p class="mode">写真の予約</p>
-                <h4><span>昼食後の愛犬の</span><wbr><span>様子を見る</span></h4>
-                <p>外出中の正午に自動給餌器が動くなら愛犬がいつも休む場所を12時10分と12時30分に撮影。帰宅後に食事後の過ごし方を日ごとに比べられます。</p>
-              </div>
-            </article>
-            <article>
-              <img src="../assets/vacant-room.webp" width="960" height="640" alt="大きな窓から床に差す日差し" loading="lazy">
-              <div class="case-feature-copy">
-                <p class="mode">写真の予約</p>
-                <h4><span>日差しが届く場所を</span><wbr><span>調べる</span></h4>
-                <p>机を置きたい壁にスマホを向け午前9時・正午・午後3時に撮影。外出している間にどの時間帯に日差しが届くか分かります。</p>
-              </div>
-            </article>
-          </div>
-          <div class="case-grid">
-            <article>
-              <p class="mode">写真の予約</p>
-              <h4><span>水槽の照明タイマーを</span><wbr><span>確認</span></h4>
-              <p>水槽の照明を午後1時に点灯する設定ならその前後の12時55分と1時10分を予約。2枚を比べて照明が切り替わったか確かめます。</p>
-              <p class="case-follow-up">外出先でタイマーを変更したら新しい点灯時刻のあとに遠隔撮影で確かめます。</p>
-            </article>
-            <article>
-              <p class="mode">毎日の写真</p>
-              <h4><span>自動水やりの</span><wbr><span>あとを確認</span></h4>
-              <p>旅行前に植物の受け皿へカメラを向けます。毎朝の水やりから30分後に同じ場所を撮り受け皿の水の量を日ごとに比べます。</p>
-            </article>
-          </div>
-        </section>
-
-        <section class="case-group" aria-labelledby="farm-cases">
-          <h3 id="farm-cases">農園や屋外で</h3>
-          <article class="case-spotlight">
-            <img src="../assets/strawberry-growth.webp" width="960" height="640" alt="温室の花と実がついたイチゴ" loading="lazy">
+        <h2 id="ideas-title"><span>ペット・植物・鳥・</span><span>3Dプリントの撮影例</span></h2>
+        <div class="case-features">
+          <article>
+            <img src="../assets/pet-at-home.webp" width="960" height="640" alt="日が差す窓辺で休む犬" loading="lazy" decoding="async">
             <div class="case-feature-copy">
-              <p class="mode">毎日の写真</p>
-              <h4><span>毎朝同じイチゴの</span><wbr><span>色を比べる</span></h4>
-              <p>朝は別の農園で働く日でも収穫前の午前8時に同じ房を撮影。日ごとの色づきを比べ収穫に入る列を決める参考にします。</p>
+              <p class="mode">遠隔撮影</p>
+              <h3><span>留守番中のペットを</span><wbr><span>外出先から撮影</span></h3>
+              <p>職場のパソコンや手元のスマホから操作してペットの今の様子を写真か動画で確認できます。</p>
             </div>
           </article>
-          <div class="case-grid">
-            <article>
-              <p class="mode">写真の予約</p>
-              <h4><span>かん水中の</span><wbr><span>流量計を撮る</span></h4>
-              <p>別の区画で作業する間配管末端の流量計を午前7時55分と8時10分に撮影。かん水開始の前と10分後を見比べます。</p>
-              <p class="case-follow-up">ポンプの開始が遅れて開始通知を受け取ったらその10分後に遠隔撮影します。</p>
-            </article>
-            <article>
-              <p class="mode">写真の予約</p>
-              <h4><span>温室の換気窓の</span><wbr><span>開閉を確認</span></h4>
-              <p>温室が無人になる時間帯に開く予定の10分後と閉じる予定の10分後を撮影。換気窓が所定の位置まで動いたか確認します。</p>
-            </article>
-            <article>
-              <p class="mode">写真の予約</p>
-              <h4><span>補水前後の</span><wbr><span>タンク水位を比べる</span></h4>
-              <p>夜間に無人になる場所で照明のある水位計にカメラを向けます。午前2時から2時30分までの補水の前後を撮り水位の差を確認します。</p>
-            </article>
-            <article>
-              <p class="mode">動画の予約</p>
-              <h4><span>遮光幕が最後まで</span><wbr><span>開くか見る</span></h4>
-              <p>正午に遮光幕のタイマーが動くなら11時59分から2分間を録画。幕が端まで動いたか途中で停止したかを見返せます。</p>
-            </article>
-          </div>
-          <p class="case-note">屋外では使用端末の防水性能と動作条件を確認し雨・水しぶき・結露を避けられる場所に設置してください。 <a href="https://support.google.com/pixelphone/answer/7533279?hl=ja">Googleの防水性能の案内</a></p>
-        </section>
-
-        <section class="case-group" aria-labelledby="project-cases">
-          <h3 id="project-cases">作業場や職場で</h3>
-          <article class="case-spotlight">
-            <img src="../assets/print-progress.webp" width="960" height="640" alt="作業場の3Dプリンターで造形途中の花瓶" loading="lazy">
+          <article>
+            <img src="../assets/strawberry-growth.webp" width="960" height="640" alt="花と実がついた温室のイチゴ" loading="lazy" decoding="async">
             <div class="case-feature-copy">
-              <p class="mode">繰り返し写真</p>
-              <h4><span>3Dプリントの</span><wbr><span>経過を見比べる</span></h4>
-              <p>外出前にプリントを開始し開始から10分間隔で写真を予約します。別の回の同じ経過時刻と見比べ角が浮き始めた時点を探します。</p>
-              <p class="case-follow-up">外出中にプリンターから完了通知が届いたら遠隔撮影で仕上がりを確認できます。</p>
+              <p class="mode">日時指定</p>
+              <h3><span>植物の成長を</span><wbr><span>毎日同じ時刻に撮影</span></h3>
+              <p>同じ場所に固定したスマホで毎朝8時などに撮影します。30件まで登録できるので30日分の変化を比べられます。</p>
             </div>
           </article>
-          <div class="case-grid">
-            <article>
-              <p class="mode">繰り返し写真</p>
-              <h4><span>硬化中の塗膜を</span><wbr><span>同じ時刻で比べる</span></h4>
-              <p>夜間の硬化試験で開始時とその後30分ごとに撮影。試料ごとに同じ経過時刻を並べどの塗膜に先に泡が出たか確かめます。</p>
-            </article>
-            <article>
-              <p class="mode">毎日の写真</p>
-              <h4><span>次の作業班が入る前に</span><wbr><span>進捗を記録</span></h4>
-              <p>配線班の作業後午後4時45分に目印を付けた壁を撮影。翌朝に次の班が入る前にどこまで終わったか確認できます。</p>
-            </article>
-            <article>
-              <p class="mode">写真の予約</p>
-              <h4><span>閉店後の照明の</span><wbr><span>消灯を確認</span></h4>
-              <p>午後7時に照明が消える店舗で6時55分と7時10分に撮影を予約。タイマーが動く前後を見比べどの照明が残ったか確認します。</p>
-            </article>
-            <article>
-              <p class="mode">写真の予約</p>
-              <h4><span>会場ごとの入場列を</span><wbr><span>見比べる</span></h4>
-              <p>撮影が認められた会場で開場予定の5分前と10分後に入場列の範囲を撮影。各会場で列がどこまで伸びたかを比べ次回の受付配置の参考にします。</p>
-              <p class="case-follow-up">開場が遅れたら実際に開場してから10分後に遠隔撮影します。</p>
-            </article>
-          </div>
-        </section>
-      </div>
-    </section>
-
-    <section class="faq wrap" id="faq" aria-labelledby="faq-title">
-      <div>
-        <p class="eyebrow"><span class="indicator"></span> 使い始める前に</p>
-        <h2 id="faq-title">よくある質問</h2>
-        <figure class="screen-figure faq-figure">
-          <img src="../assets/ui-20261228/ja/stop.webp" width="990" height="407" alt="撮影タブの下部に並ぶ「予約を変更」と「予約を停止」のボタン。" loading="lazy">
-          <figcaption>撮影画面の「予約を停止」で次回以降の撮影を止められます。</figcaption>
-        </figure>
-      </div>
-      <div class="faq-list">
-        <details id="timing" open>
-          <summary>写真の撮影間隔は最短何分ですか？</summary>
-          <p>繰り返しの写真撮影は1分単位で最短1分で初期値は10分です。バッテリーセーバーやDozeの作動中は15分未満の間隔を15分に調整します。撮影時刻は端末や省電力設定の影響を受けます。</p>
-        </details>
-        <details>
-          <summary>音声付き動画を予約するには？</summary>
-          <p><strong>動画</strong>を選び音声が「あり」になっていることを確認してからマイクへのアクセスを許可します。繰り返しの場合は録画の長さより長い間隔を設定します。</p>
-        </details>
-        <details>
-          <summary>撮影結果をスマホだけに保存できますか？</summary>
-          <p>保存先を<strong>端末</strong>にすると予約撮影の写真・動画をオフラインでも保存できます。Drive連携時は接続が戻ると転送を再試行します。ブラウザからの遠隔撮影にはDrive連携とインターネット接続が必要です。</p>
-        </details>
-        <details>
-          <summary>撮影結果を確認・書き出しするには？</summary>
-          <p><strong>撮影結果</strong>から写真を開いたり動画を再生したりできます。書き出すときは<strong>コピーを保存</strong>を押してください。Driveに転送したファイルは撮影結果のフォルダで確認できます。</p>
-        </details>
-        <details>
-          <summary>予約を止めるには？</summary>
-          <p>アプリで<strong>予約を停止</strong>を押すか待機中の通知から停止します。予約の通知を消した場合も予約は停止します。端末を再起動したらアプリを開いて再予約してください。</p>
-        </details>
-        <details>
-          <summary>カメラへのアクセスが制限されたら？</summary>
-          <p>カメラが使えない回は撮影を見送りアプリまたは通知に理由を表示します。繰り返し予約が有効なら次の撮影予定まで待機します。</p>
-        </details>
+          <article>
+            <img src="../assets/balcony-bird.webp" width="960" height="640" alt="窓辺に置いたスマホがベランダの巣に戻ったツバメを検知する様子" loading="lazy" decoding="async">
+            <div class="case-feature-copy">
+              <p class="mode">動体検知</p>
+              <h3><span>ベランダに来た鳥を</span><wbr><span>自動で録画</span></h3>
+              <p>室内の窓辺にスマホを置くと鳥が動いた時に録画が始まります。</p>
+            </div>
+          </article>
+          <article>
+            <img src="../assets/print-progress.webp" width="960" height="640" alt="3Dプリンターで造形途中の花瓶" loading="lazy" decoding="async">
+            <div class="case-feature-copy">
+              <p class="mode">繰り返し</p>
+              <h3><span>3Dプリントの経過を</span><wbr><span>10分おきに撮影</span></h3>
+              <p>スマホを充電器につないで固定します。造形の開始から終了までの写真を時刻順に見返せます。</p>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
     <section class="availability wrap" id="availability" aria-labelledby="availability-title">
       <div>
-        <p class="eyebrow"><span class="indicator"></span> 対応端末とプラン</p>
-        <h2 id="availability-title"><span>Android 14以降に対応</span></h2>
-        <p>カメラを搭載したAndroid 14以降の端末に対応。アプリの表示言語は端末に合わせるかアプリ内で選べます。</p>
-        <ul class="languages" aria-label="対応する表示言語">
-          <li>English</li><li lang="ja">日本語</li><li lang="ko">한국어</li><li lang="zh-Hant">繁體中文</li><li lang="de">Deutsch</li><li lang="pt-BR">Português (Brasil)</li><li lang="es">Español</li>
-        </ul>
+        <p class="eyebrow"><span class="indicator"></span> Android 14以降</p>
+        <h2 id="availability-title">対応端末と料金</h2>
+        <p>カメラを搭載したAndroid 14以降のスマホで使えます。アプリの表示言語は7言語から選べます。</p>
+        <ul class="languages" aria-label="対応する表示言語"><li lang="en">English</li><li>日本語</li><li lang="ko">한국어</li><li lang="zh-Hant">繁體中文</li><li lang="de">Deutsch</li><li lang="pt-BR">Português (Brasil)</li><li lang="es">Español</li></ul>
       </div>
-      <div class="availability-options">
-        <div class="store">
-          <div class="store-label">
-            <span class="play-icon" aria-hidden="true"></span>
-            <div>
-              <strong>Google Playで配信中</strong>
-              <p>アプリ内で7日間試用できます。試用後も撮影機能を使うには月額プランが必要です。</p>
-              <a class="source-link" href="https://play.google.com/store/apps/details?id=com.ichitap.schedulecam&amp;referrer=utm_source%3Dlocked_camera_lp_ja%26utm_medium%3Dwebsite%26utm_campaign%3Dlocked_camera_lp">Google Play で入手 <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-        </div>
+      <div class="store">
+        <dl class="price-list">
+          <div><dt>無料試用</dt><dd>7日間</dd></div>
+          <div><dt>続けて使う場合</dt><dd>月額390円</dd></div>
+          <div><dt>更新</dt><dd>1か月ごとに自動更新</dd></div>
+        </dl>
+        <a class="button primary" href="https://play.google.com/store/apps/details?id=com.ichitap.schedulecam&amp;referrer=utm_source%3Dlocked_camera_lp_ja%26utm_medium%3Dwebsite%26utm_campaign%3Dlocked_camera_lp">Google Play で入手 <span aria-hidden="true">↗</span></a>
+        <p>試用が終わっても自動で課金されません。続けて使う場合にアプリ内で登録します。解約はGoogle Playで行えます。</p>
       </div>
+    </section>
+
+    <section class="faq wrap" id="faq" aria-labelledby="faq-title">
+      <div>
+        <h2 id="faq-title">よくある質問</h2>
+        <figure class="screen-figure faq-figure">
+          <img src="../assets/ui-20261228/ja/stop.webp" width="990" height="407" alt="撮影タブの下部に並ぶ「予約を変更」と「予約を停止」のボタン" loading="lazy">
+          <figcaption>撮影画面の「予約を停止」を押すと以後の撮影を取り消せます。</figcaption>
+        </figure>
+      </div>
+      <div class="faq-list">
+        <details id="timing" open>
+          <summary>撮影間隔は最短で何分ですか？</summary>
+          <p>写真は1分から指定できます。充電せずに画面を消したまま置いた時やバッテリーセーバーの使用中は15分未満の間隔が15分に変わることがあります。短い間隔で撮影する時は充電器につなぎバッテリーセーバーをオフにしてください。</p>
+        </details>
+        <details>
+          <summary>インターネットに接続せずに使えますか？</summary>
+          <p>予約撮影と動体検知は接続なしで撮影して端末に保存できます。Google Driveへの保存と遠隔撮影には接続が必要です。月額プランでは購入の確認のため48時間に1回は接続してください。</p>
+        </details>
+        <details>
+          <summary>ライブ映像を見られますか？</summary>
+          <p>ライブ映像には対応していません。遠隔撮影では操作した時に撮影した写真と動画を確認できます。</p>
+        </details>
+        <details>
+          <summary>音声も録音できますか？</summary>
+          <p>動画を選び音声を「あり」にしてマイクへのアクセスを許可すると録音できます。</p>
+        </details>
+        <details>
+          <summary>スマホを再起動した後も予約は続きますか？</summary>
+          <p>続きません。再起動した後はアプリを開いて予約をやり直してください。</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="guides wrap" id="guides" aria-labelledby="guides-title">
+      <h2 id="guides-title">使い方</h2>
+      <ul>
+        <li><a href="./screen-off/">画面オフ・ロック中に撮影する手順</a></li>
+        <li><a href="./interval-camera/">インターバル撮影の手順</a></li>
+        <li><a href="./motion-detection/">動体検知で撮影する手順</a></li>
+        <li><a href="./remote-capture/">外出先から遠隔撮影する手順</a></li>
+      </ul>
     </section>
   </main>
   <footer class="site-footer wrap">
     <a class="brand" href="./"><span class="brand-icon" aria-hidden="true"><span class="camera-icon"></span></span>Locked Camera</a>
-    <nav aria-label="サポートとプライバシー">
+    <nav aria-label="規約とお問い合わせ">
       <a href="../" lang="en" hreflang="en">English</a>
       <a href="../../privacy/">プライバシーポリシー（英語）</a>
       <a href="../../privacy/#contact">お問い合わせ（英語）</a>

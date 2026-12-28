@@ -70,3 +70,4 @@
 @media (max-width: 460px) {
   .jp-header, .jp-footer { align-items: flex-start; }
 }
+.jp-page:lang(en) .jp-hero h1 { font-size: clamp(1.8rem, 4.2vw, 3.5rem); line-height: 1.12; }
