@@ -23,16 +23,191 @@
   const instants = [document.getElementById("demo-start"), document.getElementById("demo-end")];
   const summary = document.getElementById("demo-summary");
   const message = document.getElementById("demo-message");
-  const japanese = document.documentElement.lang === "ja";
-  const text = (english, japaneseText) => japanese ? japaneseText : english;
-  const displayDate = new Intl.DateTimeFormat(text("en", "ja"), {
+  const language = document.documentElement.lang;
+  const translations = {
+    "ko": {
+      "Auto": "자동",
+      "Today": "오늘",
+      "Tomorrow": "내일",
+      "Rear": "후면",
+      "Front": "전면",
+      "Capture {n}": "촬영 {n}",
+      "Remove capture {n}": "촬영 {n} 삭제",
+      "30 times added": "30개 추가됨",
+      "Add time": "일시 추가",
+      "Choose a capture time in the future.": "현재 이후의 촬영 시간을 선택하세요.",
+      "Choose a different time for each capture.": "촬영마다 다른 시간을 선택하세요.",
+      "Leave more time between captures than the video length.": "촬영 시간 간격을 동영상 길이보다 길게 설정하세요.",
+      "Schedule · {n} capture": "날짜·시간 · {n}개",
+      "Schedule · {n} captures": "날짜·시간 · {n}개",
+      "Choose a start time in the future.": "현재 이후의 시작 시간을 선택하세요.",
+      "Choose an end time after the start.": "종료 시간을 시작 시간보다 늦게 설정하세요.",
+      "Enter a whole number of minutes, at least 1.": "1 이상의 정수를 분 단위로 입력하세요.",
+      "Set an interval longer than the video length.": "촬영 간격을 동영상 길이보다 길게 설정하세요.",
+      "Leave enough time to record the first video.": "첫 번째 동영상을 끝까지 녹화할 수 있도록 종료 시간을 늦추세요.",
+      "Repeat · every {n} min": "반복 · {n}분 간격",
+      "Video · {length} · {audio}": "동영상 · {length} · {audio}",
+      "Photo": "사진",
+      "Schedule": "예약 방식",
+      "Capture": "촬영 유형",
+      "Camera": "카메라",
+      "Resolution": "해상도",
+      "Save to": "저장 위치",
+      "Ends": "종료 일시",
+      "Preview only. Your camera stays off.": "체험용 데모입니다. 실제 카메라는 켜지지 않습니다.",
+      "Schedule preview stopped.": "예약 데모를 중지했습니다.",
+      "Preview settings reset.": "데모 설정을 초기화했습니다.",
+      "Interactive preview. Settings apply only in this browser.": "직접 조작해 볼 수 있는 데모입니다. 설정은 이 브라우저에만 적용됩니다."
+    },
+    "zh-Hant": {
+      "Auto": "自動",
+      "Today": "今天",
+      "Tomorrow": "明天",
+      "Rear": "後置",
+      "Front": "前置",
+      "Capture {n}": "第 {n} 次拍攝",
+      "Remove capture {n}": "移除第 {n} 次拍攝",
+      "30 times added": "已新增 30 個時間",
+      "Add time": "新增時間",
+      "Choose a capture time in the future.": "請選擇未來的拍攝時間。",
+      "Choose a different time for each capture.": "每次拍攝請選擇不同的時間。",
+      "Leave more time between captures than the video length.": "拍攝時間的間隔必須長於影片長度。",
+      "Schedule · {n} capture": "指定時間・{n} 次拍攝",
+      "Schedule · {n} captures": "指定時間・{n} 次拍攝",
+      "Choose a start time in the future.": "請選擇未來的開始時間。",
+      "Choose an end time after the start.": "結束時間必須晚於開始時間。",
+      "Enter a whole number of minutes, at least 1.": "請輸入 1 以上的整數分鐘。",
+      "Set an interval longer than the video length.": "請將拍攝間隔設為長於影片長度。",
+      "Leave enough time to record the first video.": "請預留足夠時間，以便錄完第一段影片。",
+      "Repeat · every {n} min": "重複・每 {n} 分鐘",
+      "Video · {length} · {audio}": "影片・{length}・{audio}",
+      "Photo": "相片",
+      "Schedule": "排程方式",
+      "Capture": "拍攝類型",
+      "Camera": "相機",
+      "Resolution": "解析度",
+      "Save to": "儲存位置",
+      "Ends": "結束時間",
+      "Preview only. Your camera stays off.": "僅供試用，不會開啟您的相機。",
+      "Schedule preview stopped.": "已停止示範預約。",
+      "Preview settings reset.": "已重設示範設定。",
+      "Interactive preview. Settings apply only in this browser.": "可實際操作的示範，設定只會套用於這個瀏覽器。"
+    },
+    "de": {
+      "Auto": "Automatisch",
+      "Today": "Heute",
+      "Tomorrow": "Morgen",
+      "Rear": "Hinten",
+      "Front": "Vorne",
+      "Capture {n}": "Aufnahme {n}",
+      "Remove capture {n}": "Aufnahme {n} entfernen",
+      "30 times added": "30 Termine hinzugefügt",
+      "Add time": "Termin hinzufügen",
+      "Choose a capture time in the future.": "Wähle eine Aufnahmezeit in der Zukunft.",
+      "Choose a different time for each capture.": "Wähle für jede Aufnahme eine andere Zeit.",
+      "Leave more time between captures than the video length.": "Der Abstand zwischen den Aufnahmen muss länger als das Video sein.",
+      "Schedule · {n} capture": "Termin · {n} Aufnahme",
+      "Schedule · {n} captures": "Termin · {n} Aufnahmen",
+      "Choose a start time in the future.": "Wähle einen Start in der Zukunft.",
+      "Choose an end time after the start.": "Wähle ein Ende nach dem Start.",
+      "Enter a whole number of minutes, at least 1.": "Gib ganze Minuten ein, mindestens 1.",
+      "Set an interval longer than the video length.": "Wähle ein Intervall, das länger als das Video ist.",
+      "Leave enough time to record the first video.": "Plane genug Zeit für das erste Video ein.",
+      "Repeat · every {n} min": "Wiederholen · alle {n} Min.",
+      "Video · {length} · {audio}": "Video · {length} · {audio}",
+      "Photo": "Foto",
+      "Schedule": "Planungsart",
+      "Capture": "Aufnahmetyp",
+      "Camera": "Kamera",
+      "Resolution": "Auflösung",
+      "Save to": "Speicherort",
+      "Ends": "Ende",
+      "Preview only. Your camera stays off.": "Nur eine Vorschau. Deine Kamera bleibt aus.",
+      "Schedule preview stopped.": "Zeitplan-Vorschau gestoppt.",
+      "Preview settings reset.": "Einstellungen der Vorschau zurückgesetzt.",
+      "Interactive preview. Settings apply only in this browser.": "Interaktive Vorschau. Die Einstellungen gelten nur in diesem Browser."
+    },
+    "pt-BR": {
+      "Auto": "Automática",
+      "Today": "Hoje",
+      "Tomorrow": "Amanhã",
+      "Rear": "Traseira",
+      "Front": "Frontal",
+      "Capture {n}": "Captura {n}",
+      "Remove capture {n}": "Remover captura {n}",
+      "30 times added": "30 horários adicionados",
+      "Add time": "Adicionar horário",
+      "Choose a capture time in the future.": "Escolha um horário de captura no futuro.",
+      "Choose a different time for each capture.": "Escolha um horário diferente para cada captura.",
+      "Leave more time between captures than the video length.": "Deixe entre as capturas um intervalo maior que a duração do vídeo.",
+      "Schedule · {n} capture": "Agendar · {n} captura",
+      "Schedule · {n} captures": "Agendar · {n} capturas",
+      "Choose a start time in the future.": "Escolha um início no futuro.",
+      "Choose an end time after the start.": "Escolha um término posterior ao início.",
+      "Enter a whole number of minutes, at least 1.": "Digite um número inteiro de minutos, a partir de 1.",
+      "Set an interval longer than the video length.": "Defina um intervalo maior que a duração do vídeo.",
+      "Leave enough time to record the first video.": "Deixe tempo suficiente para gravar o primeiro vídeo.",
+      "Repeat · every {n} min": "Repetir · a cada {n} min",
+      "Video · {length} · {audio}": "Vídeo · {length} · {audio}",
+      "Photo": "Foto",
+      "Schedule": "Tipo de agendamento",
+      "Capture": "Tipo de captura",
+      "Camera": "Câmera",
+      "Resolution": "Resolução",
+      "Save to": "Salvar em",
+      "Ends": "Término",
+      "Preview only. Your camera stays off.": "É só uma demonstração. Sua câmera não será ligada.",
+      "Schedule preview stopped.": "Demonstração do agendamento interrompida.",
+      "Preview settings reset.": "Configurações da demonstração redefinidas.",
+      "Interactive preview. Settings apply only in this browser.": "Demonstração interativa. As configurações valem só neste navegador."
+    },
+    "es": {
+      "Auto": "Automática",
+      "Today": "Hoy",
+      "Tomorrow": "Mañana",
+      "Rear": "Trasera",
+      "Front": "Frontal",
+      "Capture {n}": "Captura {n}",
+      "Remove capture {n}": "Quitar captura {n}",
+      "30 times added": "30 horarios añadidos",
+      "Add time": "Añadir horario",
+      "Choose a capture time in the future.": "Elige una hora de captura futura.",
+      "Choose a different time for each capture.": "Elige una hora distinta para cada captura.",
+      "Leave more time between captures than the video length.": "Deja entre capturas un intervalo mayor que la duración del vídeo.",
+      "Schedule · {n} capture": "Programar · {n} captura",
+      "Schedule · {n} captures": "Programar · {n} capturas",
+      "Choose a start time in the future.": "Elige un inicio futuro.",
+      "Choose an end time after the start.": "Elige un fin posterior al inicio.",
+      "Enter a whole number of minutes, at least 1.": "Introduce un número entero de minutos, a partir de 1.",
+      "Set an interval longer than the video length.": "Define un intervalo mayor que la duración del vídeo.",
+      "Leave enough time to record the first video.": "Deja tiempo suficiente para grabar el primer vídeo.",
+      "Repeat · every {n} min": "Repetir · cada {n} min",
+      "Video · {length} · {audio}": "Vídeo · {length} · {audio}",
+      "Photo": "Foto",
+      "Schedule": "Tipo de programación",
+      "Capture": "Tipo de captura",
+      "Camera": "Cámara",
+      "Resolution": "Resolución",
+      "Save to": "Guardar en",
+      "Ends": "Fin",
+      "Preview only. Your camera stays off.": "Es solo una demo. Tu cámara no se activará.",
+      "Schedule preview stopped.": "Demo de programación detenida.",
+      "Preview settings reset.": "Ajustes de la demo restablecidos.",
+      "Interactive preview. Settings apply only in this browser.": "Demo interactiva. Los ajustes solo se aplican en este navegador."
+    }
+  };
+  // English text is the key. {name} marks a value inserted after translation.
+  const text = (english, japanese, values = {}) =>
+    (language === "ja" ? japanese : translations[language]?.[english] ?? english)
+      .replace(/\{(\w+)\}/g, (_, name) => values[name]);
+  const displayDate = new Intl.DateTimeFormat(language, {
     month: "short", day: "numeric", year: "numeric",
     hour: "2-digit", minute: "2-digit", hourCycle: "h23",
   });
-  const calendar = new Intl.DateTimeFormat(text("en", "ja"), {
+  const calendar = new Intl.DateTimeFormat(language, {
     year: "numeric", month: "short", day: "numeric",
   });
-  const shortDate = new Intl.DateTimeFormat(text("en", "ja"), { month: "short", day: "numeric" });
+  const shortDate = new Intl.DateTimeFormat(language, { month: "short", day: "numeric" });
   const minute = 60_000;
   const maxTimes = 30;
   let invalidField;
@@ -138,8 +313,8 @@
       const remove = row.querySelector("button");
       field.id = "demo-capture-time-" + (index + 1);
       label.htmlFor = field.id;
-      label.textContent = text(`Capture ${index + 1}`, `撮影 ${index + 1}`);
-      remove.setAttribute("aria-label", text(`Remove capture ${index + 1}`, `撮影 ${index + 1}を削除`));
+      label.textContent = text("Capture {n}", "撮影 {n}", { n: index + 1 });
+      remove.setAttribute("aria-label", text("Remove capture {n}", "撮影 {n}を削除", { n: index + 1 }));
       remove.hidden = rows.length === 1;
     });
     add.disabled = rows.length >= maxTimes;
@@ -180,7 +355,7 @@
           return reject(current.field, text("Leave more time between captures than the video length.", "動画の長さより長い間隔を空けてください。"));
         }
       }
-      return { time: slots[0].time, cadence: text(`Schedule · ${slots.length}${slots.length === 1 ? " capture" : " captures"}`, `日時指定・${slots.length}件`) };
+      return { time: slots[0].time, cadence: text(slots.length === 1 ? "Schedule · {n} capture" : "Schedule · {n} captures", "日時指定・{n}件", { n: slots.length }) };
     }
 
     const first = timeValue(fields.start);
@@ -191,15 +366,17 @@
     if (!Number.isInteger(interval) || interval < 1) return reject(fields.interval, text("Enter a whole number of minutes, at least 1.", "間隔は1分以上の整数で入力してください。"));
     if (interval <= duration) return reject(fields.interval, text("Set an interval longer than the video length.", "動画の長さより長い間隔を設定してください。"));
     if (last - first < duration * minute) return reject(fields.end, text("Leave enough time to record the first video.", "最初の動画を撮り終えられる終了日時を指定してください。"));
-    return { time: first, cadence: text(`Repeat · every ${interval} min`, `繰り返し・${interval}分間隔`), end: last };
+    return { time: first, cadence: text("Repeat · every {n} min", "繰り返し・{n}分間隔", { n: interval }), end: last };
   }
 
   function showSchedule({ time, cadence, end }) {
     const isVideo = fields.kind.value === "video";
+    const audio = selectedLabel(fields.audio);
     const capture = isVideo
       ? text(
-        `Video · ${selectedLabel(fields.duration)} · ${selectedLabel(fields.audio).toLowerCase()}`,
-        `動画・${selectedLabel(fields.duration)}・音声${selectedLabel(fields.audio)}`
+        "Video · {length} · {audio}",
+        "動画・{length}・音声{audio}",
+        { length: selectedLabel(fields.duration), audio: audio[0].toLowerCase() + audio.slice(1) }
       )
       : text("Photo", "写真");
     const rows = [

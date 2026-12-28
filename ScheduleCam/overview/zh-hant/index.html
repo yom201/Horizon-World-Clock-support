@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8faf8">
+  <title>Locked Camera – 螢幕關閉也能預約拍攝的 Android 相機</title>
+  <meta name="description" content="即使 Android 螢幕關閉或手機鎖定，也能在預約時間拍攝，或在偵測到動靜時自動錄影，並可將影片自動上傳到 Google Drive。">
+  <link rel="canonical" href="https://support.ichitap.com/ScheduleCam/overview/zh-hant/">
+  <link rel="alternate" hreflang="en" href="https://support.ichitap.com/ScheduleCam/overview/">
+  <link rel="alternate" hreflang="ja" href="https://support.ichitap.com/ScheduleCam/overview/ja/">
+  <link rel="alternate" hreflang="ko" href="https://support.ichitap.com/ScheduleCam/overview/ko/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://support.ichitap.com/ScheduleCam/overview/zh-hant/">
+  <link rel="alternate" hreflang="de" href="https://support.ichitap.com/ScheduleCam/overview/de/">
+  <link rel="alternate" hreflang="pt-BR" href="https://support.ichitap.com/ScheduleCam/overview/pt-br/">
+  <link rel="alternate" hreflang="es" href="https://support.ichitap.com/ScheduleCam/overview/es/">
+  <link rel="alternate" hreflang="x-default" href="https://support.ichitap.com/ScheduleCam/overview/">
+  <link rel="stylesheet" href="../site.css?v=98045afb47aa">
+  <link rel="stylesheet" href="../demo.css?v=7d04bf686728">
+  <script src="../demo.js?v=6ea1c9d43f6c" defer></script>
+</head>
+<body class="lp-cjk">
+  <a class="skip" href="#main">跳至主要內容</a>
+  <header class="site-header wrap">
+    <a class="brand" href="./"><span class="brand-icon" aria-hidden="true"><span class="camera-icon"></span></span>Locked Camera</a>
+    <nav aria-label="主要導覽">
+      <a href="#try-demo">試用示範</a>
+      <a href="#drive">Google Drive</a>
+      <a href="#compare">相機比較</a>
+      <a href="#ideas">使用情境</a>
+      <details class="lang-switch">
+        <summary title="語言"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c5 5 5 13.4 0 18.4M12 2.8c-5 5-5 13.4 0 18.4"/></svg><span>繁體中文</span></summary>
+        <ul>
+          <li><a href="../" lang="en" hreflang="en">English</a></li>
+          <li><a href="../ja/" lang="ja" hreflang="ja">日本語</a></li>
+          <li><a href="../ko/" lang="ko" hreflang="ko">한국어</a></li>
+          <li><a href="./" lang="zh-Hant" hreflang="zh-Hant" aria-current="page">繁體中文</a></li>
+          <li><a href="../de/" lang="de" hreflang="de">Deutsch</a></li>
+          <li><a href="../pt-br/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li>
+          <li><a href="../es/" lang="es" hreflang="es">Español</a></li>
+        </ul>
+      </details>
+      <a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.ichitap.schedulecam&amp;referrer=utm_source%3Dlocked_camera_lp_zh-Hant%26utm_medium%3Dwebsite%26utm_campaign%3Dlocked_camera_lp">Google Play <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="indicator"></span> Android 預約拍攝相機</p>
+        <h1 id="title">螢幕關著<br>也能準時拍攝</h1>
+        <p>即使螢幕關閉或手機鎖定，也能在您指定的時間拍攝相片和影片。將儲存位置設為裝置，就能把家中的影像保留在手機裡。</p>
+        <div class="hero-actions">
+          <a class="button primary" href="https://play.google.com/store/apps/details?id=com.ichitap.schedulecam&amp;referrer=utm_source%3Dlocked_camera_lp_zh-Hant%26utm_medium%3Dwebsite%26utm_campaign%3Dlocked_camera_lp">前往 Google Play 下載 <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="#try-demo">試用示範 <span aria-hidden="true">↓</span></a>
+        </div>
+        <a class="hero-remote-link" href="#motion-detection">移動偵測 <span aria-hidden="true">↓</span></a>
+        <a class="hero-remote-link" href="#remote-shutter">遠端拍攝 <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="hero-image">
+        <img src="../assets/scheduled-capture.webp" width="1120" height="1400" alt="架在三腳架上的 Android 手機，後置相機對著陽光灑落的窗邊盆栽" fetchpriority="high">
+        <span class="screen-state"><span class="indicator"></span>螢幕關閉</span>
+        <figcaption class="capture-plan">
+          <div class="capture-plan-heading">
+            <span class="capture-clock" aria-hidden="true"></span>
+            <span><strong>自動拍照</strong><small>範例 · 每 30 分鐘</small></span>
+          </div>
+          <ul class="capture-slots" aria-label="拍攝時間範例">
+            <li><time datetime="08:00">08:00</time></li>
+            <li><time datetime="08:30">08:30</time></li>
+            <li><time datetime="09:00">09:00</time></li>
+          </ul>
+        </figcaption>
+      </figure>
+    </section>
+
+    <nav class="section-links wrap" aria-label="頁面章節">
+      <a href="#screen-off">螢幕關閉時拍攝</a>
+      <a href="#compare">相機比較</a>
+      <a href="#ideas">使用情境</a>
+    </nav>
+
+    <section class="screen-off wrap" id="screen-off" aria-labelledby="screen-off-title">
+      <div>
+        <p class="eyebrow"><span class="indicator"></span> 手機鎖定時</p>
+        <h2 id="screen-off-title">對好畫面<br>放著就好</h2>
+        <p>開啟 Locked Camera，將相機對準目標，然後點選<strong>預約拍攝</strong>。如果 Android 要求相機、鬧鐘或通知權限，請先允許，再點選一次<strong>預約拍攝</strong>。畫面顯示下一次拍攝時間後，就可以鎖定手機。</p>
+        <a class="screen-off-link" href="#timing">哪些因素會影響拍攝時間？ <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="locked-example screen-figure">
+        <img src="../assets/ui-20261228/zh-Hant/waiting.webp" width="960" height="1008" alt="Locked Camera 預約待命中，下一張相片將於 06:10 拍攝，剩餘 3 分鐘。" loading="lazy">
+        <figcaption>看到<strong>下一次拍攝</strong>，就表示預約已設定完成。</figcaption>
+      </figure>
+    </section>
+
+    <section class="remote-shutter wrap" id="motion-detection" aria-labelledby="motion-detection-title">
+      <div class="remote-shutter-copy">
+        <p class="eyebrow"><span class="indicator"></span> 移動偵測</p>
+        <h2 id="motion-detection-title">螢幕關著<br>有動靜就錄影</h2>
+        <p>在 Locked Camera 選擇<strong>移動偵測</strong>和<strong>影片</strong>，點選<strong>開始移動偵測</strong>，接著鎖定 Android 手機並關閉螢幕。相機偵測到動靜時，就會自動錄影。</p>
+        <p>例如，您可以從室內將手機對準陽台上的鳥巢，錄下鳥兒歸巢的畫面。如果已連結 Google Drive 並將其設為儲存位置，錄好的影片會自動上傳。</p>
+      </div>
+      <figure class="screen-figure motion-preview">
+        <img src="../assets/ui-20261228/zh-Hant/motion.webp" width="810" height="1440" alt="翠鳥飛過移動偵測設定畫面上方，畫面中已選擇影片並開啟音訊，可自動錄影。" loading="lazy" decoding="async">
+      </figure>
+    </section>
+
+    <section class="remote-shutter wrap" id="remote-shutter" aria-labelledby="remote-shutter-title">
+      <div class="remote-shutter-copy">
+        <p class="eyebrow"><span class="indicator"></span> 遠端拍攝</p>
+        <h2 id="remote-shutter-title">想拍的時候<br>遠端就能拍</h2>
+        <p>用另一部裝置的瀏覽器就能拍照或錄影。請在負責拍攝的手機上連結 Google Drive、選擇相機設定，然後點選<strong>啟用遠端拍攝</strong>。</p>
+        <p>請讓拍攝用的手機保持連線。在另一部裝置登入相同的 Google 帳戶，然後點選 <strong>Capture now</strong>（立即拍攝）。檔案上傳後，即可在 Drive 中開啟。</p>
+        <p id="gmail-notifications"><strong>用 Gmail 接收遠端拍攝結果。</strong>在拍攝用手機的 Locked Camera 中啟用 Gmail 通知後，應用程式會將結果寄到您連結 Google Drive 的同一個 Gmail 帳戶。17 MiB 以下的相片會盡可能以附件寄出；影片和較大的相片則會在確認上傳後，以 Drive 連結寄出。Drive 原有的共用設定仍然適用。</p>
+        <p>在 Locked Camera 1.2.0 以上版本中，連結 Google Drive、啟用 Gmail 通知，再啟用遠端待命。<a href="../../privacy/#gmail-notifications">Locked Camera 如何使用 Gmail（英文）</a></p>
+        <a class="button primary remote-shutter-cta" href="https://ichitap-schedulecam.web.app/remote/">開啟遠端拍攝頁面（英文） <span aria-hidden="true">↗</span></a>
+      </div>
+      <figure class="remote-scene">
+        <img src="../assets/ui-20261228/zh-Hant/workshop.webp" width="1200" height="800" alt="遠端拍攝畫面正在等待拍攝要求，工作室裡的 3D 列印機正在製作花瓶。" loading="lazy" decoding="async">
+        <figcaption>
+          <ol class="remote-steps" role="list">
+            <li><span>家裡的瀏覽器</span><strong>點選 Capture now</strong></li>
+            <li><span>工作室的 Android 手機</span><strong>拍下列印成品</strong></li>
+          </ol>
+          <p>相片上傳後，就能在 Google Drive 查看完成的作品。</p>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="process wrap" id="how" aria-labelledby="how-title">
+      <div class="process-copy">
+        <p class="eyebrow"><span class="indicator"></span> 使用方式</p>
+        <h2 id="how-title">依照需求<br>安排拍攝</h2>
+        <ol class="steps" role="list">
+          <li><span class="step-number" aria-hidden="true">1</span><h3>指定時間拍攝</h3><p>最多可指定 30 組日期與時間。您可以在一天的不同時段各拍一張，共拍三張相片，也可以只為某個時刻預約一段影片。</p></li>
+          <li><span class="step-number" aria-hidden="true">2</span><h3>重複拍攝</h3><p>設定開始時間、結束時間和拍攝間隔，手機就會以相同構圖連續拍下一系列相片或影片。</p></li>
+          <li><span class="step-number" aria-hidden="true">3</span><h3>選擇相機與拍攝類型</h3><p>設定手機支援的鏡頭、變焦和解析度。拍攝影片時，可選擇 1 到 10 分鐘的長度，並決定是否收錄聲音。</p></li>
+        </ol>
+        <p class="hint">在瀏覽器中試試預約功能。變更拍攝模式、相機或儲存位置，再點選<strong>預約拍攝</strong>，即可查看您的設定。</p>
+      </div>
+      <figure class="product" id="try-demo" tabindex="-1">
+        <div class="product-background">
+          <div class="screen-figure motion-preview" id="schedule-demo-fallback">
+            <img src="../assets/ui-20261228/zh-Hant/demo.webp" width="810" height="1440" alt="重複模式設定為從 17:30 到 19:00，每 10 分鐘拍一張相片" loading="lazy">
+          </div>
+          <div class="demo-phone" id="schedule-demo" hidden>
+            <div class="demo-screen">
+              <header class="demo-header">
+                <strong><svg viewBox="0 0 38 30" aria-hidden="true"><path stroke="var(--demo-accent)" stroke-width="2.4" d="M4,7 H10 L12,4 H20 L22,7 H26 Q29,7 29,10 V13 M18,25 H4 Q1.5,25 1.5,22.5 V9.5 Q1.5,7 4,7 M20,16 A5,5 0,1 1,15,11"/><path stroke="var(--demo-lock)" stroke-width="2.25" d="M25,19 V17 A4,4 0,0 1,33,17 V19"/><path fill="var(--demo-lock)" stroke="none" d="M24,18 H34 Q36,18 36,20 V27 Q36,29 34,29 H24 Q22,29 22,27 V20 Q22,18 24,18"/><path stroke="var(--demo-screen)" stroke-width="2.3" d="M29,22 V25"/></svg>Locked Camera</strong>
+                <button type="button" class="demo-reset" id="demo-reset">重設</button>
+              </header>
+              <form class="demo-form" id="demo-form" aria-label="Locked Camera 瀏覽器示範" novalidate>
+                <div class="demo-options" id="demo-draft">
+                  <fieldset class="demo-fieldset">
+                    <legend class="demo-sr-only">排程方式</legend>
+                    <div class="demo-tabs">
+                      <label><input type="radio" name="mode" value="once"><span>指定時間</span></label>
+                      <label><input type="radio" name="mode" value="repeat" checked><span>重複</span></label>
+                    </div>
+                  </fieldset>
+                  <fieldset class="demo-fieldset">
+                    <legend class="demo-sr-only">拍攝類型</legend>
+                    <div class="demo-segments">
+                      <label><input type="radio" name="kind" value="photo" checked><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.8,6.6 H7 L8.8,4 H15.2 L17,6.6 H20.2 Q22,6.6 22,8.4 V18.3 Q22,20.1 20.2,20.1 H3.8 Q2,20.1 2,18.3 V8.4 Q2,6.6 3.8,6.6 Z M16.2,13 A4.2,4.2 0,1 0,7.8,13 A4.2,4.2 0,1 0,16.2,13"/></svg>相片</span></label>
+                      <label><input type="radio" name="kind" value="video"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5,5 H13.5 Q15.4,5 15.4,7 V17 Q15.4,19 13.5,19 H3.5 Q1.6,19 1.6,17 V7 Q1.6,5 3.5,5 Z M15.4,10 L22,6.5 V17.5 L15.4,14"/></svg>影片</span></label>
+                    </div>
+                  </fieldset>
+                  <fieldset class="demo-fieldset demo-card" id="demo-video" hidden>
+                    <legend class="demo-sr-only">影片設定</legend>
+                    <label class="demo-row"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5,5 H13.5 Q15.4,5 15.4,7 V17 Q15.4,19 13.5,19 H3.5 Q1.6,19 1.6,17 V7 Q1.6,5 3.5,5 Z M15.4,10 L22,6.5 V17.5 L15.4,14"/></svg>影片長度</span>
+                      <select name="duration">
+                          <option value="1">1 分鐘</option>
+                          <option value="2">2 分鐘</option>
+                          <option value="3">3 分鐘</option>
+                          <option value="4">4 分鐘</option>
+                          <option value="5">5 分鐘</option>
+                          <option value="6">6 分鐘</option>
+                          <option value="7">7 分鐘</option>
+                          <option value="8">8 分鐘</option>
+                          <option value="9">9 分鐘</option>
+                          <option value="10">10 分鐘</option>
+                        </select>
+                    </label>
+                    <label class="demo-row"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9,5 A3,3 0,1 1,15,5 V11 A3,3 0,1 1,9,11 Z M5,10 V11 A7,7 0,1 0,19,11 V10 M12,18 V22 M8,22 H16"/></svg>音訊</span>
+                      <select name="audio">
+                          <option value="off">無音訊</option>
+                          <option value="on" selected>有音訊</option>
+                        </select>
+                    </label>
+                  </fieldset>
+                  <fieldset class="demo-fieldset demo-card" id="demo-repeat">
+                    <legend class="demo-sr-only">拍攝日期與時間</legend>
+                    <div class="demo-range">
+                        <button type="button" class="demo-instant" id="demo-start" aria-controls="demo-start-editor" aria-expanded="false">
+                          <span>開始<span class="demo-day"></span></span>
+                          <strong class="demo-time"></strong>
+                        </button>
+                        <button type="button" class="demo-instant" id="demo-end" aria-controls="demo-end-editor" aria-expanded="false">
+                          <span>結束<span class="demo-day"></span></span>
+                          <strong class="demo-time"></strong>
+                        </button>
+                    </div>
+                      <label class="demo-editor" id="demo-start-editor" hidden>開始日期與時間
+                        <input name="start" type="datetime-local">
+                      </label>
+                      <label class="demo-editor" id="demo-end-editor" hidden>結束日期與時間
+                        <input name="end" type="datetime-local">
+                      </label>
+                    <label class="demo-row demo-interval"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22,12 A10,10 0,1 0,2,12 A10,10 0,1 0,22,12 M12,6 V12 L16,15"/></svg>拍攝間隔</span>
+                      <input name="interval" type="number" min="1" step="1" value="10" inputmode="numeric"> 分鐘
+                    </label>
+                  </fieldset>
+                  <fieldset class="demo-fieldset" id="demo-once" hidden>
+                    <legend class="demo-sr-only">拍攝日期與時間</legend>
+                    <div class="demo-card" id="demo-times"></div>
+                    <button class="demo-add" id="demo-add" type="button">新增時間</button>
+                  </fieldset>
+                  <template id="demo-time-row">
+                    <div class="demo-one-time">
+                      <div class="demo-time-heading">
+                        <label></label><button type="button" class="demo-remove">移除</button>
+                      </div>
+                      <input type="datetime-local">
+                    </div>
+                  </template>
+                  <details class="demo-card" id="demo-camera">
+                    <summary class="demo-row"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2,6 H6 M12,6 H22 M2,18 H13 M19,18 H22 M12,6 A3,3 0,1 0,6,6 A3,3 0,1 0,12,6 M19,18 A3,3 0,1 0,13,18 A3,3 0,1 0,19,18"/></svg>相機</span><span id="demo-lens"></span></summary>
+                    <label class="demo-row"><span>鏡頭</span><select name="lens"><option value="rear">後置・標準</option><option value="front">前置</option></select></label>
+                    <label class="demo-row"><span>變焦</span><select name="zoom"></select></label>
+                    <label class="demo-row"><span>解析度</span><select name="resolution"></select></label>
+                  </details>
+                  <div class="demo-card">
+                    <label class="demo-row"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6,19 A4.7,4.7 0,0 1,5.5,9.6 A6.5,6.5 0,0 1,18.2,9.2 A4.9,4.9 0,0 1,18.2,19 Z"/></svg>儲存位置</span>
+                      <select name="destination">
+                          <option>裝置</option>
+                          <option>裝置與 Drive</option>
+                          <option>僅限 Drive</option>
+                        </select>
+                    </label>
+                  </div>
+                  <p class="demo-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7,10 V7 A5,5 0,1 1,17,7 V10 M6,10 H18 Q20,10 20,12 V20 Q20,22 18,22 H6 Q4,22 4,20 V12 Q4,10 6,10 Z M12,15 V17"/></svg>僅供試用，不會開啟您的相機。</p>
+                </div>
+                <section class="demo-status" id="demo-status" aria-labelledby="demo-next" hidden>
+                  <p class="demo-standby">預約待命中</p>
+                  <div class="demo-dial">
+                    <h3 id="demo-next" tabindex="-1">下一次拍攝</h3>
+                    <strong id="demo-next-time"></strong>
+                    <span id="demo-next-date"></span>
+                  </div>
+                  <dl class="demo-card demo-summary" id="demo-summary"></dl>
+                </section>
+                <p id="demo-message" class="demo-message" role="status"></p>
+                <div class="demo-actions">
+                  <button class="demo-submit" id="demo-submit" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5,4 H19 Q21,4 21,6 V19 Q21,21 19,21 H5 Q3,21 3,19 V6 Q3,4 5,4 Z M3,9 H21 M8,2 V6 M16,2 V6 M8,15 L11,18 L16,12.5"/></svg>預約拍攝</button>
+                  <button class="demo-edit" id="demo-edit" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3,21 L4,16 L17,3 Q18.5,1.5 20.5,3.5 Q22.5,5.5 21,7 L8,20 Z M15,5 L19,9"/></svg>變更預約</button>
+                  <button class="demo-stop" id="demo-stop" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5,4 H19 Q20,4 20,5 V19 Q20,20 19,20 H5 Q4,20 4,19 V5 Q4,4 5,4 Z"/></svg>停止排程</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+        <figcaption id="demo-caption">Locked Camera 的 Android 預約畫面</figcaption>
+      </figure>
+    </section>
+
+    <section class="drive-section wrap" id="drive" aria-labelledby="drive-title">
+      <div class="drive-intro">
+        <p class="eyebrow"><span class="indicator"></span> 自動上傳</p>
+        <h2 id="drive-title">自動儲存到<br>Google Drive</h2>
+        <p>連結 Google 帳戶後，新拍的相片和影片會自動上傳。只要登入相同帳戶，就能在任何裝置上開啟應用程式的資料夾。</p>
+        <figure class="drive-result">
+          <div class="drive-result-file">
+            <img src="../assets/strawberry-growth.webp" width="960" height="640" alt="" loading="lazy">
+            <div><strong>拍攝資料夾</strong><span>Google Drive 中的相片</span></div>
+            <span class="drive-result-check" aria-hidden="true">✓</span>
+          </div>
+          <figcaption>已上傳相片的範例</figcaption>
+        </figure>
+      </div>
+      <div class="drive-choices">
+        <article class="drive-option">
+          <img src="../ja/assets/drive-only.webp" width="750" height="500" alt="上傳後的相片保留在雲端" loading="lazy" decoding="async">
+          <div>
+            <h3>僅限 Drive</h3>
+            <p>確認上傳完成後，Locked Camera 才會移除手機上的檔案。</p>
+          </div>
+        </article>
+        <article class="drive-option">
+          <img src="../ja/assets/drive-and-phone.webp" width="750" height="500" alt="同一張相片同時儲存在手機和雲端" loading="lazy" decoding="async">
+          <div>
+            <h3>裝置與 Drive</h3>
+            <p>拍攝結果會同時保留在手機和 Google Drive。</p>
+          </div>
+        </article>
+        <p class="drive-note">上傳完成前，Locked Camera 會在手機上保留暫存檔，以便重試。</p>
+      </div>
+    </section>
+
+    <section class="comparison wrap" id="compare" aria-labelledby="compare-title">
+      <div class="comparison-copy">
+        <p class="eyebrow"><span class="indicator"></span> Locked Camera 與網路攝影機</p>
+        <h2 id="compare-title">預約拍照，保留更多細節</h2>
+        <p>使用 Android 手機的相機，選擇可用的鏡頭、變焦和解析度。解析度較高的相片有更多像素，方便您裁切放大，細看葉片、儀表或 3D 列印的層紋。</p>
+        <div class="comparison-uses">
+          <article><h3>Locked Camera</h3><p>如果您擔心家中的攝影機畫面能透過網路存取，可以只預約需要的時刻，並將檔案存在 Android 手機上。預約拍攝不一定要連結 Google Drive。</p></article>
+          <article><h3>網路攝影機</h3><p>如果需要即時畫面、動靜通知或紅外線夜視，專用攝影機會更合適。功能因機型而異。</p></article>
+        </div>
+      </div>
+      <figure class="resolution-example">
+        <figcaption>像素數量範例</figcaption>
+        <dl class="resolution-values">
+          <div>
+            <dt>手機相片</dt>
+            <dd><div class="resolution-meta"><strong>8.0 MP</strong><span>3,264 × 2,448</span></div>
+              <div class="resolution-bar phone-still" aria-hidden="true"><span></span></div>
+            </dd>
+          </div>
+          <div>
+            <dt>1080p 網路攝影機的影片畫面</dt>
+            <dd><div class="resolution-meta"><strong>2.1 MP</strong><span>1,920 × 1,080</span></div>
+              <div class="resolution-bar network-video" aria-hidden="true"><span></span></div>
+            </dd>
+          </div>
+        </dl>
+        <p>一張 8 MP 相片的像素約為 1080p 影片畫面的 <strong>3.9 倍</strong>。可用解析度和畫質會因相機、鏡頭、光線和設定而異。</p>
+      </figure>
+    </section>
+
+    <section class="ideas" id="ideas" aria-labelledby="ideas-title">
+      <div class="wrap">
+        <p class="eyebrow"><span class="indicator"></span> 使用情境</p>
+        <h2 id="ideas-title">指定時刻發生了什麼<br>一看就知道</h2>
+
+        <section class="case-group" aria-labelledby="home-cases">
+          <h3 id="home-cases">在家中</h3>
+          <div class="case-features">
+            <article>
+              <img src="../assets/pet-at-home.webp" width="960" height="640" alt="沒有人的房間裡，一隻狗在陽光灑落的窗邊休息" loading="lazy">
+              <div class="case-feature-copy">
+                <p class="mode">預約拍照</p>
+                <h4>看看狗狗午餐後是否安穩休息</h4>
+                <p>如果您上班時，自動餵食器會在中午 12:00 供應午餐，可以將手機對準狗狗平常休息的位置，並預約在 12:10 和 12:30 拍照，比較不同上班日午餐後的相同時間點，牠是否都在那裡休息。</p>
+              </div>
+            </article>
+            <article>
+              <img src="../assets/vacant-room.webp" width="960" height="640" alt="陽光從高窗照進空房間，灑落在地板上" loading="lazy">
+              <div class="case-feature-copy">
+                <p class="mode">預約拍照</p>
+                <h4>找出工作時段陽光直射的位置</h4>
+                <p>出門上班前，先將手機對準預計擺放書桌的牆面並放好。比較上午 9:00、中午 12:00 和下午 3:00 的相片，就能知道平常工作時段中，陽光何時會直射那個位置。</p>
+              </div>
+            </article>
+          </div>
+          <div class="case-grid">
+            <article>
+              <p class="mode">預約拍照</p>
+              <h4>確認水族箱燈的新定時設定</h4>
+              <p>如果水族箱的燈應在您上班時的下午 1:00 亮起，可預約在 12:55 和 1:10 拍照。比較兩張相片，就能知道燈是否在切換前關著、切換後亮著。</p>
+              <p class="case-follow-up">如果您在公司更改了智慧插座的定時設定，可在新的開燈時間過後使用遠端拍攝，確認燈是否亮起。</p>
+            </article>
+            <article>
+              <p class="mode">每日拍照</p>
+              <h4>查看定時澆水後流出的水量</h4>
+              <p>出遊前，將手機對準室內盆栽下方的水盤。每天早上 7:30，也就是滴灌定時器啟動 30 分鐘後拍一張相片，比較每次澆水後同一時間點流到水盤的水量。</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="case-group" aria-labelledby="farm-cases">
+          <h3 id="farm-cases">在農場與戶外</h3>
+          <article class="case-spotlight">
+            <img src="../assets/strawberry-growth.webp" width="960" height="640" alt="溫室裡開著花、結著果實的草莓植株" loading="lazy">
+            <div class="case-feature-copy">
+              <p class="mode">每日拍照</p>
+              <h4>每天早上觀察同一串草莓</h4>
+              <p>如果您一早要先到另一座農場，可預約在早上 8:00、採收人員開工前，拍下同一串草莓。每天早上比較果實狀況，先判斷那一排是否可以採收，再安排人手。</p>
+            </div>
+          </article>
+          <div class="case-grid">
+            <article>
+              <p class="mode">預約拍照</p>
+              <h4>灌溉時查看流量計</h4>
+              <p>前往另一塊田工作前，可先將手機對準灌溉管線末端的流量計。在早上 7:55 拍一張，再於預定灌溉開始 10 分鐘後的 8:10 拍一張，確認水是否送達末端。</p>
+              <p class="case-follow-up">如果幫浦較晚啟動，而您收到啟動通知，可在通知後 10 分鐘點選 <strong>Capture now</strong>（立即拍攝），取得可供比較的讀數。</p>
+            </article>
+            <article>
+              <p class="mode">預約拍照</p>
+              <h4>確認溫室通風窗是否定時開關</h4>
+              <p>如果早上巡視後溫室無人看管，可將手機對準通風窗。在預定開啟和關閉時間各過 10 分鐘後，也就是上午 11:10 和下午 5:10 拍照，確認通風窗是否開關到位。</p>
+            </article>
+            <article>
+              <p class="mode">預約拍照</p>
+              <h4>比較補水前後的水槽水位</h4>
+              <p>如果田間工作站夜間無人，可將手機對準有照明的水位計。補水時間為凌晨 2:00 到 2:30，在前後的 1:55 和 2:35 各拍一張，就能知道補了多少水。</p>
+            </article>
+            <article>
+              <p class="mode">預約錄影</p>
+              <h4>確認遮光網展開的過程</h4>
+              <p>在較遠的育苗溫室安裝定時器後，可從上午 11:59 開始錄製 2 分鐘的影片，拍下中午 12:00 啟動的瞬間，確認遮光網是完全展開，還是中途停住。</p>
+            </article>
+          </div>
+          <p class="case-note">請確認手機的防水等級和使用環境，並放在可避開雨水、噴濺和凝結水的位置。<a href="https://support.google.com/pixelphone/answer/7533279?hl=zh-Hant">Google 的防水說明</a></p>
+        </section>
+
+        <section class="case-group" aria-labelledby="project-cases">
+          <h3 id="project-cases">在工作室與工作現場</h3>
+          <article class="case-spotlight">
+            <img src="../assets/print-progress.webp" width="960" height="640" alt="共用工作室的 3D 列印機上，放著尚未完成的花瓶" loading="lazy">
+            <div class="case-feature-copy">
+              <p class="mode">重複拍照</p>
+              <h4>比較每次 3D 列印在相同時間點的狀態</h4>
+              <p>前往其他工作地點前先開始列印，並預約從列印開始時起，每 10 分鐘拍一張相片。比較每次列印的相同時間點，就能找出邊角從何時開始翹起。</p>
+              <p class="case-follow-up">如果列印機通知已完成，而您還沒回來，可使用遠端拍攝，拍下列印平台上的成品。</p>
+            </div>
+          </article>
+          <div class="case-grid">
+            <article>
+              <p class="mode">重複拍照</p>
+              <h4>比較塗層在各固化時間點的變化</h4>
+              <p>在無人的實驗室進行整夜固化測試時，可從測試開始時起，每 30 分鐘拍一張相片。比較各批次經過相同時間後的狀態，找出哪一種塗層最先產生氣泡。</p>
+            </article>
+            <article>
+              <p class="mode">每日拍照</p>
+              <h4>在下一組人員到場前記錄完成進度</h4>
+              <p>如果您負責多個裝修工地，可預約在配線人員離開後的下午 4:45，拍下做好記號的牆面。隔天早上石膏板人員到場前，就能先確認哪些部分已完成。</p>
+            </article>
+            <article>
+              <p class="mode">預約拍照</p>
+              <h4>確認店面打烊後是否已關燈</h4>
+              <p>如果您管理多家分店，可在晚間沒有主管的分店，預約於傍晚 6:55 和晚上 7:10 拍照。比較 7:00 定時關燈前後的兩張相片，就能知道哪些燈還亮著。</p>
+            </article>
+            <article>
+              <p class="mode">預約拍照</p>
+              <h4>比較各活動場地的入場排隊情況</h4>
+              <p>當您在另一個場地協調，而入口人員忙著驗票時，可在開放入場前 5 分鐘和開放入場後 10 分鐘拍下排隊區。比較各場地的隊伍長度，決定下一場要在哪裡增設驗票設備。</p>
+              <p class="case-follow-up">如果延後開放入場，可在實際開放 10 分鐘後使用遠端拍攝，這樣就能比較每一場相同時間點的排隊情況。</p>
+            </article>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="faq wrap" id="faq" aria-labelledby="faq-title">
+      <div>
+        <p class="eyebrow"><span class="indicator"></span> 設定之前</p>
+        <h2 id="faq-title">常見問題</h2>
+        <figure class="screen-figure faq-figure">
+          <img src="../assets/ui-20261228/zh-Hant/stop.webp" width="990" height="407" alt="拍攝分頁底部的變更預約和停止排程按鈕" loading="lazy">
+          <figcaption>若要結束進行中的預約，請在應用程式中點選<strong>停止排程</strong>。</figcaption>
+        </figure>
+      </div>
+      <div class="faq-list">
+        <details id="timing" open>
+          <summary>拍照間隔最短可以設定多久？</summary>
+          <p>重複拍照的間隔以 1 分鐘為單位，最短為 1 分鐘，預設為 10 分鐘。省電模式或打盹模式（Doze）啟用時，短於 15 分鐘的間隔會調整為 15 分鐘。實際拍攝時間可能因裝置和電源設定而異。</p>
+        </details>
+        <details>
+          <summary>如何預約拍攝有聲音的影片？</summary>
+          <p>選擇<strong>影片</strong>，確認<strong>音訊</strong>已開啟，並在系統詢問時允許使用麥克風。重複錄影時，請將拍攝間隔設為長於影片長度，讓每段錄影都有時間完成。</p>
+        </details>
+        <details>
+          <summary>預約拍攝的檔案可以只存在手機裡嗎？</summary>
+          <p>可以。選擇<strong>裝置</strong>，不必連結 Google Drive，就能將預約拍攝的相片和影片保留在 Android 手機上。預約進行中時，手機離線也能儲存到裝置。如果已連結 Drive，待上傳的檔案會在恢復連線後重試。透過瀏覽器遠端拍攝時，必須連結 Drive 帳戶，且拍攝用的手機須保持連線。</p>
+        </details>
+        <details>
+          <summary>如何查看或匯出拍攝結果？</summary>
+          <p>開啟<strong>拍攝結果</strong>，即可在手機上查看相片或播放影片。若要從應用程式匯出檔案，請使用<strong>儲存副本</strong>。已上傳的檔案也可以在 Google Drive 的應用程式資料夾中開啟。</p>
+        </details>
+        <details>
+          <summary>如何停止預約？</summary>
+          <p>在 Locked Camera 點選<strong>停止排程</strong>，或使用通知中的停止按鈕。清除預約通知也會停止預約。手機重新啟動後，請重新建立預約。</p>
+        </details>
+        <details>
+          <summary>如果 Android 封鎖相機存取權，會怎麼樣？</summary>
+          <p>Locked Camera 會略過該次拍攝，並在應用程式或通知中顯示相機受到限制。進行中的重複預約會從下一個可用的時間繼續。</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="availability wrap" id="availability" aria-labelledby="availability-title">
+      <div>
+        <p class="eyebrow"><span class="indicator"></span> 適用裝置</p>
+        <h2 id="availability-title">專為 Android 打造</h2>
+        <p>需要 Android 14 以上版本。應用程式預設會跟隨裝置語言，您也可以在應用程式中選擇語言。</p>
+        <ul class="languages" aria-label="應用程式支援的語言">
+          <li>English</li><li lang="ja">日本語</li><li lang="ko">한국어</li><li lang="zh-Hant">繁體中文</li><li lang="de">Deutsch</li><li lang="pt-BR">Português (Brasil)</li><li lang="es">Español</li>
+        </ul>
+      </div>
+      <div class="availability-options">
+        <figure class="screen-figure availability-figure">
+          <img src="../assets/ui-20261228/zh-Hant/language.webp" width="700" height="1036" alt="語言選擇畫面，已選取跟隨裝置語言，並列出七種語言選項" loading="lazy">
+          <figcaption>選擇應用程式語言，或跟隨裝置語言。</figcaption>
+        </figure>
+        <div class="store">
+          <div class="store-label">
+            <span class="play-icon" aria-hidden="true"></span>
+            <div>
+              <strong>已在 Google Play 上架</strong>
+              <p>應用程式提供 7 天試用。試用結束後，需訂閱月費方案才能繼續拍攝。</p>
+              <a class="source-link" href="https://play.google.com/store/apps/details?id=com.ichitap.schedulecam&amp;referrer=utm_source%3Dlocked_camera_lp_zh-Hant%26utm_medium%3Dwebsite%26utm_campaign%3Dlocked_camera_lp">前往 Google Play 下載 <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer wrap">
+    <a class="brand" href="./"><span class="brand-icon" aria-hidden="true"><span class="camera-icon"></span></span>Locked Camera</a>
+    <nav aria-label="法律資訊與支援">
+      <a href="../" lang="en" hreflang="en">English</a>
+      <a href="../../privacy/">隱私權政策（英文）</a>
+      <a href="../../privacy/#contact">聯絡支援（英文）</a>
+    </nav>
+  </footer>
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "20105a4e7388483599cd6a59d7d6bfa1"}'></script>
+</body>
+</html>

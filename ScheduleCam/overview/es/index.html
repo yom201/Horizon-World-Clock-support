@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8faf8">
+  <title>Locked Camera – cámara programable para Android con la pantalla apagada</title>
+  <meta name="description" content="Programa capturas o graba vídeo automáticamente al detectar movimiento, incluso con la pantalla apagada y el Android bloqueado. Sube los vídeos a Google Drive.">
+  <link rel="canonical" href="https://support.ichitap.com/ScheduleCam/overview/es/">
+  <link rel="alternate" hreflang="en" href="https://support.ichitap.com/ScheduleCam/overview/">
+  <link rel="alternate" hreflang="ja" href="https://support.ichitap.com/ScheduleCam/overview/ja/">
+  <link rel="alternate" hreflang="ko" href="https://support.ichitap.com/ScheduleCam/overview/ko/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://support.ichitap.com/ScheduleCam/overview/zh-hant/">
+  <link rel="alternate" hreflang="de" href="https://support.ichitap.com/ScheduleCam/overview/de/">
+  <link rel="alternate" hreflang="pt-BR" href="https://support.ichitap.com/ScheduleCam/overview/pt-br/">
+  <link rel="alternate" hreflang="es" href="https://support.ichitap.com/ScheduleCam/overview/es/">
+  <link rel="alternate" hreflang="x-default" href="https://support.ichitap.com/ScheduleCam/overview/">
+  <link rel="stylesheet" href="../site.css?v=98045afb47aa">
+  <link rel="stylesheet" href="../demo.css?v=7d04bf686728">
+  <script src="../demo.js?v=6ea1c9d43f6c" defer></script>
+</head>
+<body class="lp-long">
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <header class="site-header wrap">
+    <a class="brand" href="./"><span class="brand-icon" aria-hidden="true"><span class="camera-icon"></span></span>Locked Camera</a>
+    <nav aria-label="Navegación principal">
+      <a href="#try-demo">Probar la demo</a>
+      <a href="#drive">Google Drive</a>
+      <a href="#compare">Comparar</a>
+      <a href="#ideas">Ejemplos de uso</a>
+      <details class="lang-switch">
+        <summary title="Idioma"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c5 5 5 13.4 0 18.4M12 2.8c-5 5-5 13.4 0 18.4"/></svg><span>Español</span></summary>
+        <ul>
+          <li><a href="../" lang="en" hreflang="en">English</a></li>
+          <li><a href="../ja/" lang="ja" hreflang="ja">日本語</a></li>
+          <li><a href="../ko/" lang="ko" hreflang="ko">한국어</a></li>
+          <li><a href="../zh-hant/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
+          <li><a href="../de/" lang="de" hreflang="de">Deutsch</a></li>
+          <li><a href="../pt-br/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li>
+          <li><a href="./" lang="es" hreflang="es" aria-current="page">Español</a></li>
+        </ul>
+      </details>
+      <a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.ichitap.schedulecam&amp;referrer=utm_source%3Dlocked_camera_lp_es%26utm_medium%3Dwebsite%26utm_campaign%3Dlocked_camera_lp">Google Play <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="indicator"></span> Cámara programable para Android</p>
+        <h1 id="title">Captura con<br>la pantalla apagada.</h1>
+        <p>Programa fotos y vídeos en tu Android a las horas que elijas, incluso con la pantalla apagada o el teléfono bloqueado. Guárdalos en el dispositivo para que las imágenes de tu casa se queden en tu teléfono.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="https://play.google.com/store/apps/details?id=com.ichitap.schedulecam&amp;referrer=utm_source%3Dlocked_camera_lp_es%26utm_medium%3Dwebsite%26utm_campaign%3Dlocked_camera_lp">Descargar en Google Play <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="#try-demo">Probar la demo <span aria-hidden="true">↓</span></a>
+        </div>
+        <a class="hero-remote-link" href="#motion-detection">Detección de movimiento <span aria-hidden="true">↓</span></a>
+        <a class="hero-remote-link" href="#remote-shutter">Disparo remoto <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="hero-image">
+        <img src="../assets/scheduled-capture.webp" width="1120" height="1400" alt="Un teléfono Android en un trípode, con la cámara trasera orientada hacia una planta junto a una ventana soleada" fetchpriority="high">
+        <span class="screen-state"><span class="indicator"></span>Pantalla apagada</span>
+        <figcaption class="capture-plan">
+          <div class="capture-plan-heading">
+            <span class="capture-clock" aria-hidden="true"></span>
+            <span><strong>Fotos automáticas</strong><small>Ejemplo · cada 30 minutos</small></span>
+          </div>
+          <ul class="capture-slots" aria-label="Ejemplos de horas de captura">
+            <li><time datetime="08:00">08:00</time></li>
+            <li><time datetime="08:30">08:30</time></li>
+            <li><time datetime="09:00">09:00</time></li>
+          </ul>
+        </figcaption>
+      </figure>
+    </section>
+
+    <nav class="section-links wrap" aria-label="Secciones de la página">
+      <a href="#screen-off">Captura con la pantalla apagada</a>
+      <a href="#compare">Comparar cámaras</a>
+      <a href="#ideas">Ejemplos de uso</a>
+    </nav>
+
+    <section class="screen-off wrap" id="screen-off" aria-labelledby="screen-off-title">
+      <div>
+        <p class="eyebrow"><span class="indicator"></span> Con el teléfono bloqueado</p>
+        <h2 id="screen-off-title">Encuadra la escena.<br>Deja el teléfono ahí.</h2>
+        <p>Abre Locked Camera, orienta la cámara y toca <strong>Programar captura</strong>. Si Android te pide permisos de cámara, alarmas o notificaciones, acéptalos y vuelve a tocar <strong>Programar captura</strong>. Cuando aparezca la siguiente captura, ya puedes bloquear el dispositivo.</p>
+        <a class="screen-off-link" href="#timing">¿Qué influye en la hora de captura? <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="locked-example screen-figure">
+        <img src="../assets/ui-20261228/es/waiting.webp" width="960" height="1008" alt="Locked Camera en espera, con la siguiente foto programada para las 06:10 y 3 minutos restantes." loading="lazy">
+        <figcaption>Cuando aparece <strong>Siguiente captura</strong>, la programación está lista.</figcaption>
+      </figure>
+    </section>
+
+    <section class="remote-shutter wrap" id="motion-detection" aria-labelledby="motion-detection-title">
+      <div class="remote-shutter-copy">
+        <p class="eyebrow"><span class="indicator"></span> Detección de movimiento</p>
+        <h2 id="motion-detection-title">Graba si hay movimiento,<br>con la pantalla apagada.</h2>
+        <p>En Locked Camera, elige <strong>Movimiento</strong> y <strong>Vídeo</strong>, toca <strong>Iniciar detección de movimiento</strong>, bloquea el teléfono y apaga la pantalla. Cuando la cámara detecta movimiento, graba un vídeo automáticamente.</p>
+        <p>Por ejemplo, apunta el teléfono desde el interior hacia un nido del balcón y graba cuando vuelva un pájaro. Si Google Drive está conectado y seleccionado como destino, Locked Camera sube el vídeo automáticamente.</p>
+      </div>
+      <figure class="screen-figure motion-preview">
+        <img src="../assets/ui-20261228/es/motion.webp" width="810" height="1440" alt="Un martín pescador en vuelo sobre los ajustes de Movimiento, con vídeo y audio activados para grabar automáticamente." loading="lazy" decoding="async">
+      </figure>
+    </section>
+
+    <section class="remote-shutter wrap" id="remote-shutter" aria-labelledby="remote-shutter-title">
+      <div class="remote-shutter-copy">
+        <p class="eyebrow"><span class="indicator"></span> Disparo remoto</p>
+        <h2 id="remote-shutter-title">Dispara a distancia<br>cuando quieras.</h2>
+        <p>Toma una foto o graba un vídeo desde el navegador de otro dispositivo. En el teléfono que hará de cámara, conecta Google Drive, elige los ajustes de cámara y toca <strong>Activar captura remota</strong>.</p>
+        <p>Mantén ese teléfono conectado a internet. En el otro dispositivo, inicia sesión con la misma cuenta de Google y toca <strong>Capture now</strong> (Capturar ahora). Cuando termine la subida, abre el archivo en Drive.</p>
+        <p id="gmail-notifications"><strong>Notificaciones de Gmail para las capturas remotas.</strong> Si activas las notificaciones de Gmail en Locked Camera en el teléfono que hace de cámara, la aplicación envía los resultados a la misma cuenta de Gmail que conectaste a Google Drive. Las fotos de hasta 17 MiB se adjuntan cuando es posible. Para los vídeos y las fotos más grandes, la aplicación envía un enlace de Drive tras verificar la subida. Se aplica la configuración de uso compartido que ya tengas en Drive.</p>
+        <p>En Locked Camera 1.2.0 o posterior, conecta Google Drive, activa las notificaciones de Gmail y después inicia la espera remota. <a href="../../privacy/#gmail-notifications">Uso de Gmail en Locked Camera (en inglés)</a></p>
+        <a class="button primary remote-shutter-cta" href="https://ichitap-schedulecam.web.app/remote/">Abrir el disparo remoto (en inglés) <span aria-hidden="true">↗</span></a>
+      </div>
+      <figure class="remote-scene">
+        <img src="../assets/ui-20261228/es/workshop.webp" width="1200" height="800" alt="La pantalla Remoto está lista para recibir una solicitud de captura. En el taller, una impresora 3D está haciendo un jarrón." loading="lazy" decoding="async">
+        <figcaption>
+          <ol class="remote-steps" role="list">
+            <li><span>Navegador en casa</span><strong>Toca Capture now</strong></li>
+            <li><span>Android en el taller</span><strong>Foto de la impresión</strong></li>
+          </ol>
+          <p>Mira la pieza terminada en Google Drive cuando se suba la foto.</p>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="process wrap" id="how" aria-labelledby="how-title">
+      <div class="process-copy">
+        <p class="eyebrow"><span class="indicator"></span> Cómo funciona</p>
+        <h2 id="how-title">Crea la programación<br>que necesitas.</h2>
+        <ol class="steps" role="list">
+          <li><span class="step-number" aria-hidden="true">1</span><h3>Capturas en fechas concretas</h3><p>Elige hasta 30 fechas y horas. Programa tres fotos en distintos momentos del día o un único vídeo para un instante concreto.</p></li>
+          <li><span class="step-number" aria-hidden="true">2</span><h3>Capturas repetidas</h3><p>Define el inicio, el fin y el intervalo. El teléfono mantiene el mismo encuadre mientras toma una serie de fotos o graba vídeos.</p></li>
+          <li><span class="step-number" aria-hidden="true">3</span><h3>Elige la cámara y el tipo de captura</h3><p>Ajusta la lente, el zoom y la resolución disponibles en tu teléfono. Para vídeo, elige una duración de 1 a 10 minutos y decide si quieres grabar audio.</p></li>
+        </ol>
+        <p class="hint">Prueba una programación en el navegador. Cambia el modo, la cámara o el destino y toca <strong>Programar captura</strong> para ver lo que has configurado.</p>
+      </div>
+      <figure class="product" id="try-demo" tabindex="-1">
+        <div class="product-background">
+          <div class="screen-figure motion-preview" id="schedule-demo-fallback">
+            <img src="../assets/ui-20261228/es/demo.webp" width="810" height="1440" alt="Modo Repetir configurado para tomar una foto cada 10 minutos, de 17:30 a 19:00." loading="lazy">
+          </div>
+          <div class="demo-phone" id="schedule-demo" hidden>
+            <div class="demo-screen">
+              <header class="demo-header">
+                <strong><svg viewBox="0 0 38 30" aria-hidden="true"><path stroke="var(--demo-accent)" stroke-width="2.4" d="M4,7 H10 L12,4 H20 L22,7 H26 Q29,7 29,10 V13 M18,25 H4 Q1.5,25 1.5,22.5 V9.5 Q1.5,7 4,7 M20,16 A5,5 0,1 1,15,11"/><path stroke="var(--demo-lock)" stroke-width="2.25" d="M25,19 V17 A4,4 0,0 1,33,17 V19"/><path fill="var(--demo-lock)" stroke="none" d="M24,18 H34 Q36,18 36,20 V27 Q36,29 34,29 H24 Q22,29 22,27 V20 Q22,18 24,18"/><path stroke="var(--demo-screen)" stroke-width="2.3" d="M29,22 V25"/></svg>Locked Camera</strong>
+                <button type="button" class="demo-reset" id="demo-reset">Restablecer</button>
+              </header>
+              <form class="demo-form" id="demo-form" aria-label="Demo de Locked Camera en el navegador" novalidate>
+                <div class="demo-options" id="demo-draft">
+                  <fieldset class="demo-fieldset">
+                    <legend class="demo-sr-only">Tipo de programación</legend>
+                    <div class="demo-tabs">
+                      <label><input type="radio" name="mode" value="once"><span>Programar</span></label>
+                      <label><input type="radio" name="mode" value="repeat" checked><span>Repetir</span></label>
+                    </div>
+                  </fieldset>
+                  <fieldset class="demo-fieldset">
+                    <legend class="demo-sr-only">Tipo de captura</legend>
+                    <div class="demo-segments">
+                      <label><input type="radio" name="kind" value="photo" checked><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.8,6.6 H7 L8.8,4 H15.2 L17,6.6 H20.2 Q22,6.6 22,8.4 V18.3 Q22,20.1 20.2,20.1 H3.8 Q2,20.1 2,18.3 V8.4 Q2,6.6 3.8,6.6 Z M16.2,13 A4.2,4.2 0,1 0,7.8,13 A4.2,4.2 0,1 0,16.2,13"/></svg>Foto</span></label>
+                      <label><input type="radio" name="kind" value="video"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5,5 H13.5 Q15.4,5 15.4,7 V17 Q15.4,19 13.5,19 H3.5 Q1.6,19 1.6,17 V7 Q1.6,5 3.5,5 Z M15.4,10 L22,6.5 V17.5 L15.4,14"/></svg>Vídeo</span></label>
+                    </div>
+                  </fieldset>
+                  <fieldset class="demo-fieldset demo-card" id="demo-video" hidden>
+                    <legend class="demo-sr-only">Ajustes de vídeo</legend>
+                    <label class="demo-row"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5,5 H13.5 Q15.4,5 15.4,7 V17 Q15.4,19 13.5,19 H3.5 Q1.6,19 1.6,17 V7 Q1.6,5 3.5,5 Z M15.4,10 L22,6.5 V17.5 L15.4,14"/></svg>Duración del vídeo</span>
+                      <select name="duration">
+                          <option value="1">1 min</option>
+                          <option value="2">2 min</option>
+                          <option value="3">3 min</option>
+                          <option value="4">4 min</option>
+                          <option value="5">5 min</option>
+                          <option value="6">6 min</option>
+                          <option value="7">7 min</option>
+                          <option value="8">8 min</option>
+                          <option value="9">9 min</option>
+                          <option value="10">10 min</option>
+                        </select>
+                    </label>
+                    <label class="demo-row"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9,5 A3,3 0,1 1,15,5 V11 A3,3 0,1 1,9,11 Z M5,10 V11 A7,7 0,1 0,19,11 V10 M12,18 V22 M8,22 H16"/></svg>Audio</span>
+                      <select name="audio">
+                          <option value="off">Sin audio</option>
+                          <option value="on" selected>Con audio</option>
+                        </select>
+                    </label>
+                  </fieldset>
+                  <fieldset class="demo-fieldset demo-card" id="demo-repeat">
+                    <legend class="demo-sr-only">Horarios de captura</legend>
+                    <div class="demo-range">
+                        <button type="button" class="demo-instant" id="demo-start" aria-controls="demo-start-editor" aria-expanded="false">
+                          <span>Inicio<span class="demo-day"></span></span>
+                          <strong class="demo-time"></strong>
+                        </button>
+                        <button type="button" class="demo-instant" id="demo-end" aria-controls="demo-end-editor" aria-expanded="false">
+                          <span>Fin<span class="demo-day"></span></span>
+                          <strong class="demo-time"></strong>
+                        </button>
+                    </div>
+                      <label class="demo-editor" id="demo-start-editor" hidden>Fecha y hora de inicio
+                        <input name="start" type="datetime-local">
+                      </label>
+                      <label class="demo-editor" id="demo-end-editor" hidden>Fecha y hora de fin
+                        <input name="end" type="datetime-local">
+                      </label>
+                    <label class="demo-row demo-interval"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22,12 A10,10 0,1 0,2,12 A10,10 0,1 0,22,12 M12,6 V12 L16,15"/></svg>Intervalo</span>
+                      <input name="interval" type="number" min="1" step="1" value="10" inputmode="numeric"> min
+                    </label>
+                  </fieldset>
+                  <fieldset class="demo-fieldset" id="demo-once" hidden>
+                    <legend class="demo-sr-only">Horarios de captura</legend>
+                    <div class="demo-card" id="demo-times"></div>
+                    <button class="demo-add" id="demo-add" type="button">Añadir horario</button>
+                  </fieldset>
+                  <template id="demo-time-row">
+                    <div class="demo-one-time">
+                      <div class="demo-time-heading">
+                        <label></label><button type="button" class="demo-remove">Quitar</button>
+                      </div>
+                      <input type="datetime-local">
+                    </div>
+                  </template>
+                  <details class="demo-card" id="demo-camera">
+                    <summary class="demo-row"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2,6 H6 M12,6 H22 M2,18 H13 M19,18 H22 M12,6 A3,3 0,1 0,6,6 A3,3 0,1 0,12,6 M19,18 A3,3 0,1 0,13,18 A3,3 0,1 0,19,18"/></svg>Cámara</span><span id="demo-lens"></span></summary>
+                    <label class="demo-row"><span>Lente</span><select name="lens"><option value="rear">Trasera · Estándar</option><option value="front">Frontal</option></select></label>
+                    <label class="demo-row"><span>Zoom</span><select name="zoom"></select></label>
+                    <label class="demo-row"><span>Resolución</span><select name="resolution"></select></label>
+                  </details>
+                  <div class="demo-card">
+                    <label class="demo-row"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6,19 A4.7,4.7 0,0 1,5.5,9.6 A6.5,6.5 0,0 1,18.2,9.2 A4.9,4.9 0,0 1,18.2,19 Z"/></svg>Guardar en</span>
+                      <select name="destination">
+                          <option>Dispositivo</option>
+                          <option>Dispositivo y Drive</option>
+                          <option>Solo en Drive</option>
+                        </select>
+                    </label>
+                  </div>
+                  <p class="demo-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7,10 V7 A5,5 0,1 1,17,7 V10 M6,10 H18 Q20,10 20,12 V20 Q20,22 18,22 H6 Q4,22 4,20 V12 Q4,10 6,10 Z M12,15 V17"/></svg>Es solo una demo. Tu cámara no se activará.</p>
+                </div>
+                <section class="demo-status" id="demo-status" aria-labelledby="demo-next" hidden>
+                  <p class="demo-standby">En espera</p>
+                  <div class="demo-dial">
+                    <h3 id="demo-next" tabindex="-1">Siguiente captura</h3>
+                    <strong id="demo-next-time"></strong>
+                    <span id="demo-next-date"></span>
+                  </div>
+                  <dl class="demo-card demo-summary" id="demo-summary"></dl>
+                </section>
+                <p id="demo-message" class="demo-message" role="status"></p>
+                <div class="demo-actions">
+                  <button class="demo-submit" id="demo-submit" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5,4 H19 Q21,4 21,6 V19 Q21,21 19,21 H5 Q3,21 3,19 V6 Q3,4 5,4 Z M3,9 H21 M8,2 V6 M16,2 V6 M8,15 L11,18 L16,12.5"/></svg>Programar captura</button>
+                  <button class="demo-edit" id="demo-edit" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3,21 L4,16 L17,3 Q18.5,1.5 20.5,3.5 Q22.5,5.5 21,7 L8,20 Z M15,5 L19,9"/></svg>Editar horario</button>
+                  <button class="demo-stop" id="demo-stop" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5,4 H19 Q20,4 20,5 V19 Q20,20 19,20 H5 Q4,20 4,19 V5 Q4,4 5,4 Z"/></svg>Detener programación</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+        <figcaption id="demo-caption">Pantalla de programación de Locked Camera en Android</figcaption>
+      </figure>
+    </section>
+
+    <section class="drive-section wrap" id="drive" aria-labelledby="drive-title">
+      <div class="drive-intro">
+        <p class="eyebrow"><span class="indicator"></span> Subida automática</p>
+        <h2 id="drive-title">Guarda en<br>Google Drive.</h2>
+        <p>Conecta tu cuenta de Google para subir automáticamente las fotos y los vídeos nuevos. Abre la carpeta de la aplicación en cualquier dispositivo con la sesión iniciada en la misma cuenta.</p>
+        <figure class="drive-result">
+          <div class="drive-result-file">
+            <img src="../assets/strawberry-growth.webp" width="960" height="640" alt="" loading="lazy">
+            <div><strong>Carpeta de capturas</strong><span>Foto en Google Drive</span></div>
+            <span class="drive-result-check" aria-hidden="true">✓</span>
+          </div>
+          <figcaption>Ejemplo de captura subida</figcaption>
+        </figure>
+      </div>
+      <div class="drive-choices">
+        <article class="drive-option">
+          <img src="../ja/assets/drive-only.webp" width="750" height="500" alt="La foto subida permanece en la nube." loading="lazy" decoding="async">
+          <div>
+            <h3>Solo en Drive</h3>
+            <p>Locked Camera verifica la subida antes de eliminar la copia del teléfono.</p>
+          </div>
+        </article>
+        <article class="drive-option">
+          <img src="../ja/assets/drive-and-phone.webp" width="750" height="500" alt="La misma foto está guardada en el teléfono y en la nube." loading="lazy" decoding="async">
+          <div>
+            <h3>Dispositivo y Drive</h3>
+            <p>Conserva tus capturas en el teléfono y también en Google Drive.</p>
+          </div>
+        </article>
+        <p class="drive-note">Mientras haya una subida pendiente, Locked Camera guarda una copia temporal en el teléfono para volver a intentarlo.</p>
+      </div>
+    </section>
+
+    <section class="comparison wrap" id="compare" aria-labelledby="compare-title">
+      <div class="comparison-copy">
+        <p class="eyebrow"><span class="indicator"></span> Locked Camera y las cámaras de red</p>
+        <h2 id="compare-title">Más detalle en una foto programada.</h2>
+        <p>Usa la cámara de tu Android y elige entre las lentes, los niveles de zoom y las resoluciones disponibles. Una foto de mayor resolución te da más píxeles para recortar cuando quieres examinar una hoja, un indicador o una capa impresa.</p>
+        <div class="comparison-uses">
+          <article><h3>Locked Camera</h3><p>Si te preocupa tener en casa una cámara accesible por internet, programa solo los momentos que necesites y guarda los archivos en tu Android. Google Drive es opcional para las capturas programadas.</p></article>
+          <article><h3>Cámara de red</h3><p>Una cámara de red es mejor opción si necesitas imagen en directo, avisos de movimiento o visión nocturna por infrarrojos. Las funciones varían según el modelo.</p></article>
+        </div>
+      </div>
+      <figure class="resolution-example">
+        <figcaption>Ejemplo de número de píxeles</figcaption>
+        <dl class="resolution-values">
+          <div>
+            <dt>Foto del teléfono</dt>
+            <dd><div class="resolution-meta"><strong>8,0 MP</strong><span>3.264 × 2.448</span></div>
+              <div class="resolution-bar phone-still" aria-hidden="true"><span></span></div>
+            </dd>
+          </div>
+          <div>
+            <dt>Fotograma de vídeo de una cámara de red 1080p</dt>
+            <dd><div class="resolution-meta"><strong>2,1 MP</strong><span>1.920 × 1.080</span></div>
+              <div class="resolution-bar network-video" aria-hidden="true"><span></span></div>
+            </dd>
+          </div>
+        </dl>
+        <p>Una foto de 8 MP tiene unas <strong>3,9 veces los píxeles</strong> de un fotograma de vídeo 1080p. Las resoluciones disponibles y la calidad de imagen varían según la cámara, la lente, la luz y los ajustes.</p>
+      </figure>
+    </section>
+
+    <section class="ideas" id="ideas" aria-labelledby="ideas-title">
+      <div class="wrap">
+        <p class="eyebrow"><span class="indicator"></span> Ejemplos de uso</p>
+        <h2 id="ideas-title">Mira qué pasó<br>a una hora concreta.</h2>
+
+        <section class="case-group" aria-labelledby="home-cases">
+          <h3 id="home-cases">En casa</h3>
+          <div class="case-features">
+            <article>
+              <img src="../assets/pet-at-home.webp" width="960" height="640" alt="Un perro descansando junto a una ventana soleada en una habitación sin nadie más" loading="lazy">
+              <div class="case-feature-copy">
+                <p class="mode">Fotos programadas</p>
+                <h4>Comprueba si tu perro descansa después de comer</h4>
+                <p>Si el comedero automático sirve la comida a las 12:00 mientras trabajas, encuadra el sitio donde suele descansar tu perro. Programa fotos a las 12:10 y a las 12:30 para comparar si está allí a las mismas horas en distintos días laborables.</p>
+              </div>
+            </article>
+            <article>
+              <img src="../assets/vacant-room.webp" width="960" height="640" alt="La luz del sol entra por una ventana alta y cruza el suelo de una habitación vacía" loading="lazy">
+              <div class="case-feature-copy">
+                <p class="mode">Fotos programadas</p>
+                <h4>Descubre dónde da el sol en horario de trabajo</h4>
+                <p>Mientras estás en la oficina, deja un teléfono orientado hacia la pared donde irá tu escritorio. Compara las fotos de las 9:00, las 12:00 y las 15:00 para ver cuándo da el sol directo en ese lugar durante tu jornada habitual.</p>
+              </div>
+            </article>
+          </div>
+          <div class="case-grid">
+            <article>
+              <p class="mode">Fotos programadas</p>
+              <h4>Verifica el nuevo temporizador de la luz del acuario</h4>
+              <p>Si la luz del acuario debe encenderse a las 13:00 mientras trabajas, programa fotos a las 12:55 y a las 13:10. Entre las dos verás si la luz estaba apagada antes y encendida después.</p>
+              <p class="case-follow-up">Si cambias el temporizador del enchufe inteligente desde el trabajo, usa el disparo remoto después de la nueva hora de encendido para comprobar la luz.</p>
+            </article>
+            <article>
+              <p class="mode">Foto diaria</p>
+              <h4>Comprueba el agua que drena tras el riego</h4>
+              <p>Antes de un viaje, orienta un teléfono hacia el plato de tus plantas de interior. Toma una foto cada día a las 7:30, 30 minutos después de que se active el riego por goteo, para comparar cuánta agua llega al plato en el mismo momento de cada riego.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="case-group" aria-labelledby="farm-cases">
+          <h3 id="farm-cases">En el campo y al aire libre</h3>
+          <article class="case-spotlight">
+            <img src="../assets/strawberry-growth.webp" width="960" height="640" alt="Una planta de fresas con flor y frutos en un invernadero" loading="lazy">
+            <div class="case-feature-copy">
+              <p class="mode">Foto diaria</p>
+              <h4>Sigue las mismas fresas cada mañana</h4>
+              <p>Si empiezas el día en otra finca, programa para las 8:00 una foto del mismo racimo de fresas, justo antes de que empiece el equipo de recolección. Compara los frutos cada mañana para decidir si esa hilera está lista antes de asignar al equipo.</p>
+            </div>
+          </article>
+          <div class="case-grid">
+            <article>
+              <p class="mode">Fotos programadas</p>
+              <h4>Lee el caudalímetro durante el riego</h4>
+              <p>Mientras trabajas en otra parcela, encuadra el caudalímetro del extremo de la línea de riego. Toma una foto a las 7:55 y otra a las 8:10, diez minutos después del inicio programado, para ver si el agua llegó hasta allí.</p>
+              <p class="case-follow-up">Si la bomba arranca tarde y recibes un aviso de inicio, toca <strong>Capture now</strong> (Capturar ahora) diez minutos después del aviso para obtener una lectura comparable.</p>
+            </article>
+            <article>
+              <p class="mode">Fotos programadas</p>
+              <h4>Comprueba las ventanas automáticas del invernadero</h4>
+              <p>Si el invernadero se queda sin nadie tras la ronda de la mañana, orienta el teléfono hacia una ventana de ventilación. Fotografíala a las 11:10 y a las 17:10, diez minutos después de la hora de apertura y de cierre, para comprobar que llegó a ambas posiciones.</p>
+            </article>
+            <article>
+              <p class="mode">Fotos programadas</p>
+              <h4>Compara el nivel del depósito antes y después del llenado</h4>
+              <p>Si no hay nadie por la noche en la estación de campo, orienta un teléfono hacia el indicador iluminado del depósito. Fotografíalo a la 1:55 y a las 2:35, justo antes y después del llenado de 2:00 a 2:30, para ver cuánta agua se añadió.</p>
+            </article>
+            <article>
+              <p class="mode">Vídeo programado</p>
+              <h4>Comprueba cómo se despliega una malla de sombreo</h4>
+              <p>Después de instalar un temporizador en un vivero alejado, graba un vídeo de dos minutos a partir de las 11:59. Recoge la activación de las 12:00 y muestra si la malla se desplegó del todo o se detuvo a medio camino.</p>
+            </article>
+          </div>
+          <p class="case-note">Consulta el grado de resistencia al agua y las condiciones de uso de tu teléfono. Colócalo en un lugar protegido de la lluvia, las salpicaduras y la condensación. <a href="https://support.google.com/pixelphone/answer/7533279?hl=es">Información de Google sobre la resistencia al agua</a></p>
+        </section>
+
+        <section class="case-group" aria-labelledby="project-cases">
+          <h3 id="project-cases">En el taller y en el trabajo</h3>
+          <article class="case-spotlight">
+            <img src="../assets/print-progress.webp" width="960" height="640" alt="Un jarrón a medio hacer en una impresora 3D de un taller compartido" loading="lazy">
+            <div class="case-feature-copy">
+              <p class="mode">Fotos repetidas</p>
+              <h4>Compara impresiones 3D con el mismo tiempo transcurrido</h4>
+              <p>Inicia la impresión antes de ir a otro sitio y programa fotos cada 10 minutos desde el comienzo. Compara los mismos momentos de cada impresión para ver cuándo empieza a levantarse una esquina.</p>
+              <p class="case-follow-up">Si la impresora avisa de que ha terminado y aún no has vuelto, usa el disparo remoto para tomar una última foto de la pieza sobre la base de impresión.</p>
+            </div>
+          </article>
+          <div class="case-grid">
+            <article>
+              <p class="mode">Fotos repetidas</p>
+              <h4>Compara recubrimientos con los mismos tiempos de curado</h4>
+              <p>Si dejas curar una muestra durante la noche en un laboratorio vacío, toma fotos al inicio y cada 30 minutos. Compara los lotes con el mismo tiempo transcurrido para ver en qué recubrimiento aparecieron antes las burbujas.</p>
+            </article>
+            <article>
+              <p class="mode">Foto diaria</p>
+              <h4>Registra lo que está listo antes de que llegue el siguiente equipo</h4>
+              <p>Si supervisas varias obras de renovación, puedes programar a las 16:45 una foto de la pared marcada, cuando ya se hayan ido los electricistas. Así revisas lo que está terminado antes de que llegue el equipo que instala las placas de yeso a la mañana siguiente.</p>
+            </article>
+            <article>
+              <p class="mode">Fotos programadas</p>
+              <h4>Comprueba si las luces de la tienda se apagan tras el cierre</h4>
+              <p>Si gestionas varias sucursales, toma fotos a las 18:55 y a las 19:10 en la tienda que cierra sin supervisor por la tarde. Compara ambas, antes y después del temporizador de las 19:00, para ver qué luces siguieron encendidas.</p>
+            </article>
+            <article>
+              <p class="mode">Fotos programadas</p>
+              <h4>Compara las colas de entrada en varios recintos</h4>
+              <p>Mientras coordinas otro recinto y el equipo de la puerta revisa las entradas, toma fotos de la zona de espera cinco minutos antes de la apertura y diez minutos después. Compara hasta dónde llega la cola en cada recinto para decidir dónde añadir un lector de entradas en la próxima sesión.</p>
+              <p class="case-follow-up">Si la apertura se retrasa, solicita una foto diez minutos después de que se abran realmente las puertas. Así podrás comparar las colas en el mismo momento de cada sesión.</p>
+            </article>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="faq wrap" id="faq" aria-labelledby="faq-title">
+      <div>
+        <p class="eyebrow"><span class="indicator"></span> Antes de empezar</p>
+        <h2 id="faq-title">Preguntas frecuentes</h2>
+        <figure class="screen-figure faq-figure">
+          <img src="../assets/ui-20261228/es/stop.webp" width="990" height="407" alt="Los botones Editar horario y Detener programación en la parte inferior de la pestaña Cámara." loading="lazy">
+          <figcaption>Toca <strong>Detener programación</strong> en la aplicación para terminar una programación activa.</figcaption>
+        </figure>
+      </div>
+      <div class="faq-list">
+        <details id="timing" open>
+          <summary>¿Cuál es el intervalo mínimo entre fotos?</summary>
+          <p>El intervalo de las fotos repetidas admite minutos enteros, a partir de 1 minuto. El valor inicial es de 10 minutos. Si el ahorro de batería o el modo Doze están activos, Locked Camera amplía a 15 minutos los intervalos inferiores. La hora exacta puede variar según el dispositivo y sus ajustes de energía.</p>
+        </details>
+        <details>
+          <summary>¿Cómo programo un vídeo con sonido?</summary>
+          <p>Elige <strong>Vídeo</strong>, comprueba que <strong>Audio</strong> esté activado y permite el acceso al micrófono cuando se te pida. Para vídeos repetidos, elige un intervalo mayor que la duración del vídeo para que cada grabación tenga tiempo de terminar.</p>
+        </details>
+        <details>
+          <summary>¿Puedo conservar las capturas programadas en el teléfono?</summary>
+          <p>Elige <strong>Dispositivo</strong> para guardar las fotos y los vídeos programados en tu Android sin vincular Google Drive. Las capturas de una programación activa se pueden guardar en el teléfono aunque no haya conexión. Si vinculas Drive, las subidas pendientes se reintentan cuando vuelve la conexión. La captura remota desde el navegador requiere una cuenta de Drive vinculada y que el teléfono que hace de cámara esté en línea.</p>
+        </details>
+        <details>
+          <summary>¿Cómo veo o exporto una captura?</summary>
+          <p>Abre <strong>Capturas</strong> para ver una foto o reproducir un vídeo en el teléfono. Usa <strong>Guardar una copia</strong> para exportar un archivo de la aplicación. También puedes abrir los archivos subidos en la carpeta de la aplicación en Google Drive.</p>
+        </details>
+        <details>
+          <summary>¿Cómo detengo una programación?</summary>
+          <p>Toca <strong>Detener programación</strong> en Locked Camera o usa la opción de detener de la notificación. Si descartas la notificación, la programación también se detiene. Después de reiniciar el teléfono, crea una programación nueva.</p>
+        </details>
+        <details>
+          <summary>¿Qué pasa si Android bloquea el acceso a la cámara?</summary>
+          <p>Locked Camera omite esa captura e informa de la restricción de la cámara en la aplicación o en la notificación. Una programación repetida activa continúa en el siguiente horario disponible.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="availability wrap" id="availability" aria-labelledby="availability-title">
+      <div>
+        <p class="eyebrow"><span class="indicator"></span> Disponibilidad</p>
+        <h2 id="availability-title">Hecha para Android.</h2>
+        <p>Requiere Android 14 o posterior. De forma predeterminada, la aplicación usa el idioma del dispositivo. También puedes elegir un idioma en la aplicación.</p>
+        <ul class="languages" aria-label="Idiomas disponibles en la aplicación">
+          <li>English</li><li lang="ja">日本語</li><li lang="ko">한국어</li><li lang="zh-Hant">繁體中文</li><li lang="de">Deutsch</li><li lang="pt-BR">Português (Brasil)</li><li lang="es">Español</li>
+        </ul>
+      </div>
+      <div class="availability-options">
+        <figure class="screen-figure availability-figure">
+          <img src="../assets/ui-20261228/es/language.webp" width="700" height="1036" alt="El selector de idioma con la opción Usar el idioma del dispositivo seleccionada y siete idiomas." loading="lazy">
+          <figcaption>Elige un idioma para la aplicación o usa el del dispositivo.</figcaption>
+        </figure>
+        <div class="store">
+          <div class="store-label">
+            <span class="play-icon" aria-hidden="true"></span>
+            <div>
+              <strong>Disponible en Google Play</strong>
+              <p>Prueba de 7 días en la aplicación. Para seguir capturando después, se necesita una suscripción mensual.</p>
+              <a class="source-link" href="https://play.google.com/store/apps/details?id=com.ichitap.schedulecam&amp;referrer=utm_source%3Dlocked_camera_lp_es%26utm_medium%3Dwebsite%26utm_campaign%3Dlocked_camera_lp">Descargar en Google Play <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer wrap">
+    <a class="brand" href="./"><span class="brand-icon" aria-hidden="true"><span class="camera-icon"></span></span>Locked Camera</a>
+    <nav aria-label="Información legal y ayuda">
+      <a href="../" lang="en" hreflang="en">English</a>
+      <a href="../../privacy/">Política de privacidad (en inglés)</a>
+      <a href="../../privacy/#contact">Contactar con soporte (en inglés)</a>
+    </nav>
+  </footer>
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "20105a4e7388483599cd6a59d7d6bfa1"}'></script>
+</body>
+</html>
