@@ -11,9 +11,9 @@
   <link rel="alternate" hreflang="ja" href="https://support.ichitap.com/ScheduleCam/overview/ja/">
   <link rel="alternate" hreflang="x-default" href="https://support.ichitap.com/ScheduleCam/overview/">
   <link rel="stylesheet" href="../site.css?v=363805df0a16">
-  <link rel="stylesheet" href="../demo.css">
+  <link rel="stylesheet" href="../demo.css?v=7d04bf686728">
   <link rel="stylesheet" href="./overview.css?v=20261117-illustrations">
-  <script src="../demo.js" defer></script>
+  <script src="../demo.js?v=96d2a8c0997d" defer></script>
 </head>
 <body class="ja-overview">
   <a class="skip" href="#main">本文へ移動</a>
@@ -136,31 +136,29 @@
           <div class="demo-phone" id="schedule-demo" hidden>
             <div class="demo-screen">
               <header class="demo-header">
-                <strong>Locked Camera</strong>
+                <strong><svg viewBox="0 0 38 30" aria-hidden="true"><path stroke="var(--demo-accent)" stroke-width="2.4" d="M4,7 H10 L12,4 H20 L22,7 H26 Q29,7 29,10 V13 M18,25 H4 Q1.5,25 1.5,22.5 V9.5 Q1.5,7 4,7 M20,16 A5,5 0,1 1,15,11"/><path stroke="var(--demo-lock)" stroke-width="2.25" d="M25,19 V17 A4,4 0,0 1,33,17 V19"/><path fill="var(--demo-lock)" stroke="none" d="M24,18 H34 Q36,18 36,20 V27 Q36,29 34,29 H24 Q22,29 22,27 V20 Q22,18 24,18"/><path stroke="var(--demo-screen)" stroke-width="2.3" d="M29,22 V25"/></svg>Locked Camera</strong>
                 <button type="button" class="demo-reset" id="demo-reset">初期化</button>
               </header>
-              <div class="demo-tab">予約の操作デモ</div>
               <form class="demo-form" id="demo-form" aria-label="Locked Cameraの予約操作デモ" novalidate>
                 <div class="demo-options" id="demo-draft">
                   <fieldset class="demo-fieldset">
-                    <legend>予約方法</legend>
-                    <div class="demo-segments">
+                    <legend class="demo-sr-only">予約方法</legend>
+                    <div class="demo-tabs">
                       <label><input type="radio" name="mode" value="once"><span>日時指定</span></label>
                       <label><input type="radio" name="mode" value="repeat" checked><span>繰り返し</span></label>
                     </div>
                   </fieldset>
                   <fieldset class="demo-fieldset">
-                    <legend>撮影の種類</legend>
+                    <legend class="demo-sr-only">撮影の種類</legend>
                     <div class="demo-segments">
-                      <label><input type="radio" name="kind" value="photo" checked><span>写真</span></label>
-                      <label><input type="radio" name="kind" value="video"><span>動画</span></label>
+                      <label><input type="radio" name="kind" value="photo" checked><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.8,6.6 H7 L8.8,4 H15.2 L17,6.6 H20.2 Q22,6.6 22,8.4 V18.3 Q22,20.1 20.2,20.1 H3.8 Q2,20.1 2,18.3 V8.4 Q2,6.6 3.8,6.6 Z M16.2,13 A4.2,4.2 0,1 0,7.8,13 A4.2,4.2 0,1 0,16.2,13"/></svg>写真</span></label>
+                      <label><input type="radio" name="kind" value="video"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5,5 H13.5 Q15.4,5 15.4,7 V17 Q15.4,19 13.5,19 H3.5 Q1.6,19 1.6,17 V7 Q1.6,5 3.5,5 Z M15.4,10 L22,6.5 V17.5 L15.4,14"/></svg>動画</span></label>
                     </div>
                   </fieldset>
-                  <fieldset class="demo-fieldset demo-video" id="demo-video" hidden>
+                  <fieldset class="demo-fieldset demo-card" id="demo-video" hidden>
                     <legend class="demo-sr-only">動画の設定</legend>
-                    <div class="demo-card">
-                      <label class="demo-row"><span>動画の長さ</span>
-                        <select name="duration">
+                    <label class="demo-row"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5,5 H13.5 Q15.4,5 15.4,7 V17 Q15.4,19 13.5,19 H3.5 Q1.6,19 1.6,17 V7 Q1.6,5 3.5,5 Z M15.4,10 L22,6.5 V17.5 L15.4,14"/></svg>動画の長さ</span>
+                      <select name="duration">
                           <option value="1">1分</option>
                           <option value="2">2分</option>
                           <option value="3">3分</option>
@@ -172,25 +170,38 @@
                           <option value="9">9分</option>
                           <option value="10">10分</option>
                         </select>
-                      </label>
-                      <label class="demo-row"><span>音声</span>
-                        <select name="audio">
+                    </label>
+                    <label class="demo-row"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9,5 A3,3 0,1 1,15,5 V11 A3,3 0,1 1,9,11 Z M5,10 V11 A7,7 0,1 0,19,11 V10 M12,18 V22 M8,22 H16"/></svg>音声</span>
+                      <select name="audio">
                           <option value="off">なし</option>
                           <option value="on" selected>あり</option>
                         </select>
-                      </label>
-                    </div>
+                    </label>
                   </fieldset>
-                  <fieldset class="demo-fieldset" id="demo-repeat">
-                    <legend>撮影日時</legend>
-                    <div class="demo-card">
-                      <label class="demo-row demo-row-stacked"><span>開始日時</span><input name="start" type="datetime-local"></label>
-                      <label class="demo-row demo-row-stacked"><span>終了日時</span><input name="end" type="datetime-local"></label>
-                      <label class="demo-row"><span>間隔（分）</span><input name="interval" type="number" min="1" step="1" value="10"></label>
+                  <fieldset class="demo-fieldset demo-card" id="demo-repeat">
+                    <legend class="demo-sr-only">撮影日時</legend>
+                    <div class="demo-range">
+                        <button type="button" class="demo-instant" id="demo-start" aria-controls="demo-start-editor" aria-expanded="false">
+                          <span>開始<span class="demo-day"></span></span>
+                          <strong class="demo-time"></strong>
+                        </button>
+                        <button type="button" class="demo-instant" id="demo-end" aria-controls="demo-end-editor" aria-expanded="false">
+                          <span>終了<span class="demo-day"></span></span>
+                          <strong class="demo-time"></strong>
+                        </button>
                     </div>
+                      <label class="demo-editor" id="demo-start-editor" hidden>開始日時
+                        <input name="start" type="datetime-local">
+                      </label>
+                      <label class="demo-editor" id="demo-end-editor" hidden>終了日時
+                        <input name="end" type="datetime-local">
+                      </label>
+                    <label class="demo-row demo-interval"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22,12 A10,10 0,1 0,2,12 A10,10 0,1 0,22,12 M12,6 V12 L16,15"/></svg>撮影間隔</span>
+                      <input name="interval" type="number" min="1" step="1" value="10" inputmode="numeric"> 分
+                    </label>
                   </fieldset>
                   <fieldset class="demo-fieldset" id="demo-once" hidden>
-                    <legend>撮影日時</legend>
+                    <legend class="demo-sr-only">撮影日時</legend>
                     <div class="demo-card" id="demo-times"></div>
                     <button class="demo-add" id="demo-add" type="button">日時を追加</button>
                   </fieldset>
@@ -202,38 +213,37 @@
                       <input type="datetime-local">
                     </div>
                   </template>
-                  <fieldset class="demo-fieldset">
-                    <legend>カメラ設定</legend>
-                    <div class="demo-card">
-                      <label class="demo-row"><span>カメラ</span>
-                        <select name="lens"><option value="rear">背面・標準</option><option value="front">前面</option></select>
-                      </label>
-                      <label class="demo-row"><span>ズーム</span><select name="zoom"></select></label>
-                      <label class="demo-row"><span>解像度</span><select name="resolution"></select></label>
-                    </div>
-                  </fieldset>
-                  <fieldset class="demo-fieldset">
-                    <legend>保存先</legend>
-                    <div class="demo-card">
-                      <label class="demo-row"><span>保存先</span>
-                        <select name="destination">
+                  <details class="demo-card" id="demo-camera">
+                    <summary class="demo-row"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2,6 H6 M12,6 H22 M2,18 H13 M19,18 H22 M12,6 A3,3 0,1 0,6,6 A3,3 0,1 0,12,6 M19,18 A3,3 0,1 0,13,18 A3,3 0,1 0,19,18"/></svg>カメラ</span><span id="demo-lens"></span></summary>
+                    <label class="demo-row"><span>レンズ</span><select name="lens"><option value="rear">背面・標準</option><option value="front">前面</option></select></label>
+                    <label class="demo-row"><span>ズーム</span><select name="zoom"></select></label>
+                    <label class="demo-row"><span>解像度</span><select name="resolution"></select></label>
+                  </details>
+                  <div class="demo-card">
+                    <label class="demo-row"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6,19 A4.7,4.7 0,0 1,5.5,9.6 A6.5,6.5 0,0 1,18.2,9.2 A4.9,4.9 0,0 1,18.2,19 Z"/></svg>保存先</span>
+                      <select name="destination">
                           <option>端末</option>
                           <option>端末とDrive</option>
                           <option>Driveのみ</option>
                         </select>
-                      </label>
-                    </div>
-                  </fieldset>
+                    </label>
+                  </div>
+                  <p class="demo-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7,10 V7 A5,5 0,1 1,17,7 V10 M6,10 H18 Q20,10 20,12 V20 Q20,22 18,22 H6 Q4,22 4,20 V12 Q4,10 6,10 Z M12,15 V17"/></svg>操作デモです。実際の撮影は行いません。</p>
                 </div>
                 <section class="demo-status" id="demo-status" aria-labelledby="demo-next" hidden>
-                  <h3 id="demo-next" tabindex="-1">次の撮影</h3>
-                  <p class="demo-next-time" id="demo-next-time"></p>
-                  <dl class="demo-summary" id="demo-summary"></dl>
+                  <p class="demo-standby">予約待機中</p>
+                  <div class="demo-dial">
+                    <h3 id="demo-next" tabindex="-1">次の撮影</h3>
+                    <strong id="demo-next-time"></strong>
+                    <span id="demo-next-date"></span>
+                  </div>
+                  <dl class="demo-card demo-summary" id="demo-summary"></dl>
                 </section>
+                <p id="demo-message" class="demo-message" role="status"></p>
                 <div class="demo-actions">
-                  <p id="demo-message" class="demo-message" role="status"></p>
-                  <button class="demo-submit" id="demo-submit" type="submit">撮影を予約</button>
-                  <button class="demo-stop" id="demo-stop" type="button" hidden>予約を停止</button>
+                  <button class="demo-submit" id="demo-submit" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5,4 H19 Q21,4 21,6 V19 Q21,21 19,21 H5 Q3,21 3,19 V6 Q3,4 5,4 Z M3,9 H21 M8,2 V6 M16,2 V6 M8,15 L11,18 L16,12.5"/></svg>撮影を予約</button>
+                  <button class="demo-edit" id="demo-edit" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3,21 L4,16 L17,3 Q18.5,1.5 20.5,3.5 Q22.5,5.5 21,7 L8,20 Z M15,5 L19,9"/></svg>予約を編集</button>
+                  <button class="demo-stop" id="demo-stop" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5,4 H19 Q20,4 20,5 V19 Q20,20 19,20 H5 Q4,20 4,19 V5 Q4,4 5,4 Z"/></svg>予約を停止</button>
                 </div>
               </form>
             </div>
