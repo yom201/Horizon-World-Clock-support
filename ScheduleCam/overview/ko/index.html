@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8faf8">
+  <title>Locked Camera – 화면이 꺼져 있어도 예약 촬영하는 Android 카메라</title>
+  <meta name="description" content="Android 화면이 꺼져 있거나 잠겨 있어도 예약한 시간에 촬영하고, 움직임을 감지하면 동영상을 자동으로 녹화합니다. Google Drive 자동 업로드도 지원합니다.">
+  <link rel="canonical" href="https://support.ichitap.com/ScheduleCam/overview/ko/">
+  <link rel="alternate" hreflang="en" href="https://support.ichitap.com/ScheduleCam/overview/">
+  <link rel="alternate" hreflang="ja" href="https://support.ichitap.com/ScheduleCam/overview/ja/">
+  <link rel="alternate" hreflang="ko" href="https://support.ichitap.com/ScheduleCam/overview/ko/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://support.ichitap.com/ScheduleCam/overview/zh-hant/">
+  <link rel="alternate" hreflang="de" href="https://support.ichitap.com/ScheduleCam/overview/de/">
+  <link rel="alternate" hreflang="pt-BR" href="https://support.ichitap.com/ScheduleCam/overview/pt-br/">
+  <link rel="alternate" hreflang="es" href="https://support.ichitap.com/ScheduleCam/overview/es/">
+  <link rel="alternate" hreflang="x-default" href="https://support.ichitap.com/ScheduleCam/overview/">
+  <link rel="stylesheet" href="../site.css?v=98045afb47aa">
+  <link rel="stylesheet" href="../demo.css?v=7d04bf686728">
+  <script src="../demo.js?v=6ea1c9d43f6c" defer></script>
+</head>
+<body class="lp-cjk">
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header wrap">
+    <a class="brand" href="./"><span class="brand-icon" aria-hidden="true"><span class="camera-icon"></span></span>Locked Camera</a>
+    <nav aria-label="주요 메뉴">
+      <a href="#try-demo">데모 체험</a>
+      <a href="#drive">Google Drive</a>
+      <a href="#compare">카메라 비교</a>
+      <a href="#ideas">활용 사례</a>
+      <details class="lang-switch">
+        <summary title="언어"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c5 5 5 13.4 0 18.4M12 2.8c-5 5-5 13.4 0 18.4"/></svg><span>한국어</span></summary>
+        <ul>
+          <li><a href="../" lang="en" hreflang="en">English</a></li>
+          <li><a href="../ja/" lang="ja" hreflang="ja">日本語</a></li>
+          <li><a href="./" lang="ko" hreflang="ko" aria-current="page">한국어</a></li>
+          <li><a href="../zh-hant/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
+          <li><a href="../de/" lang="de" hreflang="de">Deutsch</a></li>
+          <li><a href="../pt-br/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li>
+          <li><a href="../es/" lang="es" hreflang="es">Español</a></li>
+        </ul>
+      </details>
+      <a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.ichitap.schedulecam&amp;referrer=utm_source%3Dlocked_camera_lp_ko%26utm_medium%3Dwebsite%26utm_campaign%3Dlocked_camera_lp">Google Play <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="indicator"></span> Android용 예약 촬영 카메라</p>
+        <h1 id="title">화면이 꺼져 있어도<br>예약한 시간에 촬영</h1>
+        <p>화면이 꺼져 있거나 휴대전화가 잠겨 있어도 원하는 시간에 사진과 동영상을 예약 촬영하세요. 저장 위치를 기기로 선택하면 집 안을 찍은 영상을 내 휴대전화에 보관할 수 있습니다.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="https://play.google.com/store/apps/details?id=com.ichitap.schedulecam&amp;referrer=utm_source%3Dlocked_camera_lp_ko%26utm_medium%3Dwebsite%26utm_campaign%3Dlocked_camera_lp">Google Play에서 받기 <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="#try-demo">데모 체험 <span aria-hidden="true">↓</span></a>
+        </div>
+        <a class="hero-remote-link" href="#motion-detection">움직임 감지 <span aria-hidden="true">↓</span></a>
+        <a class="hero-remote-link" href="#remote-shutter">원격 촬영 <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="hero-image">
+        <img src="../assets/scheduled-capture.webp" width="1120" height="1400" alt="햇빛이 드는 창가에서 삼각대에 고정된 Android 휴대전화가 후면 카메라로 화분을 향하고 있는 모습" fetchpriority="high">
+        <span class="screen-state"><span class="indicator"></span>화면 꺼짐</span>
+        <figcaption class="capture-plan">
+          <div class="capture-plan-heading">
+            <span class="capture-clock" aria-hidden="true"></span>
+            <span><strong>사진 자동 촬영</strong><small>예시 · 30분 간격</small></span>
+          </div>
+          <ul class="capture-slots" aria-label="촬영 시간 예시">
+            <li><time datetime="08:00">08:00</time></li>
+            <li><time datetime="08:30">08:30</time></li>
+            <li><time datetime="09:00">09:00</time></li>
+          </ul>
+        </figcaption>
+      </figure>
+    </section>
+
+    <nav class="section-links wrap" aria-label="페이지 내 바로가기">
+      <a href="#screen-off">화면 꺼짐 상태에서 촬영</a>
+      <a href="#compare">카메라 비교</a>
+      <a href="#ideas">활용 사례</a>
+    </nav>
+
+    <section class="screen-off wrap" id="screen-off" aria-labelledby="screen-off-title">
+      <div>
+        <p class="eyebrow"><span class="indicator"></span> 휴대전화가 잠겨 있는 동안</p>
+        <h2 id="screen-off-title">구도를 맞추고<br>그대로 두세요</h2>
+        <p>Locked Camera를 열고 카메라 방향을 맞춘 다음 <strong>촬영 예약</strong>을 누르세요. Android에서 카메라, 알람 또는 알림 권한을 요청하면 허용한 뒤 <strong>촬영 예약</strong>을 다시 누르세요. 다음 촬영 시간이 표시되면 기기를 잠가도 됩니다.</p>
+        <a class="screen-off-link" href="#timing">촬영 시간에 영향을 주는 요인 <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="locked-example screen-figure">
+        <img src="../assets/ui-20261228/ko/waiting.webp" width="960" height="1008" alt="예약 대기 중인 Locked Camera 화면. 다음 사진 촬영은 06:10이며 3분 남았습니다." loading="lazy">
+        <figcaption><strong>다음 촬영</strong>이 표시되면 예약이 완료된 것입니다.</figcaption>
+      </figure>
+    </section>
+
+    <section class="remote-shutter wrap" id="motion-detection" aria-labelledby="motion-detection-title">
+      <div class="remote-shutter-copy">
+        <p class="eyebrow"><span class="indicator"></span> 움직임 감지</p>
+        <h2 id="motion-detection-title">화면이 꺼져 있어도<br>움직이면 자동 녹화</h2>
+        <p>Locked Camera에서 <strong>움직임 감지</strong>와 <strong>동영상</strong>을 선택하고 <strong>움직임 감지 시작</strong>을 누른 다음 휴대전화를 잠그고 화면을 끄세요. 카메라가 움직임을 감지하면 동영상을 자동으로 녹화합니다.</p>
+        <p>예를 들어 실내에서 발코니의 새 둥지를 향해 휴대전화를 두면 새가 돌아오는 순간을 녹화할 수 있습니다. Google Drive를 연결하고 저장 위치로 선택했다면 녹화한 동영상이 자동으로 업로드됩니다.</p>
+      </div>
+      <figure class="screen-figure motion-preview">
+        <img src="../assets/ui-20261228/ko/motion.webp" width="810" height="1440" alt="움직임 감지 설정 화면 위로 날아가는 물총새. 자동 녹화를 위해 동영상과 오디오가 켜져 있습니다." loading="lazy" decoding="async">
+      </figure>
+    </section>
+
+    <section class="remote-shutter wrap" id="remote-shutter" aria-labelledby="remote-shutter-title">
+      <div class="remote-shutter-copy">
+        <p class="eyebrow"><span class="indicator"></span> 원격 촬영</p>
+        <h2 id="remote-shutter-title">원하는 순간에<br>원격으로 촬영</h2>
+        <p>다른 기기의 브라우저에서 사진을 찍거나 동영상을 녹화할 수 있습니다. 촬영용 휴대전화에서 Google Drive를 연결하고 카메라 설정을 선택한 다음 <strong>원격 촬영 대기</strong>를 누르세요.</p>
+        <p>촬영용 휴대전화는 인터넷에 연결해 두세요. 다른 기기에서 같은 Google 계정으로 로그인하고 <strong>Capture now</strong>(지금 촬영)를 누르세요. 업로드가 끝나면 Drive에서 파일을 열 수 있습니다.</p>
+        <p id="gmail-notifications"><strong>원격 촬영 결과를 Gmail로 받아보세요.</strong> 촬영용 휴대전화의 Locked Camera에서 Gmail 알림을 켜면 Google Drive에 연결한 본인의 Gmail 계정으로 촬영 결과를 보냅니다. 17 MiB 이하의 사진은 가능한 경우 첨부됩니다. 동영상과 용량이 더 큰 사진은 업로드를 확인한 후 Drive 링크로 보냅니다. Drive의 기존 공유 설정이 그대로 적용됩니다.</p>
+        <p>Locked Camera 1.2.0 이상에서 Google Drive를 연결하고 Gmail 알림을 켠 다음 원격 촬영 대기를 시작하세요. <a href="../../privacy/#gmail-notifications">Locked Camera의 Gmail 사용 방식(영어)</a></p>
+        <a class="button primary remote-shutter-cta" href="https://ichitap-schedulecam.web.app/remote/">원격 제어 페이지 열기(영어) <span aria-hidden="true">↗</span></a>
+      </div>
+      <figure class="remote-scene">
+        <img src="../assets/ui-20261228/ko/workshop.webp" width="1200" height="800" alt="원격 촬영 요청을 기다리는 화면. 작업실에서는 3D 프린터가 꽃병을 출력하고 있습니다." loading="lazy" decoding="async">
+        <figcaption>
+          <ol class="remote-steps" role="list">
+            <li><span>집에서 브라우저로</span><strong>Capture now 누르기</strong></li>
+            <li><span>작업실의 Android로</span><strong>출력물 촬영</strong></li>
+          </ol>
+          <p>사진 업로드가 끝나면 Google Drive에서 완성된 출력물을 확인하세요.</p>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="process wrap" id="how" aria-labelledby="how-title">
+      <div class="process-copy">
+        <p class="eyebrow"><span class="indicator"></span> 사용 방법</p>
+        <h2 id="how-title">필요한 일정에 맞춰<br>촬영을 예약하세요</h2>
+        <ol class="steps" role="list">
+          <li><span class="step-number" aria-hidden="true">1</span><h3>날짜와 시간을 지정해 촬영</h3><p>날짜와 시간을 최대 30개까지 지정할 수 있습니다. 하루 중 서로 다른 시간에 사진 세 장을 예약하거나 특정 순간에 맞춰 동영상 하나만 예약해 보세요.</p></li>
+          <li><span class="step-number" aria-hidden="true">2</span><h3>일정한 간격으로 반복 촬영</h3><p>시작, 종료, 촬영 간격을 설정하세요. 같은 구도로 사진이나 동영상을 연속해서 남길 수 있습니다.</p></li>
+          <li><span class="step-number" aria-hidden="true">3</span><h3>카메라와 촬영 유형 선택</h3><p>휴대전화에서 지원하는 렌즈, 줌, 해상도를 설정하세요. 동영상은 1분에서 10분까지 길이를 정하고 오디오 녹음 여부를 선택할 수 있습니다.</p></li>
+        </ol>
+        <p class="hint">브라우저에서 예약을 미리 체험해 보세요. 촬영 방식, 카메라, 저장 위치를 바꾸고 <strong>촬영 예약</strong>을 누르면 설정한 내용을 확인할 수 있습니다.</p>
+      </div>
+      <figure class="product" id="try-demo" tabindex="-1">
+        <div class="product-background">
+          <div class="screen-figure motion-preview" id="schedule-demo-fallback">
+            <img src="../assets/ui-20261228/ko/demo.webp" width="810" height="1440" alt="반복 모드에서 17:30부터 19:00까지 10분 간격으로 사진을 찍도록 설정한 화면" loading="lazy">
+          </div>
+          <div class="demo-phone" id="schedule-demo" hidden>
+            <div class="demo-screen">
+              <header class="demo-header">
+                <strong><svg viewBox="0 0 38 30" aria-hidden="true"><path stroke="var(--demo-accent)" stroke-width="2.4" d="M4,7 H10 L12,4 H20 L22,7 H26 Q29,7 29,10 V13 M18,25 H4 Q1.5,25 1.5,22.5 V9.5 Q1.5,7 4,7 M20,16 A5,5 0,1 1,15,11"/><path stroke="var(--demo-lock)" stroke-width="2.25" d="M25,19 V17 A4,4 0,0 1,33,17 V19"/><path fill="var(--demo-lock)" stroke="none" d="M24,18 H34 Q36,18 36,20 V27 Q36,29 34,29 H24 Q22,29 22,27 V20 Q22,18 24,18"/><path stroke="var(--demo-screen)" stroke-width="2.3" d="M29,22 V25"/></svg>Locked Camera</strong>
+                <button type="button" class="demo-reset" id="demo-reset">초기화</button>
+              </header>
+              <form class="demo-form" id="demo-form" aria-label="Locked Camera 브라우저 데모" novalidate>
+                <div class="demo-options" id="demo-draft">
+                  <fieldset class="demo-fieldset">
+                    <legend class="demo-sr-only">예약 방식</legend>
+                    <div class="demo-tabs">
+                      <label><input type="radio" name="mode" value="once"><span>날짜·시간</span></label>
+                      <label><input type="radio" name="mode" value="repeat" checked><span>반복</span></label>
+                    </div>
+                  </fieldset>
+                  <fieldset class="demo-fieldset">
+                    <legend class="demo-sr-only">촬영 유형</legend>
+                    <div class="demo-segments">
+                      <label><input type="radio" name="kind" value="photo" checked><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.8,6.6 H7 L8.8,4 H15.2 L17,6.6 H20.2 Q22,6.6 22,8.4 V18.3 Q22,20.1 20.2,20.1 H3.8 Q2,20.1 2,18.3 V8.4 Q2,6.6 3.8,6.6 Z M16.2,13 A4.2,4.2 0,1 0,7.8,13 A4.2,4.2 0,1 0,16.2,13"/></svg>사진</span></label>
+                      <label><input type="radio" name="kind" value="video"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5,5 H13.5 Q15.4,5 15.4,7 V17 Q15.4,19 13.5,19 H3.5 Q1.6,19 1.6,17 V7 Q1.6,5 3.5,5 Z M15.4,10 L22,6.5 V17.5 L15.4,14"/></svg>동영상</span></label>
+                    </div>
+                  </fieldset>
+                  <fieldset class="demo-fieldset demo-card" id="demo-video" hidden>
+                    <legend class="demo-sr-only">동영상 설정</legend>
+                    <label class="demo-row"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5,5 H13.5 Q15.4,5 15.4,7 V17 Q15.4,19 13.5,19 H3.5 Q1.6,19 1.6,17 V7 Q1.6,5 3.5,5 Z M15.4,10 L22,6.5 V17.5 L15.4,14"/></svg>동영상 길이</span>
+                      <select name="duration">
+                          <option value="1">1분</option>
+                          <option value="2">2분</option>
+                          <option value="3">3분</option>
+                          <option value="4">4분</option>
+                          <option value="5">5분</option>
+                          <option value="6">6분</option>
+                          <option value="7">7분</option>
+                          <option value="8">8분</option>
+                          <option value="9">9분</option>
+                          <option value="10">10분</option>
+                        </select>
+                    </label>
+                    <label class="demo-row"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9,5 A3,3 0,1 1,15,5 V11 A3,3 0,1 1,9,11 Z M5,10 V11 A7,7 0,1 0,19,11 V10 M12,18 V22 M8,22 H16"/></svg>오디오</span>
+                      <select name="audio">
+                          <option value="off">오디오 없음</option>
+                          <option value="on" selected>오디오 있음</option>
+                        </select>
+                    </label>
+                  </fieldset>
+                  <fieldset class="demo-fieldset demo-card" id="demo-repeat">
+                    <legend class="demo-sr-only">촬영 일시</legend>
+                    <div class="demo-range">
+                        <button type="button" class="demo-instant" id="demo-start" aria-controls="demo-start-editor" aria-expanded="false">
+                          <span>시작<span class="demo-day"></span></span>
+                          <strong class="demo-time"></strong>
+                        </button>
+                        <button type="button" class="demo-instant" id="demo-end" aria-controls="demo-end-editor" aria-expanded="false">
+                          <span>종료<span class="demo-day"></span></span>
+                          <strong class="demo-time"></strong>
+                        </button>
+                    </div>
+                      <label class="demo-editor" id="demo-start-editor" hidden>시작 일시
+                        <input name="start" type="datetime-local">
+                      </label>
+                      <label class="demo-editor" id="demo-end-editor" hidden>종료 일시
+                        <input name="end" type="datetime-local">
+                      </label>
+                    <label class="demo-row demo-interval"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22,12 A10,10 0,1 0,2,12 A10,10 0,1 0,22,12 M12,6 V12 L16,15"/></svg>촬영 간격</span>
+                      <input name="interval" type="number" min="1" step="1" value="10" inputmode="numeric"> 분
+                    </label>
+                  </fieldset>
+                  <fieldset class="demo-fieldset" id="demo-once" hidden>
+                    <legend class="demo-sr-only">촬영 일시</legend>
+                    <div class="demo-card" id="demo-times"></div>
+                    <button class="demo-add" id="demo-add" type="button">일시 추가</button>
+                  </fieldset>
+                  <template id="demo-time-row">
+                    <div class="demo-one-time">
+                      <div class="demo-time-heading">
+                        <label></label><button type="button" class="demo-remove">삭제</button>
+                      </div>
+                      <input type="datetime-local">
+                    </div>
+                  </template>
+                  <details class="demo-card" id="demo-camera">
+                    <summary class="demo-row"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2,6 H6 M12,6 H22 M2,18 H13 M19,18 H22 M12,6 A3,3 0,1 0,6,6 A3,3 0,1 0,12,6 M19,18 A3,3 0,1 0,13,18 A3,3 0,1 0,19,18"/></svg>카메라</span><span id="demo-lens"></span></summary>
+                    <label class="demo-row"><span>렌즈</span><select name="lens"><option value="rear">후면 · 표준</option><option value="front">전면</option></select></label>
+                    <label class="demo-row"><span>줌</span><select name="zoom"></select></label>
+                    <label class="demo-row"><span>해상도</span><select name="resolution"></select></label>
+                  </details>
+                  <div class="demo-card">
+                    <label class="demo-row"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6,19 A4.7,4.7 0,0 1,5.5,9.6 A6.5,6.5 0,0 1,18.2,9.2 A4.9,4.9 0,0 1,18.2,19 Z"/></svg>저장 위치</span>
+                      <select name="destination">
+                          <option>기기</option>
+                          <option>기기와 Drive</option>
+                          <option>Drive에만 저장</option>
+                        </select>
+                    </label>
+                  </div>
+                  <p class="demo-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7,10 V7 A5,5 0,1 1,17,7 V10 M6,10 H18 Q20,10 20,12 V20 Q20,22 18,22 H6 Q4,22 4,20 V12 Q4,10 6,10 Z M12,15 V17"/></svg>체험용 데모입니다. 실제 카메라는 켜지지 않습니다.</p>
+                </div>
+                <section class="demo-status" id="demo-status" aria-labelledby="demo-next" hidden>
+                  <p class="demo-standby">예약 대기 중</p>
+                  <div class="demo-dial">
+                    <h3 id="demo-next" tabindex="-1">다음 촬영</h3>
+                    <strong id="demo-next-time"></strong>
+                    <span id="demo-next-date"></span>
+                  </div>
+                  <dl class="demo-card demo-summary" id="demo-summary"></dl>
+                </section>
+                <p id="demo-message" class="demo-message" role="status"></p>
+                <div class="demo-actions">
+                  <button class="demo-submit" id="demo-submit" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5,4 H19 Q21,4 21,6 V19 Q21,21 19,21 H5 Q3,21 3,19 V6 Q3,4 5,4 Z M3,9 H21 M8,2 V6 M16,2 V6 M8,15 L11,18 L16,12.5"/></svg>촬영 예약</button>
+                  <button class="demo-edit" id="demo-edit" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3,21 L4,16 L17,3 Q18.5,1.5 20.5,3.5 Q22.5,5.5 21,7 L8,20 Z M15,5 L19,9"/></svg>예약 변경</button>
+                  <button class="demo-stop" id="demo-stop" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5,4 H19 Q20,4 20,5 V19 Q20,20 19,20 H5 Q4,20 4,19 V5 Q4,4 5,4 Z"/></svg>예약 중지</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+        <figcaption id="demo-caption">Locked Camera의 Android 예약 화면</figcaption>
+      </figure>
+    </section>
+
+    <section class="drive-section wrap" id="drive" aria-labelledby="drive-title">
+      <div class="drive-intro">
+        <p class="eyebrow"><span class="indicator"></span> 자동 업로드</p>
+        <h2 id="drive-title">Google Drive에<br>자동 저장</h2>
+        <p>Google 계정을 연결하면 새 사진과 동영상이 자동으로 업로드됩니다. 같은 계정으로 로그인한 기기라면 어디서든 앱 폴더를 열어볼 수 있습니다.</p>
+        <figure class="drive-result">
+          <div class="drive-result-file">
+            <img src="../assets/strawberry-growth.webp" width="960" height="640" alt="" loading="lazy">
+            <div><strong>촬영 폴더</strong><span>Google Drive에 저장된 사진</span></div>
+            <span class="drive-result-check" aria-hidden="true">✓</span>
+          </div>
+          <figcaption>업로드된 사진 예시</figcaption>
+        </figure>
+      </div>
+      <div class="drive-choices">
+        <article class="drive-option">
+          <img src="../ja/assets/drive-only.webp" width="750" height="500" alt="업로드한 사진이 클라우드에 남아 있는 모습" loading="lazy" decoding="async">
+          <div>
+            <h3>Drive에만 저장</h3>
+            <p>업로드를 확인한 후 휴대전화에 있는 파일을 삭제합니다.</p>
+          </div>
+        </article>
+        <article class="drive-option">
+          <img src="../ja/assets/drive-and-phone.webp" width="750" height="500" alt="같은 사진이 휴대전화와 클라우드에 모두 저장된 모습" loading="lazy" decoding="async">
+          <div>
+            <h3>기기와 Drive</h3>
+            <p>촬영한 파일을 Google Drive와 휴대전화에 모두 보관합니다.</p>
+          </div>
+        </article>
+        <p class="drive-note">업로드가 완료되기 전까지는 다시 시도할 수 있도록 휴대전화에 임시 파일을 보관합니다.</p>
+      </div>
+    </section>
+
+    <section class="comparison wrap" id="compare" aria-labelledby="compare-title">
+      <div class="comparison-copy">
+        <p class="eyebrow"><span class="indicator"></span> Locked Camera와 네트워크 카메라</p>
+        <h2 id="compare-title">예약 촬영한 사진으로 더 세밀하게</h2>
+        <p>사용 중인 Android의 카메라에서 지원하는 렌즈, 줌, 해상도를 선택할 수 있습니다. 해상도가 높은 사진은 화소가 더 많아 잎, 계기판, 3D 출력물의 층을 자세히 살펴보려고 사진의 일부를 잘라낼 때 유리합니다.</p>
+        <div class="comparison-uses">
+          <article><h3>Locked Camera</h3><p>집 안 카메라 영상에 인터넷으로 접속할 수 있다는 점이 걱정된다면 필요한 순간만 예약해 Android에 파일을 저장하세요. 예약 촬영에는 Google Drive를 연결하지 않아도 됩니다.</p></article>
+          <article><h3>네트워크 카메라</h3><p>실시간 영상, 움직임 알림, 적외선 야간 촬영이 필요하다면 전용 카메라가 더 적합합니다. 기능은 모델마다 다릅니다.</p></article>
+        </div>
+      </div>
+      <figure class="resolution-example">
+        <figcaption>화소 수 비교 예시</figcaption>
+        <dl class="resolution-values">
+          <div>
+            <dt>휴대전화 사진</dt>
+            <dd><div class="resolution-meta"><strong>8.0 MP</strong><span>3,264 × 2,448</span></div>
+              <div class="resolution-bar phone-still" aria-hidden="true"><span></span></div>
+            </dd>
+          </div>
+          <div>
+            <dt>1080p 네트워크 카메라의 동영상 프레임</dt>
+            <dd><div class="resolution-meta"><strong>2.1 MP</strong><span>1,920 × 1,080</span></div>
+              <div class="resolution-bar network-video" aria-hidden="true"><span></span></div>
+            </dd>
+          </div>
+        </dl>
+        <p>8 MP 사진의 화소 수는 1080p 동영상 프레임의 약 <strong>3.9배</strong>입니다. 사용할 수 있는 해상도와 화질은 카메라, 렌즈, 조명, 설정에 따라 달라집니다.</p>
+      </figure>
+    </section>
+
+    <section class="ideas" id="ideas" aria-labelledby="ideas-title">
+      <div class="wrap">
+        <p class="eyebrow"><span class="indicator"></span> 활용 사례</p>
+        <h2 id="ideas-title">정해 둔 시간에<br>무슨 일이 있었는지 확인</h2>
+
+        <section class="case-group" aria-labelledby="home-cases">
+          <h3 id="home-cases">집에서</h3>
+          <div class="case-features">
+            <article>
+              <img src="../assets/pet-at-home.webp" width="960" height="640" alt="햇빛이 드는 창가에서 쉬고 있는 강아지. 방에는 아무도 없습니다." loading="lazy">
+              <div class="case-feature-copy">
+                <p class="mode">예약 사진</p>
+                <h4>점심을 먹은 강아지가 잘 쉬는지 확인</h4>
+                <p>출근한 날 자동 급식기가 정오에 점심을 주도록 해 두었다면 강아지가 늘 쉬는 자리를 향해 휴대전화를 두세요. 낮 12시 10분과 12시 30분에 사진을 예약하면 점심을 먹은 뒤 같은 시각에 그 자리에서 쉬고 있는지 근무일별로 비교할 수 있습니다.</p>
+              </div>
+            </article>
+            <article>
+              <img src="../assets/vacant-room.webp" width="960" height="640" alt="빈방의 큰 창으로 들어온 햇빛이 바닥을 비추는 모습" loading="lazy">
+              <div class="case-feature-copy">
+                <p class="mode">예약 사진</p>
+                <h4>근무 시간에 직사광선이 드는 위치 확인</h4>
+                <p>출근한 동안 책상을 놓을 벽을 향해 휴대전화를 두세요. 오전 9시, 정오, 오후 3시 사진을 비교하면 평소 근무 시간대에 그 자리에 언제 직사광선이 드는지 알 수 있습니다.</p>
+              </div>
+            </article>
+          </div>
+          <div class="case-grid">
+            <article>
+              <p class="mode">예약 사진</p>
+              <h4>새로 설정한 수조 조명 타이머 확인</h4>
+              <p>근무 중인 오후 1시에 수조 조명이 켜져야 한다면 12시 55분과 1시 10분에 사진을 예약하세요. 두 장을 비교하면 1시 전에는 꺼져 있었고 그 후에는 켜졌는지 확인할 수 있습니다.</p>
+              <p class="case-follow-up">직장에서 스마트 플러그의 타이머를 변경했다면 새로 설정한 점등 시각이 지난 뒤 원격으로 촬영해 조명을 확인하세요.</p>
+            </article>
+            <article>
+              <p class="mode">매일 촬영</p>
+              <h4>자동 급수 후 흘러나온 물 확인</h4>
+              <p>여행을 떠나기 전에 화분 받침을 향해 휴대전화를 두세요. 점적 급수 타이머가 작동하고 30분이 지난 오전 7시 30분에 매일 사진을 찍으면 같은 시점에 받침에 고인 물의 양을 비교할 수 있습니다.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="case-group" aria-labelledby="farm-cases">
+          <h3 id="farm-cases">농장과 야외에서</h3>
+          <article class="case-spotlight">
+            <img src="../assets/strawberry-growth.webp" width="960" height="640" alt="온실에서 꽃이 피고 열매가 달린 딸기 한 포기" loading="lazy">
+            <div class="case-feature-copy">
+              <p class="mode">매일 촬영</p>
+              <h4>매일 아침 같은 딸기의 변화 살펴보기</h4>
+              <p>다른 농장에서 하루를 시작한다면 수확팀이 작업에 들어가기 직전인 오전 8시에 같은 딸기 송이를 찍도록 예약하세요. 매일 아침 열매를 비교해 그 줄을 수확할 때가 됐는지 판단한 뒤 인력을 배치할 수 있습니다.</p>
+            </div>
+          </article>
+          <div class="case-grid">
+            <article>
+              <p class="mode">예약 사진</p>
+              <h4>관수 중 유량계 확인</h4>
+              <p>다른 밭에서 일하는 동안 관수 라인 끝에 있는 유량계를 향해 휴대전화를 두세요. 오전 7시 55분에 한 장, 예정된 관수가 시작되고 10분이 지난 8시 10분에 한 장을 찍어 물이 끝까지 도달했는지 확인하세요.</p>
+              <p class="case-follow-up">펌프가 늦게 작동했고 시작 알림을 받았다면 알림 10분 후에 <strong>Capture now</strong>(지금 촬영)를 눌러 비교할 수 있는 유량계 사진을 남기세요.</p>
+            </article>
+            <article>
+              <p class="mode">예약 사진</p>
+              <h4>타이머로 여닫는 온실 환기창 확인</h4>
+              <p>아침 점검 후 온실에 사람이 없다면 환기창을 향해 휴대전화를 두세요. 열리고 닫혀야 할 시간에서 각각 10분이 지난 오전 11시 10분과 오후 5시 10분에 촬영해 끝까지 열리고 닫혔는지 확인하세요.</p>
+            </article>
+            <article>
+              <p class="mode">예약 사진</p>
+              <h4>급수 전후 탱크 수위 비교</h4>
+              <p>밤새 현장에 아무도 없다면 조명이 켜진 탱크 수위계를 향해 휴대전화를 두세요. 오전 2시부터 2시 30분까지 진행되는 급수 직전인 1시 55분과 직후인 2시 35분에 촬영해 물이 얼마나 채워졌는지 확인하세요.</p>
+            </article>
+            <article>
+              <p class="mode">예약 동영상</p>
+              <h4>차광막이 펼쳐지는 과정 확인</h4>
+              <p>멀리 있는 육묘 하우스에 타이머를 설치했다면 오전 11시 59분부터 2분짜리 동영상을 찍어 보세요. 정오에 작동하는 순간이 담기므로 차광막이 끝까지 펼쳐졌는지 중간에 멈췄는지 확인할 수 있습니다.</p>
+            </article>
+          </div>
+          <p class="case-note">휴대전화의 방수 등급과 사용 환경을 확인하세요. 비, 물보라, 결로를 피할 수 있는 곳에 두세요. <a href="https://support.google.com/pixelphone/answer/7533279?hl=ko">Google의 방수 안내</a></p>
+        </section>
+
+        <section class="case-group" aria-labelledby="project-cases">
+          <h3 id="project-cases">작업실과 현장에서</h3>
+          <article class="case-spotlight">
+            <img src="../assets/print-progress.webp" width="960" height="640" alt="공용 작업실의 3D 프린터 위에 일부만 완성된 꽃병" loading="lazy">
+            <div class="case-feature-copy">
+              <p class="mode">반복 사진</p>
+              <h4>3D 출력물을 같은 경과 시간끼리 비교</h4>
+              <p>출력을 시작하고 다른 현장으로 이동하기 전에 시작 시점부터 10분 간격으로 사진을 예약하세요. 출력할 때마다 같은 시점을 비교하면 모서리가 언제 들뜨기 시작하는지 알 수 있습니다.</p>
+              <p class="case-follow-up">자리를 비운 사이 프린터에서 완료 알림이 오면 원격으로 촬영해 베드 위의 완성품을 확인하세요.</p>
+            </div>
+          </article>
+          <div class="case-grid">
+            <article>
+              <p class="mode">반복 사진</p>
+              <h4>경화 시간별 코팅 상태 비교</h4>
+              <p>아무도 없는 실험실에서 밤새 경화 시험을 한다면 시작할 때부터 30분 간격으로 사진을 찍으세요. 시료별로 같은 경과 시간의 사진을 비교하면 어느 코팅에서 먼저 기포가 생겼는지 알 수 있습니다.</p>
+            </article>
+            <article>
+              <p class="mode">매일 촬영</p>
+              <h4>다음 작업팀이 오기 전에 완료 상태 기록</h4>
+              <p>여러 리모델링 현장을 관리한다면 표시해 둔 벽을 배선팀이 떠난 뒤인 오후 4시 45분에 촬영하도록 예약하세요. 다음 날 아침 석고보드팀이 오기 전에 완료된 부분을 확인할 수 있습니다.</p>
+            </article>
+            <article>
+              <p class="mode">예약 사진</p>
+              <h4>영업 종료 후 매장 조명이 꺼졌는지 확인</h4>
+              <p>여러 매장을 관리한다면 저녁에 관리자가 없는 매장을 오후 6시 55분과 7시 10분에 촬영하세요. 7시 타이머가 작동하기 전후의 사진을 비교하면 어떤 조명이 켜진 채 남았는지 알 수 있습니다.</p>
+            </article>
+            <article>
+              <p class="mode">예약 사진</p>
+              <h4>행사장별 입장 대기 줄 비교</h4>
+              <p>다른 행사장의 운영을 조율하고 입구 직원은 티켓을 확인하는 동안, 입장 시작 5분 전과 시작 10분 후에 대기 구역을 촬영하세요. 행사장마다 줄이 어디까지 이어졌는지 비교해 다음 회차에 티켓 스캐너를 어디에 추가할지 정할 수 있습니다.</p>
+              <p class="case-follow-up">입장이 늦어지면 실제로 문을 연 지 10분 후에 원격으로 촬영하세요. 회차마다 같은 시점의 대기 줄을 비교할 수 있습니다.</p>
+            </article>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="faq wrap" id="faq" aria-labelledby="faq-title">
+      <div>
+        <p class="eyebrow"><span class="indicator"></span> 설정하기 전에</p>
+        <h2 id="faq-title">자주 묻는 질문</h2>
+        <figure class="screen-figure faq-figure">
+          <img src="../assets/ui-20261228/ko/stop.webp" width="990" height="407" alt="촬영 탭 아래쪽에 있는 예약 변경 버튼과 예약 중지 버튼" loading="lazy">
+          <figcaption>진행 중인 예약을 끝내려면 앱에서 <strong>예약 중지</strong>를 누르세요.</figcaption>
+        </figure>
+      </div>
+      <div class="faq-list">
+        <details id="timing" open>
+          <summary>사진 촬영 간격은 얼마나 짧게 설정할 수 있나요?</summary>
+          <p>반복 촬영 간격은 1분부터 1분 단위로 설정할 수 있으며 기본값은 10분입니다. 절전 모드나 잠자기 모드(Doze)가 작동하면 15분보다 짧은 간격은 15분으로 조정됩니다. 실제 촬영 시간은 기기와 전원 설정에 따라 달라질 수 있습니다.</p>
+        </details>
+        <details>
+          <summary>소리가 있는 동영상은 어떻게 예약하나요?</summary>
+          <p><strong>동영상</strong>을 선택하고 <strong>오디오</strong>가 켜져 있는지 확인한 다음, 메시지가 표시되면 마이크 액세스를 허용하세요. 동영상을 반복 촬영할 때는 각 녹화가 끝날 수 있도록 촬영 간격을 동영상 길이보다 길게 설정하세요.</p>
+        </details>
+        <details>
+          <summary>예약 촬영한 파일을 휴대전화에만 보관할 수 있나요?</summary>
+          <p>저장 위치에서 <strong>기기</strong>를 선택하면 Google Drive를 연결하지 않고 예약 촬영한 사진과 동영상을 Android에 보관할 수 있습니다. 예약이 진행 중이면 인터넷에 연결되어 있지 않아도 기기에 저장됩니다. Drive를 연결했다면 대기 중인 업로드는 인터넷에 다시 연결될 때 재시도합니다. 브라우저로 원격 촬영하려면 Drive 계정을 연결해야 하며 촬영용 휴대전화가 온라인 상태여야 합니다.</p>
+        </details>
+        <details>
+          <summary>촬영한 파일은 어떻게 보거나 내보내나요?</summary>
+          <p><strong>촬영 결과</strong>를 열면 휴대전화에서 사진을 보거나 동영상을 재생할 수 있습니다. 앱 밖으로 파일을 내보내려면 <strong>사본 저장</strong>을 사용하세요. 업로드된 파일은 Google Drive의 앱 폴더에서도 열 수 있습니다.</p>
+        </details>
+        <details>
+          <summary>예약은 어떻게 중지하나요?</summary>
+          <p>Locked Camera에서 <strong>예약 중지</strong>를 누르거나 알림의 중지 버튼을 사용하세요. 예약 알림을 지워도 예약이 중지됩니다. 휴대전화를 다시 시작한 후에는 새로 예약하세요.</p>
+        </details>
+        <details>
+          <summary>Android에서 카메라 액세스를 차단하면 어떻게 되나요?</summary>
+          <p>해당 촬영은 건너뛰고 앱이나 알림에 카메라 제한을 표시합니다. 진행 중인 반복 예약은 다음 촬영 시간부터 이어집니다.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="availability wrap" id="availability" aria-labelledby="availability-title">
+      <div>
+        <p class="eyebrow"><span class="indicator"></span> 이용 안내</p>
+        <h2 id="availability-title">Android를 위한 앱</h2>
+        <p>Android 14 이상이 필요합니다. 기본적으로 기기 언어를 따르며 앱에서 언어를 직접 선택할 수도 있습니다.</p>
+        <ul class="languages" aria-label="앱 지원 언어">
+          <li>English</li><li lang="ja">日本語</li><li lang="ko">한국어</li><li lang="zh-Hant">繁體中文</li><li lang="de">Deutsch</li><li lang="pt-BR">Português (Brasil)</li><li lang="es">Español</li>
+        </ul>
+      </div>
+      <div class="availability-options">
+        <figure class="screen-figure availability-figure">
+          <img src="../assets/ui-20261228/ko/language.webp" width="700" height="1036" alt="기기 언어 사용이 선택된 언어 선택 화면. 7개 언어를 고를 수 있습니다." loading="lazy">
+          <figcaption>앱 언어를 직접 선택하거나 기기 언어를 따르도록 설정하세요.</figcaption>
+        </figure>
+        <div class="store">
+          <div class="store-label">
+            <span class="play-icon" aria-hidden="true"></span>
+            <div>
+              <strong>Google Play에서 이용 가능</strong>
+              <p>앱에서 7일간 체험할 수 있습니다. 체험 기간이 끝난 후 계속 촬영하려면 월간 구독이 필요합니다.</p>
+              <a class="source-link" href="https://play.google.com/store/apps/details?id=com.ichitap.schedulecam&amp;referrer=utm_source%3Dlocked_camera_lp_ko%26utm_medium%3Dwebsite%26utm_campaign%3Dlocked_camera_lp">Google Play에서 받기 <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer wrap">
+    <a class="brand" href="./"><span class="brand-icon" aria-hidden="true"><span class="camera-icon"></span></span>Locked Camera</a>
+    <nav aria-label="약관 및 지원">
+      <a href="../" lang="en" hreflang="en">English</a>
+      <a href="../../privacy/">개인정보 처리방침(영어)</a>
+      <a href="../../privacy/#contact">문의하기(영어)</a>
+    </nav>
+  </footer>
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "20105a4e7388483599cd6a59d7d6bfa1"}'></script>
+</body>
+</html>
