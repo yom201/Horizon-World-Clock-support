@@ -11,8 +11,8 @@
   <link rel="alternate" hreflang="ja" href="https://support.ichitap.com/ScheduleCam/overview/ja/">
   <link rel="alternate" hreflang="x-default" href="https://support.ichitap.com/ScheduleCam/overview/">
   <link rel="stylesheet" href="./site.css?v=363805df0a16">
-  <link rel="stylesheet" href="./demo.css">
-  <script src="./demo.js" defer></script>
+  <link rel="stylesheet" href="./demo.css?v=7d04bf686728">
+  <script src="./demo.js?v=96d2a8c0997d" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -128,31 +128,29 @@
           <div class="demo-phone" id="schedule-demo" hidden>
             <div class="demo-screen">
               <header class="demo-header">
-                <strong>Locked Camera</strong>
+                <strong><svg viewBox="0 0 38 30" aria-hidden="true"><path stroke="var(--demo-accent)" stroke-width="2.4" d="M4,7 H10 L12,4 H20 L22,7 H26 Q29,7 29,10 V13 M18,25 H4 Q1.5,25 1.5,22.5 V9.5 Q1.5,7 4,7 M20,16 A5,5 0,1 1,15,11"/><path stroke="var(--demo-lock)" stroke-width="2.25" d="M25,19 V17 A4,4 0,0 1,33,17 V19"/><path fill="var(--demo-lock)" stroke="none" d="M24,18 H34 Q36,18 36,20 V27 Q36,29 34,29 H24 Q22,29 22,27 V20 Q22,18 24,18"/><path stroke="var(--demo-screen)" stroke-width="2.3" d="M29,22 V25"/></svg>Locked Camera</strong>
                 <button type="button" class="demo-reset" id="demo-reset">Reset</button>
               </header>
-              <div class="demo-tab">Schedule preview</div>
               <form class="demo-form" id="demo-form" aria-label="Locked Camera browser demo" novalidate>
                 <div class="demo-options" id="demo-draft">
                   <fieldset class="demo-fieldset">
-                    <legend>Schedule type</legend>
-                    <div class="demo-segments">
+                    <legend class="demo-sr-only">Schedule type</legend>
+                    <div class="demo-tabs">
                       <label><input type="radio" name="mode" value="once"><span>Schedule</span></label>
                       <label><input type="radio" name="mode" value="repeat" checked><span>Repeat</span></label>
                     </div>
                   </fieldset>
                   <fieldset class="demo-fieldset">
-                    <legend>Capture type</legend>
+                    <legend class="demo-sr-only">Capture type</legend>
                     <div class="demo-segments">
-                      <label><input type="radio" name="kind" value="photo" checked><span>Photo</span></label>
-                      <label><input type="radio" name="kind" value="video"><span>Video</span></label>
+                      <label><input type="radio" name="kind" value="photo" checked><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.8,6.6 H7 L8.8,4 H15.2 L17,6.6 H20.2 Q22,6.6 22,8.4 V18.3 Q22,20.1 20.2,20.1 H3.8 Q2,20.1 2,18.3 V8.4 Q2,6.6 3.8,6.6 Z M16.2,13 A4.2,4.2 0,1 0,7.8,13 A4.2,4.2 0,1 0,16.2,13"/></svg>Photo</span></label>
+                      <label><input type="radio" name="kind" value="video"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5,5 H13.5 Q15.4,5 15.4,7 V17 Q15.4,19 13.5,19 H3.5 Q1.6,19 1.6,17 V7 Q1.6,5 3.5,5 Z M15.4,10 L22,6.5 V17.5 L15.4,14"/></svg>Video</span></label>
                     </div>
                   </fieldset>
-                  <fieldset class="demo-fieldset demo-video" id="demo-video" hidden>
+                  <fieldset class="demo-fieldset demo-card" id="demo-video" hidden>
                     <legend class="demo-sr-only">Video settings</legend>
-                    <div class="demo-card">
-                      <label class="demo-row"><span>Video length</span>
-                        <select name="duration">
+                    <label class="demo-row"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5,5 H13.5 Q15.4,5 15.4,7 V17 Q15.4,19 13.5,19 H3.5 Q1.6,19 1.6,17 V7 Q1.6,5 3.5,5 Z M15.4,10 L22,6.5 V17.5 L15.4,14"/></svg>Video length</span>
+                      <select name="duration">
                           <option value="1">1 min</option>
                           <option value="2">2 min</option>
                           <option value="3">3 min</option>
@@ -164,25 +162,38 @@
                           <option value="9">9 min</option>
                           <option value="10">10 min</option>
                         </select>
-                      </label>
-                      <label class="demo-row"><span>Video audio</span>
-                        <select name="audio">
+                    </label>
+                    <label class="demo-row"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9,5 A3,3 0,1 1,15,5 V11 A3,3 0,1 1,9,11 Z M5,10 V11 A7,7 0,1 0,19,11 V10 M12,18 V22 M8,22 H16"/></svg>Audio</span>
+                      <select name="audio">
                           <option value="off">Without audio</option>
                           <option value="on" selected>With audio</option>
                         </select>
-                      </label>
-                    </div>
+                    </label>
                   </fieldset>
-                  <fieldset class="demo-fieldset" id="demo-repeat">
-                    <legend>Capture times</legend>
-                    <div class="demo-card">
-                      <label class="demo-row demo-row-stacked"><span>Start</span><input name="start" type="datetime-local"></label>
-                      <label class="demo-row demo-row-stacked"><span>End</span><input name="end" type="datetime-local"></label>
-                      <label class="demo-row"><span>Interval (minutes)</span><input name="interval" type="number" min="1" step="1" value="10"></label>
+                  <fieldset class="demo-fieldset demo-card" id="demo-repeat">
+                    <legend class="demo-sr-only">Capture times</legend>
+                    <div class="demo-range">
+                        <button type="button" class="demo-instant" id="demo-start" aria-controls="demo-start-editor" aria-expanded="false">
+                          <span>Start<span class="demo-day"></span></span>
+                          <strong class="demo-time"></strong>
+                        </button>
+                        <button type="button" class="demo-instant" id="demo-end" aria-controls="demo-end-editor" aria-expanded="false">
+                          <span>End<span class="demo-day"></span></span>
+                          <strong class="demo-time"></strong>
+                        </button>
                     </div>
+                      <label class="demo-editor" id="demo-start-editor" hidden>Start date and time
+                        <input name="start" type="datetime-local">
+                      </label>
+                      <label class="demo-editor" id="demo-end-editor" hidden>End date and time
+                        <input name="end" type="datetime-local">
+                      </label>
+                    <label class="demo-row demo-interval"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22,12 A10,10 0,1 0,2,12 A10,10 0,1 0,22,12 M12,6 V12 L16,15"/></svg>Interval</span>
+                      <input name="interval" type="number" min="1" step="1" value="10" inputmode="numeric"> min
+                    </label>
                   </fieldset>
                   <fieldset class="demo-fieldset" id="demo-once" hidden>
-                    <legend>Capture times</legend>
+                    <legend class="demo-sr-only">Capture times</legend>
                     <div class="demo-card" id="demo-times"></div>
                     <button class="demo-add" id="demo-add" type="button">Add time</button>
                   </fieldset>
@@ -194,38 +205,37 @@
                       <input type="datetime-local">
                     </div>
                   </template>
-                  <fieldset class="demo-fieldset">
-                    <legend>Camera settings</legend>
-                    <div class="demo-card">
-                      <label class="demo-row"><span>Camera</span>
-                        <select name="lens"><option value="rear">Rear · Standard</option><option value="front">Front</option></select>
-                      </label>
-                      <label class="demo-row"><span>Zoom</span><select name="zoom"></select></label>
-                      <label class="demo-row"><span>Resolution</span><select name="resolution"></select></label>
-                    </div>
-                  </fieldset>
-                  <fieldset class="demo-fieldset">
-                    <legend>Save destination</legend>
-                    <div class="demo-card">
-                      <label class="demo-row"><span>Save to</span>
-                        <select name="destination">
+                  <details class="demo-card" id="demo-camera">
+                    <summary class="demo-row"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2,6 H6 M12,6 H22 M2,18 H13 M19,18 H22 M12,6 A3,3 0,1 0,6,6 A3,3 0,1 0,12,6 M19,18 A3,3 0,1 0,13,18 A3,3 0,1 0,19,18"/></svg>Camera</span><span id="demo-lens"></span></summary>
+                    <label class="demo-row"><span>Lens</span><select name="lens"><option value="rear">Rear · Standard</option><option value="front">Front</option></select></label>
+                    <label class="demo-row"><span>Zoom</span><select name="zoom"></select></label>
+                    <label class="demo-row"><span>Resolution</span><select name="resolution"></select></label>
+                  </details>
+                  <div class="demo-card">
+                    <label class="demo-row"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6,19 A4.7,4.7 0,0 1,5.5,9.6 A6.5,6.5 0,0 1,18.2,9.2 A4.9,4.9 0,0 1,18.2,19 Z"/></svg>Save to</span>
+                      <select name="destination">
                           <option>Device</option>
                           <option>Device and Drive</option>
                           <option>Drive only</option>
                         </select>
-                      </label>
-                    </div>
-                  </fieldset>
+                    </label>
+                  </div>
+                  <p class="demo-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7,10 V7 A5,5 0,1 1,17,7 V10 M6,10 H18 Q20,10 20,12 V20 Q20,22 18,22 H6 Q4,22 4,20 V12 Q4,10 6,10 Z M12,15 V17"/></svg>Preview only. Your camera stays off.</p>
                 </div>
                 <section class="demo-status" id="demo-status" aria-labelledby="demo-next" hidden>
-                  <h3 id="demo-next" tabindex="-1">Next capture</h3>
-                  <p class="demo-next-time" id="demo-next-time"></p>
-                  <dl class="demo-summary" id="demo-summary"></dl>
+                  <p class="demo-standby">On standby</p>
+                  <div class="demo-dial">
+                    <h3 id="demo-next" tabindex="-1">Next capture</h3>
+                    <strong id="demo-next-time"></strong>
+                    <span id="demo-next-date"></span>
+                  </div>
+                  <dl class="demo-card demo-summary" id="demo-summary"></dl>
                 </section>
+                <p id="demo-message" class="demo-message" role="status"></p>
                 <div class="demo-actions">
-                  <p id="demo-message" class="demo-message" role="status"></p>
-                  <button class="demo-submit" id="demo-submit" type="submit">Schedule capture</button>
-                  <button class="demo-stop" id="demo-stop" type="button" hidden>Stop schedule</button>
+                  <button class="demo-submit" id="demo-submit" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5,4 H19 Q21,4 21,6 V19 Q21,21 19,21 H5 Q3,21 3,19 V6 Q3,4 5,4 Z M3,9 H21 M8,2 V6 M16,2 V6 M8,15 L11,18 L16,12.5"/></svg>Schedule capture</button>
+                  <button class="demo-edit" id="demo-edit" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3,21 L4,16 L17,3 Q18.5,1.5 20.5,3.5 Q22.5,5.5 21,7 L8,20 Z M15,5 L19,9"/></svg>Edit schedule</button>
+                  <button class="demo-stop" id="demo-stop" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5,4 H19 Q20,4 20,5 V19 Q20,20 19,20 H5 Q4,20 4,19 V5 Q4,4 5,4 Z"/></svg>Stop schedule</button>
                 </div>
               </form>
             </div>

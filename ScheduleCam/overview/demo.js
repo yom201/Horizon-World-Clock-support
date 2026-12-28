@@ -1,6 +1,9 @@
 (() => {
   const demo = document.getElementById("schedule-demo");
   const form = document.getElementById("demo-form");
+  const edit = document.getElementById("demo-edit");
+  // An older cached page can still show the localized screenshot.
+  if (!demo || !form || !edit) return;
   const fields = form.elements;
   const draft = document.getElementById("demo-draft");
   const repeat = document.getElementById("demo-repeat");
@@ -14,6 +17,10 @@
   const status = document.getElementById("demo-status");
   const next = document.getElementById("demo-next");
   const nextTime = document.getElementById("demo-next-time");
+  const nextDate = document.getElementById("demo-next-date");
+  const camera = document.getElementById("demo-camera");
+  const lens = document.getElementById("demo-lens");
+  const instants = [document.getElementById("demo-start"), document.getElementById("demo-end")];
   const summary = document.getElementById("demo-summary");
   const message = document.getElementById("demo-message");
   const japanese = document.documentElement.lang === "ja";
@@ -22,6 +29,10 @@
     month: "short", day: "numeric", year: "numeric",
     hour: "2-digit", minute: "2-digit", hourCycle: "h23",
   });
+  const calendar = new Intl.DateTimeFormat(text("en", "ja"), {
+    year: "numeric", month: "short", day: "numeric",
+  });
+  const shortDate = new Intl.DateTimeFormat(text("en", "ja"), { month: "short", day: "numeric" });
   const minute = 60_000;
   const maxTimes = 30;
   let invalidField;
@@ -51,6 +62,47 @@
     }
   }
 
+  function updateTimes() {
+    const today = new Date();
+    const tomorrow = new Date(today);
+    tomorrow.setDate(today.getDate() + 1);
+    for (const button of instants) {
+      const field = document.getElementById(button.getAttribute("aria-controls")).querySelector("input");
+      const stamp = timeValue(field);
+      let day = "—";
+      if (Number.isFinite(stamp)) {
+        const date = new Date(stamp);
+        if (date.toDateString() === today.toDateString()) day = text("Today", "今日");
+        else if (date.toDateString() === tomorrow.toDateString()) day = text("Tomorrow", "明日");
+        else day = date.getFullYear() === today.getFullYear() ? shortDate.format(date) : calendar.format(date);
+      }
+      button.querySelector(".demo-day").textContent = day;
+      button.querySelector(".demo-time").textContent = Number.isFinite(stamp) ? field.value.slice(11, 16) : "--:--";
+    }
+  }
+
+  function showEditor(active) {
+    for (const button of instants) {
+      const editor = document.getElementById(button.getAttribute("aria-controls"));
+      editor.hidden = button !== active;
+      button.setAttribute("aria-expanded", String(!editor.hidden));
+    }
+  }
+
+  for (const button of instants) {
+    button.addEventListener("click", () => {
+      const editor = document.getElementById(button.getAttribute("aria-controls"));
+      const opening = editor.hidden;
+      showEditor(opening ? button : null);
+      if (opening) editor.querySelector("input").focus();
+    });
+  }
+
+  function updateLens() {
+    lens.textContent = (fields.lens.value === "rear" ? text("Rear", "背面") : text("Front", "前面"))
+      + " · " + selectedLabel(fields.zoom);
+  }
+
   function updateSections() {
     const repeating = fields.mode.value === "repeat";
     repeat.hidden = repeat.disabled = !repeating;
@@ -72,6 +124,8 @@
     field.setAttribute("aria-describedby", message.id);
     message.dataset.error = "";
     message.textContent = text;
+    if (field === fields.start) showEditor(instants[0]);
+    if (field === fields.end) showEditor(instants[1]);
     field.focus();
     return null;
   }
@@ -126,7 +180,7 @@
           return reject(current.field, text("Leave more time between captures than the video length.", "動画の長さより長い間隔を空けてください。"));
         }
       }
-      return { time: slots[0].time, cadence: text(`One-time · ${slots.length}${slots.length === 1 ? " capture" : " captures"}`, `単発・${slots.length}件`) };
+      return { time: slots[0].time, cadence: text(`Schedule · ${slots.length}${slots.length === 1 ? " capture" : " captures"}`, `日時指定・${slots.length}件`) };
     }
 
     const first = timeValue(fields.start);
@@ -165,24 +219,29 @@
       item.append(title, detail);
       return item;
     }));
-    nextTime.textContent = displayDate.format(time);
+    nextTime.textContent = inputDate(new Date(time)).slice(11, 16);
+    nextDate.textContent = calendar.format(time);
     draft.hidden = start.hidden = true;
-    status.hidden = stop.hidden = false;
-    clearMessage(text("Schedule preview ready.", "予約のプレビューを表示しました。"));
+    status.hidden = edit.hidden = stop.hidden = false;
+    status.scrollTop = 0;
+    clearMessage(text("Preview only. Your camera stays off.", "操作デモです。実際の撮影は行いません。"));
     next.focus();
   }
 
   function openDraft() {
-    status.hidden = stop.hidden = true;
+    status.hidden = edit.hidden = stop.hidden = true;
     draft.hidden = start.hidden = false;
+    showEditor(null);
+    updateTimes();
+    draft.scrollTop = 0;
   }
 
   function reset() {
     const first = new Date();
     first.setDate(first.getDate() + 1);
-    first.setHours(8, 0, 0, 0);
+    first.setHours(17, 30, 0, 0);
     const end = new Date(first);
-    end.setHours(10, 0, 0, 0);
+    end.setHours(19, 0, 0, 0);
     form.reset();
     fields.start.value = inputDate(first);
     fields.end.value = inputDate(end);
@@ -190,15 +249,23 @@
     addTime(inputDate(first));
     updateSections();
     updateCameraOptions();
+    updateLens();
+    camera.open = false;
     openDraft();
-    draft.scrollTop = 0;
     clearMessage();
   }
 
-  form.addEventListener("input", () => clearMessage());
+  form.addEventListener("input", event => {
+    clearMessage();
+    if (event.target === fields.start || event.target === fields.end) updateTimes();
+  });
   form.addEventListener("change", event => {
-    if (event.target.name === "mode" || event.target.name === "kind") updateSections();
-    if (event.target.name === "kind" || event.target.name === "lens") updateCameraOptions();
+    const name = event.target.name;
+    if (name === "mode") showEditor(null);
+    if (name === "mode" || name === "kind") updateSections();
+    if (name === "kind" || name === "lens") updateCameraOptions();
+    if (name === "kind" || name === "lens" || name === "zoom") updateLens();
+    if (name === "start" || name === "end") updateTimes();
   });
 
   add.addEventListener("click", () => {
@@ -225,10 +292,16 @@
     if (schedule) showSchedule(schedule);
   });
 
+  edit.addEventListener("click", () => {
+    openDraft();
+    clearMessage();
+    draft.querySelector('input[name="mode"]:checked').focus();
+  });
+
   stop.addEventListener("click", () => {
     openDraft();
     clearMessage(text("Schedule preview stopped.", "予約のプレビューを停止しました。"));
-    start.focus();
+    draft.querySelector('input[name="mode"]:checked').focus();
   });
 
   document.getElementById("demo-reset").addEventListener("click", () => {
